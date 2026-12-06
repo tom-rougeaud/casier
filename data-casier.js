@@ -19,7 +19,8 @@ window.CASIER = {
    "CAP",
    "En ligne",
    "PC"
-  ]
+  ],
+  "i": "covers/maseance.png"
  },
  {
   "t": "Automatismes de Maths en lycée Pro",
@@ -36,7 +37,8 @@ window.CASIER = {
    "Première",
    "Seconde",
    "CAP"
-  ]
+  ],
+  "i": "covers/automatismes.png"
  },
  {
   "t": "MathsNotes",
@@ -50,7 +52,8 @@ window.CASIER = {
    "Révisions",
    "PC",
    "En ligne"
-  ]
+  ],
+  "i": "covers/pad.png"
  },
  {
   "t": "Flash Maths",
@@ -68,7 +71,8 @@ window.CASIER = {
    "Bac Pro",
    "CAP",
    "Collège"
-  ]
+  ],
+  "i": "covers/flashmaths.png"
  },
  {
   "t": "Editeur CCF complet Maths Sciences",
@@ -82,7 +86,8 @@ window.CASIER = {
    "CAP",
    "Terminale",
    "Première"
-  ]
+  ],
+  "i": "covers/ccf-maths.png"
  },
  {
   "t": "Manuel de Maths 3ème Série Pro",
@@ -93,7 +98,8 @@ window.CASIER = {
    "En ligne",
    "Maths",
    "Smartphone"
-  ]
+  ],
+  "i": "covers/3eme.png"
  },
  {
   "t": "MATHS & MCV - Manuel de Maths Terminale MCV",
@@ -107,7 +113,8 @@ window.CASIER = {
    "Maths",
    "Terminale",
    "Smartphone"
-  ]
+  ],
+  "i": "covers/mcv-terminale.png"
  },
  {
   "t": "MATHS & MCV - Manuel de Maths 1ère MCV",
@@ -121,7 +128,8 @@ window.CASIER = {
    "Maths",
    "Première",
    "Smartphone"
-  ]
+  ],
+  "i": "covers/mcv-1ere.png"
  },
  {
   "t": "Manuel de Maths niveau CAP",
@@ -134,7 +142,8 @@ window.CASIER = {
    "CAP",
    "Smartphone",
    "IA"
-  ]
+  ],
+  "i": "covers/cap.png"
  },
  {
   "t": "MATHS & MCV - Manuel de Maths 2nde MRCU",
@@ -153,7 +162,8 @@ window.CASIER = {
    "En ligne",
    "Tablette",
    "Seconde"
-  ]
+  ],
+  "i": "covers/mcv-2de.png"
  },
  {
   "t": "Maths Allophones Niveau 1",
@@ -168,7 +178,8 @@ window.CASIER = {
    "Smartphone",
    "PC",
    "En ligne"
-  ]
+  ],
+  "i": "covers/fls.png"
  },
  {
   "t": "Maths Allophones Niveau 2",
@@ -183,7 +194,8 @@ window.CASIER = {
    "Smartphone",
    "PC",
    "En ligne"
-  ]
+  ],
+  "i": "covers/fls2.png"
  },
  {
   "t": "Maths Allophones Niveau 3",
@@ -197,7 +209,8 @@ window.CASIER = {
    "PC",
    "En ligne",
    "FLS"
-  ]
+  ],
+  "i": "covers/fls3.png"
  },
  {
   "t": "Maths et MCV",
@@ -206,7 +219,8 @@ window.CASIER = {
   "g": [
    "Maths",
    "Smartphone"
-  ]
+  ],
+  "i": "covers/mcv.png"
  },
  {
   "t": "Maths Snake",
@@ -217,7 +231,8 @@ window.CASIER = {
    "Révisions",
    "Maths",
    "Smartphone"
-  ]
+  ],
+  "i": "covers/maths-snake.png"
  },
  {
   "t": "Lecture+",
@@ -232,7 +247,8 @@ window.CASIER = {
    "Tablette",
    "En ligne",
    "Smartphone"
-  ]
+  ],
+  "i": "covers/lecture.png"
  },
  {
   "t": "TRADMATHS",
@@ -243,7 +259,8 @@ window.CASIER = {
    "Pédagogie",
    "En ligne",
    "Smartphone"
-  ]
+  ],
+  "i": "covers/tradmaths.png"
  },
  {
   "t": "Pourcentage XP",
@@ -259,7 +276,8 @@ window.CASIER = {
    "Terminale",
    "Première",
    "Smartphone"
-  ]
+  ],
+  "i": "covers/pourcent.png"
  },
  {
   "t": "Générateur de QCM PRONOTE · Maths Sciences Techno",
@@ -274,7 +292,8 @@ window.CASIER = {
    "Pédagogie",
    "IA",
    "En ligne"
-  ]
+  ],
+  "i": "covers/pronote.png"
  },
  {
   "t": "Fabrique à Prompts - Maths",
@@ -291,7 +310,8 @@ window.CASIER = {
    "Exerciseur",
    "IA",
    "En ligne"
-  ]
+  ],
+  "i": "covers/fabrique-maths.png"
  },
  {
   "t": "Lore Master",
@@ -301,7 +321,8 @@ window.CASIER = {
    "Jeu",
    "En ligne",
    "Smartphone"
-  ]
+  ],
+  "i": "covers/loremaster.png"
  },
  {
   "t": "Monnaie XP",
@@ -313,7 +334,8 @@ window.CASIER = {
    "Pédagogie",
    "CAP",
    "Smartphone"
-  ]
+  ],
+  "i": "covers/monnaie-xp.png"
  },
  {
   "t": "Chrono Séance (Intéractif)",
@@ -326,7 +348,8 @@ window.CASIER = {
    "PC",
    "Activité",
    "Smartphone"
-  ]
+  ],
+  "i": "covers/chrono.png"
  },
  {
   "t": "ABEL's RUN",
@@ -348,7 +371,8 @@ window.CASIER = {
    "Évaluation",
    "Maths",
    "Sciences"
-  ]
+  ],
+  "i": "covers/zipgrade.png"
  },
  {
   "t": "Editeur QCM x Plickers",
@@ -362,7 +386,8 @@ window.CASIER = {
    "Pédagogie",
    "IA",
    "En ligne"
-  ]
+  ],
+  "i": "covers/qcm.png"
  },
  {
   "t": "Progression Maths-Sciences et Techno en Lycée Pro",
@@ -372,7 +397,8 @@ window.CASIER = {
    "Pédagogie",
    "Bac Pro",
    "CAP"
-  ]
+  ],
+  "i": "covers/progression.png"
  },
  {
   "t": "Grille Automatisée Oral DNB",
@@ -383,7 +409,8 @@ window.CASIER = {
    "Évaluation",
    "Smartphone",
    "PC"
-  ]
+  ],
+  "i": "covers/oral-dnb.png"
  },
  {
   "t": "Casier Pédagogique Numérique",
@@ -398,7 +425,8 @@ window.CASIER = {
    "Projet",
    "En ligne",
    "Hors ligne"
-  ]
+  ],
+  "i": "covers/casier.png"
  },
  {
   "t": "C'est moi le prof aujourd'hui !",
@@ -409,7 +437,8 @@ window.CASIER = {
    "Maths",
    "Révisions",
    "Smartphone"
-  ]
+  ],
+  "i": "covers/jeu-erreur-maths.png"
  },
  {
   "t": "Adaptallo",

@@ -1,0 +1,1210 @@
+[
+  {
+    "nom": "MA SEANCE DE MATHS",
+    "adresse": "https://tom-rougeaud.github.io/maseance/",
+    "publiee": true,
+    "titre": "MA SEANCE DE MATHS",
+    "description": "Prépare tes séances et séquences de maths (3PM, CAP, Bac Pro) à partir de tes manuels : la progression de la classe se remplit automatiquement.",
+    "motsCles": [
+      "Outil",
+      "Pédagogie",
+      "Bac Pro",
+      "CAP",
+      "En ligne",
+      "PC"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvut16uc-COVERS_CASIER_MA_SEANCE.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "MA SEANCE DE MATHS",
+      "url": "https://tom-rougeaud.github.io/maseance/",
+      "description": "Prépare tes séances et séquences de maths (3PM, CAP, Bac Pro) à partir de tes manuels : la progression de la classe se remplit automatiquement.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Pédagogie, Bac Pro, CAP, En ligne, PC",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvut16uc-COVERS_CASIER_MA_SEANCE.png"
+    }
+  },
+  {
+    "nom": "Automatismes de Maths en lycée Pro",
+    "adresse": "https://tom-rougeaud.github.io/automatismes/",
+    "publiee": true,
+    "titre": "Automatismes de Maths en lycée Pro",
+    "description": "AUTOMATHS génère en quelques clics des feuilles d’automatismes A4 imprimables, avec corrigé, à partir de plus de 450 notions classées par chapitre, de la …",
+    "motsCles": [
+      "Outil",
+      "Évaluation",
+      "Maths",
+      "Exerciseur",
+      "PC",
+      "En ligne",
+      "Terminale",
+      "Première",
+      "Seconde",
+      "CAP"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvu10mod-COVERS_CASIER_AUTOMATHS.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Automatismes de Maths en lycée Pro",
+      "url": "https://tom-rougeaud.github.io/automatismes/",
+      "description": "AUTOMATHS génère en quelques clics des feuilles d’automatismes A4 imprimables, avec corrigé, à partir de plus de 450 notions classées par chapitre, de la …",
+      "inLanguage": "fr",
+      "keywords": "Outil, Évaluation, Maths, Exerciseur, PC, En ligne, Terminale, Première, Seconde, CAP",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvu10mod-COVERS_CASIER_AUTOMATHS.png"
+    }
+  },
+  {
+    "nom": "MathsNotes",
+    "adresse": "https://tom-rougeaud.github.io/pad/",
+    "publiee": true,
+    "titre": "MathsNotes",
+    "description": "Editeur de cours de mathématiques avec insertion facilité du langage mathématique, insertion de tableau et tableur.",
+    "motsCles": [
+      "Outil",
+      "Cours",
+      "Évaluation",
+      "Maths",
+      "Révisions",
+      "PC",
+      "En ligne"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1789337638650_d8dz4z7ktuu.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "MathsNotes",
+      "url": "https://tom-rougeaud.github.io/pad/",
+      "description": "Editeur de cours de mathématiques avec insertion facilité du langage mathématique, insertion de tableau et tableur.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Cours, Évaluation, Maths, Révisions, PC, En ligne",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1789337638650_d8dz4z7ktuu.png"
+    }
+  },
+  {
+    "nom": "Flash Maths",
+    "adresse": "https://tom-rougeaud.github.io/flashmaths/",
+    "publiee": true,
+    "titre": "Flash Maths",
+    "description": "Des automatismes de maths en direct, au tableau et sur les téléphones CAP · Bac Pro · 3ᵉ Prépa-Métiers — gratuit, sans compte, sans publicité",
+    "motsCles": [
+      "Jeu",
+      "Outil",
+      "Maths",
+      "Pédagogie",
+      "Révisions",
+      "PC",
+      "Smartphone",
+      "En ligne",
+      "Bac Pro",
+      "CAP",
+      "Collège"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1790884299644_idmjdu6dvyo.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Flash Maths",
+      "url": "https://tom-rougeaud.github.io/flashmaths/",
+      "description": "Des automatismes de maths en direct, au tableau et sur les téléphones CAP · Bac Pro · 3ᵉ Prépa-Métiers — gratuit, sans compte, sans publicité",
+      "inLanguage": "fr",
+      "keywords": "Jeu, Outil, Maths, Pédagogie, Révisions, PC, Smartphone, En ligne, Bac Pro, CAP, Collège",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1790884299644_idmjdu6dvyo.png"
+    }
+  },
+  {
+    "nom": "Editeur CCF complet Maths Sciences",
+    "adresse": "https://tom-rougeaud.github.io/ccf-maths",
+    "publiee": true,
+    "titre": "Editeur CCF complet Maths Sciences",
+    "description": "Outil de gestion et correction de CCF pour les enseignants de Maths-Sciences en lycée professionnel.",
+    "motsCles": [
+      "Évaluation",
+      "Maths",
+      "Sciences",
+      "Bac Pro",
+      "CAP",
+      "Terminale",
+      "Première"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782679539319_me87icxl51.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Editeur CCF complet Maths Sciences",
+      "url": "https://tom-rougeaud.github.io/ccf-maths",
+      "description": "Outil de gestion et correction de CCF pour les enseignants de Maths-Sciences en lycée professionnel.",
+      "inLanguage": "fr",
+      "keywords": "Évaluation, Maths, Sciences, Bac Pro, CAP, Terminale, Première",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782679539319_me87icxl51.png"
+    }
+  },
+  {
+    "nom": "Manuel de Maths 3ème Série Pro",
+    "adresse": "https://tom-rougeaud.github.io/3eme/",
+    "publiee": true,
+    "titre": "Manuel de Maths 3ème Série Pro",
+    "description": "Manuel interactif où chaque notion tient sur une page, avec des exemples tirés de la pop culture (des séries, des mangas et des jeux que les élèves …",
+    "motsCles": [
+      "Outil",
+      "En ligne",
+      "Maths",
+      "Smartphone"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvbfh0jz-MANUEL_COVER_3PM.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Manuel de Maths 3ème Série Pro",
+      "url": "https://tom-rougeaud.github.io/3eme/",
+      "description": "Manuel interactif où chaque notion tient sur une page, avec des exemples tirés de la pop culture (des séries, des mangas et des jeux que les élèves …",
+      "inLanguage": "fr",
+      "keywords": "Outil, En ligne, Maths, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvbfh0jz-MANUEL_COVER_3PM.png"
+    }
+  },
+  {
+    "nom": "MATHS & MCV - Manuel de Maths Terminale MCV",
+    "adresse": "https://tom-rougeaud.github.io/mcv/terminale/",
+    "publiee": true,
+    "titre": "MATHS & MCV - Manuel de Maths Terminale MCV",
+    "description": "Manuel interactif construit sur de vrais chiffres (ventes, inflation, épargne) pour que les maths de terminale servent à lire le monde commercial. Il se …",
+    "motsCles": [
+      "Cours",
+      "Outil",
+      "En ligne",
+      "Bac Pro",
+      "Maths",
+      "Terminale",
+      "Smartphone"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvaql580-MANUEL_COVER_TMCV.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "MATHS & MCV - Manuel de Maths Terminale MCV",
+      "url": "https://tom-rougeaud.github.io/mcv/terminale/",
+      "description": "Manuel interactif construit sur de vrais chiffres (ventes, inflation, épargne) pour que les maths de terminale servent à lire le monde commercial. Il se …",
+      "inLanguage": "fr",
+      "keywords": "Cours, Outil, En ligne, Bac Pro, Maths, Terminale, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvaql580-MANUEL_COVER_TMCV.png"
+    }
+  },
+  {
+    "nom": "MATHS & MCV - Manuel de Maths 1ère MCV",
+    "adresse": "https://tom-rougeaud.github.io/mcv/1ere/",
+    "publiee": true,
+    "titre": "MATHS & MCV - Manuel de Maths 1ère MCV",
+    "description": "Un manuel interactif et une appli web gratuite qui font des mathématiques de 1MCV un outil du métier.",
+    "motsCles": [
+      "Outil",
+      "Cours",
+      "En ligne",
+      "Bac Pro",
+      "Maths",
+      "Première",
+      "Smartphone"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvaqfsde-MANUEL_COVER_1MCV.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "MATHS & MCV - Manuel de Maths 1ère MCV",
+      "url": "https://tom-rougeaud.github.io/mcv/1ere/",
+      "description": "Un manuel interactif et une appli web gratuite qui font des mathématiques de 1MCV un outil du métier.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Cours, En ligne, Bac Pro, Maths, Première, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvaqfsde-MANUEL_COVER_1MCV.png"
+    }
+  },
+  {
+    "nom": "Manuel de Maths niveau CAP",
+    "adresse": "https://tom-rougeaud.github.io/cap/",
+    "publiee": true,
+    "titre": "Manuel de Maths niveau CAP",
+    "description": "Mathématiques de CAP : des références de la pop culture avec de vraies données, des leçons pas à pas, de l’entraînement corrigé, un problème par chapitre, …",
+    "motsCles": [
+      "PC",
+      "En ligne",
+      "Outil",
+      "CAP",
+      "Smartphone",
+      "IA"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvvj4il4-MANUEL_COVER_CAP.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Manuel de Maths niveau CAP",
+      "url": "https://tom-rougeaud.github.io/cap/",
+      "description": "Mathématiques de CAP : des références de la pop culture avec de vraies données, des leçons pas à pas, de l’entraînement corrigé, un problème par chapitre, …",
+      "inLanguage": "fr",
+      "keywords": "PC, En ligne, Outil, CAP, Smartphone, IA",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvvj4il4-MANUEL_COVER_CAP.png"
+    }
+  },
+  {
+    "nom": "MATHS & MCV - Manuel de Maths 2nde MRCU",
+    "adresse": "https://tom-rougeaud.github.io/mcv/2de/",
+    "publiee": true,
+    "titre": "MATHS & MCV - Manuel de Maths 2nde MRCU",
+    "description": "Un manuel interactif et une appli web gratuite qui font des mathématiques de 2de Bac Pro MRCU un outil du métier.",
+    "motsCles": [
+      "Outil",
+      "Cours",
+      "Évaluation",
+      "Maths",
+      "Pédagogie",
+      "Bac Pro",
+      "Révisions",
+      "PC",
+      "Smartphone",
+      "En ligne",
+      "Tablette",
+      "Seconde"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvaqfcmw-MANUEL_COVER_2nde.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "MATHS & MCV - Manuel de Maths 2nde MRCU",
+      "url": "https://tom-rougeaud.github.io/mcv/2de/",
+      "description": "Un manuel interactif et une appli web gratuite qui font des mathématiques de 2de Bac Pro MRCU un outil du métier.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Cours, Évaluation, Maths, Pédagogie, Bac Pro, Révisions, PC, Smartphone, En ligne, Tablette, Seconde",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvaqfcmw-MANUEL_COVER_2nde.png"
+    }
+  },
+  {
+    "nom": "Maths Allophones Niveau 1",
+    "adresse": "https://tom-rougeaud.github.io/fls/",
+    "publiee": true,
+    "titre": "Maths Allophones Niveau 1",
+    "description": "Outil interactif orienté élèves allophones pour aborder les mathématiques (niveau 1).",
+    "motsCles": [
+      "Outil",
+      "Cours",
+      "Maths",
+      "Pédagogie",
+      "IA",
+      "Smartphone",
+      "PC",
+      "En ligne"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1791679904886_4gswrdkm25n.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Maths Allophones Niveau 1",
+      "url": "https://tom-rougeaud.github.io/fls/",
+      "description": "Outil interactif orienté élèves allophones pour aborder les mathématiques (niveau 1).",
+      "inLanguage": "fr",
+      "keywords": "Outil, Cours, Maths, Pédagogie, IA, Smartphone, PC, En ligne",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1791679904886_4gswrdkm25n.png"
+    }
+  },
+  {
+    "nom": "Maths Allophones Niveau 2",
+    "adresse": "https://tom-rougeaud.github.io/fls2/",
+    "publiee": true,
+    "titre": "Maths Allophones Niveau 2",
+    "description": "Outil interactif orienté élèves allophones pour aborder les mathématiques (niveau 2).",
+    "motsCles": [
+      "Outil",
+      "Cours",
+      "Maths",
+      "Pédagogie",
+      "IA",
+      "Smartphone",
+      "PC",
+      "En ligne"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1791679846043_nt6uacrg44h.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Maths Allophones Niveau 2",
+      "url": "https://tom-rougeaud.github.io/fls2/",
+      "description": "Outil interactif orienté élèves allophones pour aborder les mathématiques (niveau 2).",
+      "inLanguage": "fr",
+      "keywords": "Outil, Cours, Maths, Pédagogie, IA, Smartphone, PC, En ligne",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1791679846043_nt6uacrg44h.png"
+    }
+  },
+  {
+    "nom": "Maths Allophones Niveau 3",
+    "adresse": "https://tom-rougeaud.github.io/fls3/",
+    "publiee": true,
+    "titre": "Maths Allophones Niveau 3",
+    "description": "Outil interactif orienté élèves allophones pour aborder les mathématiques (niveau Bac Pro).",
+    "motsCles": [
+      "Outil",
+      "Cours",
+      "Pédagogie",
+      "Smartphone",
+      "PC",
+      "En ligne",
+      "FLS"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1791734057327_k2rty0lc1h.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Maths Allophones Niveau 3",
+      "url": "https://tom-rougeaud.github.io/fls3/",
+      "description": "Outil interactif orienté élèves allophones pour aborder les mathématiques (niveau Bac Pro).",
+      "inLanguage": "fr",
+      "keywords": "Outil, Cours, Pédagogie, Smartphone, PC, En ligne, FLS",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1791734057327_k2rty0lc1h.png"
+    }
+  },
+  {
+    "nom": "Maths et MCV",
+    "adresse": "https://tom-rougeaud.github.io/mcv/",
+    "publiee": true,
+    "titre": "Maths et MCV",
+    "description": "La vitrine interactive du programme de Bac Pro en Maths pour les Métiers du Commerce et de la Vente.",
+    "motsCles": [
+      "Maths",
+      "Smartphone"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1791398874340_buxpvn69ea.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Maths et MCV",
+      "url": "https://tom-rougeaud.github.io/mcv/",
+      "description": "La vitrine interactive du programme de Bac Pro en Maths pour les Métiers du Commerce et de la Vente.",
+      "inLanguage": "fr",
+      "keywords": "Maths, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1791398874340_buxpvn69ea.png"
+    }
+  },
+  {
+    "nom": "Maths Snake",
+    "adresse": "https://tom-rougeaud.github.io/maths-snake/",
+    "publiee": true,
+    "titre": "Maths Snake",
+    "description": "Maths Snake, c’est le jeu Snake que tout le monde connaît, mais dans une salle de classe : le serpent mange la bonne réponse à une question de maths avant …",
+    "motsCles": [
+      "Jeu",
+      "Révisions",
+      "Maths",
+      "Smartphone"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvbi2375-maths_snake.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Maths Snake",
+      "url": "https://tom-rougeaud.github.io/maths-snake/",
+      "description": "Maths Snake, c’est le jeu Snake que tout le monde connaît, mais dans une salle de classe : le serpent mange la bonne réponse à une question de maths avant …",
+      "inLanguage": "fr",
+      "keywords": "Jeu, Révisions, Maths, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvbi2375-maths_snake.png"
+    }
+  },
+  {
+    "nom": "Lecture+",
+    "adresse": "https://tom-rougeaud.github.io/lecture/",
+    "publiee": true,
+    "titre": "Lecture+",
+    "description": "📖 LECTURE+ — Le prompteur qui fait progresser chaque lecteur",
+    "motsCles": [
+      "Outil",
+      "Bac Pro",
+      "CAP",
+      "Mesure",
+      "Collège",
+      "Tablette",
+      "En ligne",
+      "Smartphone"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1791393691482_kkcf14n461d.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Lecture+",
+      "url": "https://tom-rougeaud.github.io/lecture/",
+      "description": "📖 LECTURE+ — Le prompteur qui fait progresser chaque lecteur",
+      "inLanguage": "fr",
+      "keywords": "Outil, Bac Pro, CAP, Mesure, Collège, Tablette, En ligne, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1791393691482_kkcf14n461d.png"
+    }
+  },
+  {
+    "nom": "TRADMATHS",
+    "adresse": "https://tom-rougeaud.github.io/tradmaths/",
+    "publiee": true,
+    "titre": "TRADMATHS",
+    "description": "Une interface de traduction vocale multilingue pour les cours de mathématiques en classe d'accueil, où chaque mot du glossaire est colorisé identiquement …",
+    "motsCles": [
+      "Outil",
+      "Pédagogie",
+      "En ligne",
+      "Smartphone"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1789328727045_7jajkilb6z.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "TRADMATHS",
+      "url": "https://tom-rougeaud.github.io/tradmaths/",
+      "description": "Une interface de traduction vocale multilingue pour les cours de mathématiques en classe d'accueil, où chaque mot du glossaire est colorisé identiquement …",
+      "inLanguage": "fr",
+      "keywords": "Outil, Pédagogie, En ligne, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1789328727045_7jajkilb6z.png"
+    }
+  },
+  {
+    "nom": "Pourcentage XP",
+    "adresse": "https://tom-rougeaud.github.io/pourcent/",
+    "publiee": true,
+    "titre": "Pourcentage XP",
+    "description": "Travail des automatismes liés aux pourcentages dans le secteur commercial.",
+    "motsCles": [
+      "Jeu",
+      "Outil",
+      "Révisions",
+      "Bac Pro",
+      "En ligne",
+      "Seconde",
+      "Terminale",
+      "Première",
+      "Smartphone"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1789305579363_jpsp7xjszi.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Pourcentage XP",
+      "url": "https://tom-rougeaud.github.io/pourcent/",
+      "description": "Travail des automatismes liés aux pourcentages dans le secteur commercial.",
+      "inLanguage": "fr",
+      "keywords": "Jeu, Outil, Révisions, Bac Pro, En ligne, Seconde, Terminale, Première, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1789305579363_jpsp7xjszi.png"
+    }
+  },
+  {
+    "nom": "Générateur de QCM PRONOTE · Maths Sciences Techno",
+    "adresse": "https://tom-rougeaud.github.io/pronote/",
+    "publiee": true,
+    "titre": "Générateur de QCM PRONOTE · Maths Sciences Techno",
+    "description": "Générez en 30 secondes un QCM à importer dans PRONOTE à partir d'un prompt clé-en-main qui transforme n'importe quelle IA en créateur de QCM pédagogiques.",
+    "motsCles": [
+      "Outil",
+      "Cours",
+      "Évaluation",
+      "Maths",
+      "Sciences",
+      "Pédagogie",
+      "IA",
+      "En ligne"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1785386008980_g2j9q7fb72k.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Générateur de QCM PRONOTE · Maths Sciences Techno",
+      "url": "https://tom-rougeaud.github.io/pronote/",
+      "description": "Générez en 30 secondes un QCM à importer dans PRONOTE à partir d'un prompt clé-en-main qui transforme n'importe quelle IA en créateur de QCM pédagogiques.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Cours, Évaluation, Maths, Sciences, Pédagogie, IA, En ligne",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1785386008980_g2j9q7fb72k.png"
+    }
+  },
+  {
+    "nom": "Fabrique à Prompts - Maths",
+    "adresse": "https://tom-rougeaud.github.io/fabrique-maths/",
+    "publiee": true,
+    "titre": "Fabrique à Prompts - Maths",
+    "description": "Générateur de prompts sur mesure pour réviser les mathématiques en lycée professionnel.",
+    "motsCles": [
+      "Outil",
+      "Cours",
+      "Évaluation",
+      "Maths",
+      "Bac Pro",
+      "CAP",
+      "Révisions",
+      "Exerciseur",
+      "IA",
+      "En ligne"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1785389695831_czz7un2w31j.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Fabrique à Prompts - Maths",
+      "url": "https://tom-rougeaud.github.io/fabrique-maths/",
+      "description": "Générateur de prompts sur mesure pour réviser les mathématiques en lycée professionnel.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Cours, Évaluation, Maths, Bac Pro, CAP, Révisions, Exerciseur, IA, En ligne",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1785389695831_czz7un2w31j.png"
+    }
+  },
+  {
+    "nom": "Lore Master",
+    "adresse": "https://tom-rougeaud.github.io/loremaster/",
+    "publiee": true,
+    "titre": "Lore Master",
+    "description": "Lore Master est un quiz fantasy en direct : un Maître du Jeu ouvre un donjon, et jusqu’à 30 aventuriers le rejoignent depuis leur téléphone avec un code …",
+    "motsCles": [
+      "Jeu",
+      "En ligne",
+      "Smartphone"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvh6fvak-COVERS_CASIER_LORE_MASTER.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Lore Master",
+      "url": "https://tom-rougeaud.github.io/loremaster/",
+      "description": "Lore Master est un quiz fantasy en direct : un Maître du Jeu ouvre un donjon, et jusqu’à 30 aventuriers le rejoignent depuis leur téléphone avec un code …",
+      "inLanguage": "fr",
+      "keywords": "Jeu, En ligne, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/cpn/mvh6fvak-COVERS_CASIER_LORE_MASTER.png"
+    }
+  },
+  {
+    "nom": "Monnaie XP",
+    "adresse": "https://tom-rougeaud.github.io/monnaie-xp/",
+    "publiee": true,
+    "titre": "Monnaie XP",
+    "description": "Jeu éducatif qui transforme l'entraînement au rendu de monnaie en expérience gamifiée.",
+    "motsCles": [
+      "Jeu",
+      "Maths",
+      "Pédagogie",
+      "CAP",
+      "Smartphone"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1785404229821_h7vfpg6ckal.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Monnaie XP",
+      "url": "https://tom-rougeaud.github.io/monnaie-xp/",
+      "description": "Jeu éducatif qui transforme l'entraînement au rendu de monnaie en expérience gamifiée.",
+      "inLanguage": "fr",
+      "keywords": "Jeu, Maths, Pédagogie, CAP, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1785404229821_h7vfpg6ckal.png"
+    }
+  },
+  {
+    "nom": "Chrono Séance (Intéractif)",
+    "adresse": "https://tom-rougeaud.github.io/chrono/",
+    "publiee": true,
+    "titre": "Chrono Séance (Intéractif)",
+    "description": "Outil pédagogique de gestion du temps en classe 100 % local.",
+    "motsCles": [
+      "Outil",
+      "Cours",
+      "Évaluation",
+      "PC",
+      "Activité",
+      "Smartphone"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782681100219_1fugpn6bxia.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Chrono Séance (Intéractif)",
+      "url": "https://tom-rougeaud.github.io/chrono/",
+      "description": "Outil pédagogique de gestion du temps en classe 100 % local.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Cours, Évaluation, PC, Activité, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782681100219_1fugpn6bxia.png"
+    }
+  },
+  {
+    "nom": "ABEL's RUN",
+    "adresse": "https://tom-rougeaud.github.io/ball/",
+    "publiee": true,
+    "titre": "ABEL's RUN",
+    "description": "Jeu de course minimaliste en 3D : une bille à guider du doigt, au pavé tactile ou avec les flèches du clavier, du niveau « Détente » au niveau « Folie ».",
+    "motsCles": [
+      "Jeu",
+      "PC",
+      "Smartphone"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-ball-v1.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "ABEL's RUN",
+      "url": "https://tom-rougeaud.github.io/ball/",
+      "description": "Jeu de course minimaliste en 3D : une bille à guider du doigt, au pavé tactile ou avec les flèches du clavier, du niveau « Détente » au niveau « Folie ».",
+      "inLanguage": "fr",
+      "keywords": "Jeu, PC, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-ball-v1.webp"
+    }
+  },
+  {
+    "nom": "QCM × ZIPGRADE",
+    "adresse": "https://tom-rougeaud.github.io/zipgrade/",
+    "publiee": true,
+    "titre": "QCM × ZIPGRADE",
+    "description": "Créez des QCM pédagogiques à importer et corriger automatiquement sur l'outil Zipgrade.",
+    "motsCles": [
+      "Outil",
+      "Évaluation",
+      "Maths",
+      "Sciences"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782333201166_o1g4za5ysf8.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "QCM × ZIPGRADE",
+      "url": "https://tom-rougeaud.github.io/zipgrade/",
+      "description": "Créez des QCM pédagogiques à importer et corriger automatiquement sur l'outil Zipgrade.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Évaluation, Maths, Sciences",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782333201166_o1g4za5ysf8.png"
+    }
+  },
+  {
+    "nom": "Editeur QCM x Plickers",
+    "adresse": "https://tom-rougeaud.github.io/QCM/",
+    "publiee": true,
+    "titre": "Editeur QCM x Plickers",
+    "description": "Générez en 30 sec des QCM pédagogiques (maths sciences et techno) adaptés au Lycée Pro à importer dans l'outil Plickers.",
+    "motsCles": [
+      "Outil",
+      "Évaluation",
+      "Maths",
+      "Sciences",
+      "Pédagogie",
+      "IA",
+      "En ligne"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782679411840_t7jd1r0j1qr.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Editeur QCM x Plickers",
+      "url": "https://tom-rougeaud.github.io/QCM/",
+      "description": "Générez en 30 sec des QCM pédagogiques (maths sciences et techno) adaptés au Lycée Pro à importer dans l'outil Plickers.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Évaluation, Maths, Sciences, Pédagogie, IA, En ligne",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782679411840_t7jd1r0j1qr.png"
+    }
+  },
+  {
+    "nom": "Progression Maths-Sciences et Techno en Lycée Pro",
+    "adresse": "https://tom-rougeaud.github.io/progression",
+    "publiee": true,
+    "titre": "Progression Maths-Sciences et Techno en Lycée Pro",
+    "description": "Suivez votre progression pédagogique en Lycée Pro (Maths Sciences et Techno)",
+    "motsCles": [
+      "Pédagogie",
+      "Bac Pro",
+      "CAP"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782679508873_ibl46e3vdi.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Progression Maths-Sciences et Techno en Lycée Pro",
+      "url": "https://tom-rougeaud.github.io/progression",
+      "description": "Suivez votre progression pédagogique en Lycée Pro (Maths Sciences et Techno)",
+      "inLanguage": "fr",
+      "keywords": "Pédagogie, Bac Pro, CAP",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782679508873_ibl46e3vdi.png"
+    }
+  },
+  {
+    "nom": "Grille Automatisée Oral DNB",
+    "adresse": "https://tom-rougeaud.github.io/oral-dnb/",
+    "publiee": true,
+    "titre": "Grille Automatisée Oral DNB",
+    "description": "Outil d'évaluation éditable pour l'oral du DNB en 3ème, avec notes et bilan automatisé, chronomètre intégré.",
+    "motsCles": [
+      "Outil",
+      "Évaluation",
+      "Smartphone",
+      "PC"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782242354432_6njsciyw04e.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Grille Automatisée Oral DNB",
+      "url": "https://tom-rougeaud.github.io/oral-dnb/",
+      "description": "Outil d'évaluation éditable pour l'oral du DNB en 3ème, avec notes et bilan automatisé, chronomètre intégré.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Évaluation, Smartphone, PC",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782242354432_6njsciyw04e.png"
+    }
+  },
+  {
+    "nom": "Casier Pédagogique Numérique",
+    "adresse": "https://tom-rougeaud.github.io/casier",
+    "publiee": true,
+    "titre": "Casier Pédagogique Numérique",
+    "description": "Centralisez toutes vos ressources ou outils pédagogiques que vous avez créés, vous seul(e) aurez accès aux ressources affichées.",
+    "motsCles": [
+      "Outil",
+      "Pédagogie",
+      "IA",
+      "PC",
+      "IA & Numérique",
+      "Projet",
+      "En ligne",
+      "Hors ligne"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782320677718_4xg4h0eq8mc.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Casier Pédagogique Numérique",
+      "url": "https://tom-rougeaud.github.io/casier",
+      "description": "Centralisez toutes vos ressources ou outils pédagogiques que vous avez créés, vous seul(e) aurez accès aux ressources affichées.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Pédagogie, IA, PC, IA & Numérique, Projet, En ligne, Hors ligne",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1782320677718_4xg4h0eq8mc.png"
+    }
+  },
+  {
+    "nom": "C'est moi le prof aujourd'hui !",
+    "adresse": "https://tom-rougeaud.github.io/jeu-erreur-maths/",
+    "publiee": true,
+    "titre": "C'est moi le prof aujourd'hui !",
+    "description": "Jeu pédagogique où l'apprenant devient correcteur, et doit justifier ses choix.",
+    "motsCles": [
+      "Jeu",
+      "Maths",
+      "Révisions",
+      "Smartphone"
+    ],
+    "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1785405472173_aht6ev3j4mu.png",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "C'est moi le prof aujourd'hui !",
+      "url": "https://tom-rougeaud.github.io/jeu-erreur-maths/",
+      "description": "Jeu pédagogique où l'apprenant devient correcteur, et doit justifier ses choix.",
+      "inLanguage": "fr",
+      "keywords": "Jeu, Maths, Révisions, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://idctzlupjkczmstdlyfn.supabase.co/storage/v1/object/public/images/1785405472173_aht6ev3j4mu.png"
+    }
+  },
+  {
+    "nom": "Adaptallo",
+    "adresse": "https://tom-rougeaud.github.io/adaptallo/",
+    "publiee": true,
+    "titre": "Adaptallo",
+    "description": "Des documents en français accessible, avec étayages, pour les élèves allophones : Adaptallo prépare le prompt d’adaptation et aide à vérifier le résultat.",
+    "motsCles": [
+      "Outil",
+      "Pédagogie",
+      "IA",
+      "FLS",
+      "PC",
+      "Smartphone",
+      "En ligne",
+      "Hors ligne"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-adaptallo-v3.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Adaptallo",
+      "url": "https://tom-rougeaud.github.io/adaptallo/",
+      "description": "Des documents en français accessible, avec étayages, pour les élèves allophones : Adaptallo prépare le prompt d’adaptation et aide à vérifier le résultat.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Pédagogie, IA, FLS, PC, Smartphone, En ligne, Hors ligne",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-adaptallo-v3.webp"
+    }
+  },
+  {
+    "nom": "Maths MLDS · Mes maths pas à pas",
+    "adresse": "https://tom-rougeaud.github.io/mlds/",
+    "publiee": true,
+    "titre": "Maths MLDS · Mes maths pas à pas",
+    "description": "Entraînement MLDS : dix thèmes de maths, trois paliers chacun, de la fin de collège au niveau bac pro.",
+    "motsCles": [
+      "Outil",
+      "Exerciseur",
+      "Maths",
+      "Révisions",
+      "Pédagogie",
+      "Collège",
+      "Bac Pro",
+      "PC",
+      "Smartphone",
+      "En ligne"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-mlds-v3.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Maths MLDS · Mes maths pas à pas",
+      "url": "https://tom-rougeaud.github.io/mlds/",
+      "description": "Entraînement MLDS : dix thèmes de maths, trois paliers chacun, de la fin de collège au niveau bac pro.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Exerciseur, Maths, Révisions, Pédagogie, Collège, Bac Pro, PC, Smartphone, En ligne",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-mlds-v3.webp"
+    }
+  },
+  {
+    "nom": "Le numérique en français",
+    "adresse": "https://github.com/tom-rougeaud/numerique-allophones/blob/main/cahier/le-numerique-en-francais_eleve.pdf",
+    "publiee": true,
+    "titre": "Le numérique en français",
+    "description": "Cahier de vocabulaire du numérique en français langue seconde (46 pages, PDF) pour les élèves allophones qui débutent en français et à l’ordinateur.",
+    "motsCles": [
+      "Cours",
+      "Pédagogie",
+      "FLS",
+      "Activité"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-numerique-v3.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Le numérique en français",
+      "url": "https://github.com/tom-rougeaud/numerique-allophones/blob/main/cahier/le-numerique-en-francais_eleve.pdf",
+      "description": "Cahier de vocabulaire du numérique en français langue seconde (46 pages, PDF) pour les élèves allophones qui débutent en français et à l’ordinateur.",
+      "inLanguage": "fr",
+      "keywords": "Cours, Pédagogie, FLS, Activité",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-numerique-v3.webp"
+    }
+  },
+  {
+    "nom": "Manga Master",
+    "adresse": "https://tom-rougeaud.github.io/mangamaster/",
+    "publiee": true,
+    "titre": "Manga Master",
+    "description": "Le quiz en direct des fans de mangas et d’animés : un(e) Sensei ouvre un dojo, les apprenti(e)s rejoignent avec un code ou un QR code.",
+    "motsCles": [
+      "Jeu",
+      "Activité",
+      "PC",
+      "Smartphone",
+      "En ligne"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-mangamaster-v3.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Manga Master",
+      "url": "https://tom-rougeaud.github.io/mangamaster/",
+      "description": "Le quiz en direct des fans de mangas et d’animés : un(e) Sensei ouvre un dojo, les apprenti(e)s rejoignent avec un code ou un QR code.",
+      "inLanguage": "fr",
+      "keywords": "Jeu, Activité, PC, Smartphone, En ligne",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-mangamaster-v3.webp"
+    }
+  },
+  {
+    "nom": "La fuite d’Abel",
+    "adresse": "https://tom-rougeaud.github.io/fuite-abel/",
+    "publiee": true,
+    "titre": "La fuite d’Abel",
+    "description": "Jeu de course en 3D pour les jeunes enfants : on court, on saute, on se baisse, on ramasse des pièces et on échappe au poursuivant.",
+    "motsCles": [
+      "Jeu",
+      "PC",
+      "Smartphone",
+      "En ligne"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-fuite-abel-v3.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "La fuite d’Abel",
+      "url": "https://tom-rougeaud.github.io/fuite-abel/",
+      "description": "Jeu de course en 3D pour les jeunes enfants : on court, on saute, on se baisse, on ramasse des pièces et on échappe au poursuivant.",
+      "inLanguage": "fr",
+      "keywords": "Jeu, PC, Smartphone, En ligne",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-fuite-abel-v3.webp"
+    }
+  },
+  {
+    "nom": "XY Shooter",
+    "adresse": "https://tom-rougeaud.github.io/shooter-xy/",
+    "publiee": true,
+    "titre": "XY Shooter",
+    "description": "Serious game sur les fonctions : coordonnées, trajectoires affines et paraboliques, discriminant et racines.",
+    "motsCles": [
+      "Jeu",
+      "Maths",
+      "Exerciseur",
+      "Révisions",
+      "Première",
+      "Bac Pro",
+      "PC",
+      "En ligne"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-shooter-xy-v3.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "XY Shooter",
+      "url": "https://tom-rougeaud.github.io/shooter-xy/",
+      "description": "Serious game sur les fonctions : coordonnées, trajectoires affines et paraboliques, discriminant et racines.",
+      "inLanguage": "fr",
+      "keywords": "Jeu, Maths, Exerciseur, Révisions, Première, Bac Pro, PC, En ligne",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-shooter-xy-v3.webp"
+    }
+  },
+  {
+    "nom": "BLOCMATHS Équations",
+    "adresse": "https://tom-rougeaud.github.io/equations/",
+    "publiee": true,
+    "titre": "BLOCMATHS Équations",
+    "description": "Jeu de manipulation de blocs qui guide pas à pas vers la résolution d’équations, sur plusieurs niveaux de difficulté.",
+    "motsCles": [
+      "Jeu",
+      "Maths",
+      "Exerciseur",
+      "Pédagogie",
+      "Collège",
+      "CAP",
+      "En ligne",
+      "Smartphone"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-equations-v3.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "BLOCMATHS Équations",
+      "url": "https://tom-rougeaud.github.io/equations/",
+      "description": "Jeu de manipulation de blocs qui guide pas à pas vers la résolution d’équations, sur plusieurs niveaux de difficulté.",
+      "inLanguage": "fr",
+      "keywords": "Jeu, Maths, Exerciseur, Pédagogie, Collège, CAP, En ligne, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-equations-v3.webp"
+    }
+  },
+  {
+    "nom": "Exercices Clavier",
+    "adresse": "https://tom-rougeaud.github.io/mlds/clavier/",
+    "publiee": true,
+    "titre": "Exercices Clavier",
+    "description": "Jeu pour s’entraîner à taper au clavier : phrases tirées au hasard, 10 niveaux progressifs, mode allophone, défi paragraphe chronométré et score sur 100.",
+    "motsCles": [
+      "Jeu",
+      "Outil",
+      "Exerciseur",
+      "Pédagogie",
+      "Activité",
+      "PC",
+      "En ligne",
+      "Hors ligne"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-exercices-clavier-v1.4.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Exercices Clavier",
+      "url": "https://tom-rougeaud.github.io/mlds/clavier/",
+      "description": "Jeu pour s’entraîner à taper au clavier : phrases tirées au hasard, 10 niveaux progressifs, mode allophone, défi paragraphe chronométré et score sur 100.",
+      "inLanguage": "fr",
+      "keywords": "Jeu, Outil, Exerciseur, Pédagogie, Activité, PC, En ligne, Hors ligne",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-exercices-clavier-v1.4.webp"
+    }
+  },
+  {
+    "nom": "Tableau Virtuel",
+    "adresse": "https://tom-rougeaud.github.io/tableau/",
+    "publiee": true,
+    "titre": "Tableau Virtuel",
+    "description": "Présenter des contenus sur un ordinateur en le pilotant depuis son téléphone, même sur un autre réseau, dans un espace privé protégé par mot de passe et …",
+    "motsCles": [
+      "Outil",
+      "Pédagogie",
+      "PC",
+      "Smartphone",
+      "En ligne"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-tableau-virtuel-v1.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Tableau Virtuel",
+      "url": "https://tom-rougeaud.github.io/tableau/",
+      "description": "Présenter des contenus sur un ordinateur en le pilotant depuis son téléphone, même sur un autre réseau, dans un espace privé protégé par mot de passe et …",
+      "inLanguage": "fr",
+      "keywords": "Outil, Pédagogie, PC, Smartphone, En ligne",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-tableau-virtuel-v1.webp"
+    }
+  },
+  {
+    "nom": "Pimp My Font",
+    "adresse": "https://tom-rougeaud.github.io/font/",
+    "publiee": true,
+    "titre": "Pimp My Font",
+    "description": "Fabrique ta propre police (.ttf) à partir de lettres dessinées à la main, sur écran ou sur une fiche papier.",
+    "motsCles": [
+      "Outil",
+      "Projet",
+      "PC",
+      "Smartphone",
+      "Tablette",
+      "Hors ligne"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-pimp-my-font-v1.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Pimp My Font",
+      "url": "https://tom-rougeaud.github.io/font/",
+      "description": "Fabrique ta propre police (.ttf) à partir de lettres dessinées à la main, sur écran ou sur une fiche papier.",
+      "inLanguage": "fr",
+      "keywords": "Outil, Projet, PC, Smartphone, Tablette, Hors ligne",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-pimp-my-font-v1.webp"
+    }
+  },
+  {
+    "nom": "Réviser en maths",
+    "adresse": "https://tom-rougeaud.github.io/revise/",
+    "publiee": true,
+    "titre": "Réviser en maths",
+    "description": "Révisions de CAP (9 chapitres), de 2de Bac Pro (8 chapitres) et de 3e Prépa-Métiers (10 chapitres) : fiche, glossaire, cartes flash, automatismes, QCM aux …",
+    "motsCles": [
+      "Révisions",
+      "Cours",
+      "Exerciseur",
+      "Collège",
+      "Maths",
+      "PC",
+      "Smartphone",
+      "Tablette",
+      "Hors ligne"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-reviser-en-maths-v1.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Réviser en maths",
+      "url": "https://tom-rougeaud.github.io/revise/",
+      "description": "Révisions de CAP (9 chapitres), de 2de Bac Pro (8 chapitres) et de 3e Prépa-Métiers (10 chapitres) : fiche, glossaire, cartes flash, automatismes, QCM aux …",
+      "inLanguage": "fr",
+      "keywords": "Révisions, Cours, Exerciseur, Collège, Maths, PC, Smartphone, Tablette, Hors ligne",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-reviser-en-maths-v1.webp"
+    }
+  },
+  {
+    "nom": "Évaluations de maths",
+    "adresse": "https://tom-rougeaud.github.io/evaluation/",
+    "publiee": true,
+    "titre": "Évaluations de maths",
+    "description": "Évaluations en ligne corrigées automatiquement (CAP, 2de Bac Pro et 3e Prépa-Métiers) : QCM et valeurs à écrire, code personnel par élève, correction …",
+    "motsCles": [
+      "Évaluation",
+      "Maths",
+      "Collège",
+      "Outil",
+      "En ligne",
+      "PC",
+      "Smartphone",
+      "Tablette"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-evaluations-v2.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Évaluations de maths",
+      "url": "https://tom-rougeaud.github.io/evaluation/",
+      "description": "Évaluations en ligne corrigées automatiquement (CAP, 2de Bac Pro et 3e Prépa-Métiers) : QCM et valeurs à écrire, code personnel par élève, correction …",
+      "inLanguage": "fr",
+      "keywords": "Évaluation, Maths, Collège, Outil, En ligne, PC, Smartphone, Tablette",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-evaluations-v2.webp"
+    }
+  },
+  {
+    "nom": "YT-DL-TR, téléchargeur audio et vidéo",
+    "adresse": "https://github.com/tom-rougeaud/yt",
+    "publiee": true,
+    "titre": "YT-DL-TR, téléchargeur audio et vidéo",
+    "description": "Télécharge l’audio (MP3, 192 kbit/s) ou la vidéo (MP4) d’un lien, dans le dossier de ton choix. Option : découpe l’audio en tronçons de 10 min, 30 min, 1 …",
+    "motsCles": [
+      "Outil",
+      "PC"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-yt-dl-v1.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "YT-DL-TR, téléchargeur audio et vidéo",
+      "url": "https://github.com/tom-rougeaud/yt",
+      "description": "Télécharge l’audio (MP3, 192 kbit/s) ou la vidéo (MP4) d’un lien, dans le dossier de ton choix. Option : découpe l’audio en tronçons de 10 min, 30 min, 1 …",
+      "inLanguage": "fr",
+      "keywords": "Outil, PC",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-yt-dl-v1.webp"
+    }
+  },
+  {
+    "nom": "NonoPix, nonogrammes en ligne",
+    "adresse": "https://tom-rougeaud.github.io/nonopix/",
+    "publiee": false,
+    "titre": "NonoPix, nonogrammes en ligne",
+    "description": "Jeu de logique : retrouve l’image grâce aux nombres en bordure. Quatre niveaux, tutoriel animé, chrono et records par niveau.",
+    "motsCles": [
+      "Jeu",
+      "Maths",
+      "Collège",
+      "En ligne",
+      "PC",
+      "Smartphone",
+      "Tablette"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-nonopix-v5.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "NonoPix, nonogrammes en ligne",
+      "url": "https://tom-rougeaud.github.io/nonopix/",
+      "description": "Jeu de logique : retrouve l’image grâce aux nombres en bordure. Quatre niveaux, tutoriel animé, chrono et records par niveau.",
+      "inLanguage": "fr",
+      "keywords": "Jeu, Maths, Collège, En ligne, PC, Smartphone, Tablette",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-nonopix-v5.webp"
+    }
+  }
+]

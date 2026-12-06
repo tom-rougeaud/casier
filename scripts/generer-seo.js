@@ -23,6 +23,12 @@ const publiees = ressources.filter(r => r.pub).sort((a, b) => a.o - b.o);
 
 const echapper = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// Nom de fichier d’une couverture, dérivé de l’adresse (même règle que telecharger-couvertures.js).
+function nomCouverture(url) {
+  const chemin = url.replace(/^https?:\/\/[^/]+\//, '').replace(/\/+$/, '');
+  return chemin.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'casier';
+}
+
 // Description courte pour les moteurs de recherche : 150 caractères maximum, coupée au mot.
 function descriptionCourte(texte) {
   const propre = String(texte || '').replace(/\s+/g, ' ').trim();
@@ -37,6 +43,10 @@ const items = publiees.map(r => {
   // Les couvertures hébergées dans le Casier restent utilisables par les pages rétro.
   const local = r.img && r.img.startsWith('https://tom-rougeaud.github.io/casier/covers/');
   if (local) it.i = r.img.replace('https://tom-rougeaud.github.io/casier/', '');
+  // Image téléchargée par scripts/telecharger-couvertures.js (nom dérivé de l’adresse).
+  const nom = nomCouverture(r.u);
+  const extension = (r.img && path.extname(new URL(r.img).pathname)) || '.png';
+  if (!it.i && fs.existsSync(path.join(RACINE, 'covers', nom + extension))) it.i = 'covers/' + nom + extension;
   return it;
 });
 const donnees = '/*\n  Projet : Casier — liste des fiches publiées  ·  Généré le ' + AUJOURDHUI + ' par scripts/generer-seo.js\n' +

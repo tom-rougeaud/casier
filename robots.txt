@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tom-rougeaud.github.io/casier/sitemap.xml

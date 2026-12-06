@@ -599,6 +599,21 @@ window.CASIER = {
    "PC"
   ],
   "i": "covers/cover-yt-dl-v1.webp"
+ },
+ {
+  "t": "NonoPix, nonogrammes en ligne",
+  "u": "https://tom-rougeaud.github.io/nonopix/",
+  "x": "Jeu de logique : retrouve l’image grâce aux nombres en bordure. Quatre niveaux, tutoriel animé, chrono et records par niveau.",
+  "g": [
+   "Jeu",
+   "Maths",
+   "Collège",
+   "En ligne",
+   "PC",
+   "Smartphone",
+   "Tablette"
+  ],
+  "i": "covers/cover-nonopix-v5.webp"
  }
 ]
 };

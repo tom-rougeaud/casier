@@ -1182,7 +1182,7 @@
   {
     "nom": "NonoPix, nonogrammes en ligne",
     "adresse": "https://tom-rougeaud.github.io/nonopix/",
-    "publiee": false,
+    "publiee": true,
     "titre": "NonoPix, nonogrammes en ligne",
     "description": "Jeu de logique : retrouve l’image grâce aux nombres en bordure. Quatre niveaux, tutoriel animé, chrono et records par niveau.",
     "motsCles": [

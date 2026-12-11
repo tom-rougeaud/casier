@@ -47,7 +47,8 @@ body.sans-effets #fx,body.sans-effets #reflet{display:none}
 /* Boutons du moniteur : boutons invisibles posés sur la photo */
 #boutons{position:absolute;inset:0;z-index:4;pointer-events:none}
 .mb{position:absolute;pointer-events:auto;margin:0;padding:0;border:0;border-radius:14px;background:transparent;cursor:pointer;width:3.1%;height:3.2%;transform:translate(-50%,-50%)}
-.mb.rond{width:2.3%;height:4.1%;border-radius:50%}
+.mb.cd{width:4.6%;height:4.6%;border-radius:8px}
+.mb.rond{width:5.2%;height:9.2%;border-radius:50%} /* zone large : le bouton de la tour est coupé par le bord de la photo */
 .mb:hover{background:rgba(255,255,255,.12)}
 .mb:active,.mb.appuye{background:rgba(0,0,0,.18);box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
 .mb:focus-visible{outline:2px solid #3a7bd5;outline-offset:2px}
@@ -117,7 +118,8 @@ function afficher(titre, niveau) {
 var BOUTONS = [
   ["Marche / arrêt", 648, 798, marche], ["Volume moins", 707, 798, function () { regler(-1); }], ["Volume plus", 766, 798, function () { regler(1); }],
   ["Effets d’écran", 825, 798, basculerEffets], ["Luminosité", 884, 798, luminosite],
-  ["Bouton marche de l’unité centrale", 1663, 850, demarrerOrdi, "rond"]
+  ["Bouton marche de l’unité centrale", 1655, 850, demarrerOrdi, "rond"],
+  ["Lecteur de CD-ROM : démarrer l’ordinateur", 1625, 642, demarrerOrdi, "cd"]
 ];
 BOUTONS.forEach(function (b) {
   var t = document.createElement("button"); t.type = "button"; t.className = "mb" + (b[4] ? " " + b[4] : ""); t.setAttribute("aria-label", b[0]); t.title = b[0];

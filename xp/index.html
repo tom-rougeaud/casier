@@ -8,7 +8,7 @@
 <title>Casier XP — Casier Pédagogique Numérique</title>
 <meta name="description" content="Casier Pédagogique Numérique, version Windows XP : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
 <!--
-  Projet : Casier V4 « XP »  ·  Version : 2.3.1  ·  Date : 11/12/2026
+  Projet : Casier V4 « XP »  ·  Version : 2.3.3  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Habillage rétro (style bleu et vert du début des années 2000) du Casier Pédagogique Numérique.
@@ -375,6 +375,7 @@ function iconeDe(it) { return (FAMILLES[it.k] || FAMILLES.O).icone; }
    refus : action impossible · corbeille : suppression */
 var CLE_SON = "casierxp_v2_son";        /* clé de stockage : appli + version du schéma */
 var sonActif = lire(CLE_SON) !== "off", volumeSon = 0.7, cacheSons = {}, introFinie = false;
+var enDemarrage = true; /* vrai pendant tout le démarrage : seuls les sons de démarrage sont joués (ni clic, ni ventilateur, ni disque) */
 /* Joue un son court (ignoré si le son est coupé ou si le navigateur refuse la lecture automatique). */
 function son(nom) {
   if (!sonActif) return;
@@ -390,11 +391,11 @@ function basculerSon() {
 /* Le moniteur (page parente) peut régler le volume avec ses touches < et >. */
 window.addEventListener("message", function (e) {
   if (e.origin !== window.location.origin || !e.data || e.data.casier !== "volume") return;
-  var v = +e.data.v; if (v >= 0 && v <= 1) { volumeSon = v; if (amb.gain) amb.gain.gain.value = v; if (amb.audio) amb.audio.volume = Math.min(1, v * 0.6); son("info"); }
+  var v = +e.data.v; if (v >= 0 && v <= 1) { volumeSon = v; if (amb.gain) amb.gain.gain.value = v;  son("info"); }
 });
 
 /* ===== SECTION : Bruits d’ordinateur d’époque (synthétisés, aucun fichier) : clics de souris, ventilateur, disque dur ===== */
-var ctxAudio = null, amb = { actif: false, noeuds: [], gain: null, tmr: null, audio: null }, pcEteint = false;
+var ctxAudio = null, amb = { actif: false, noeuds: [], gain: null, tmr: null, audio: null, fond: null, vol: 0.2 }, pcEteint = false;
 function audio() {
   if (!ctxAudio) { var C = window.AudioContext || window.webkitAudioContext; if (C) { try { ctxAudio = new C(); } catch (e) { ctxAudio = null; } } }
   if (ctxAudio && ctxAudio.state === "suspended") { try { ctxAudio.resume(); } catch (e) { /* ignoré */ } }
@@ -402,6 +403,7 @@ function audio() {
 }
 /* Petit bruit sec filtré (base du clic de souris et du tic du disque dur). */
 function tic(f, vol, duree, ou) {
+  if (enDemarrage) return;
   var c = audio(); if (!c) return;
   var n = Math.max(8, Math.floor(c.sampleRate * duree)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
   for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n * 0.22));
@@ -410,8 +412,14 @@ function tic(f, vol, duree, ou) {
   src.connect(fl); fl.connect(g); g.connect(ou || c.destination); src.start();
 }
 /* Clic de souris : appui (un peu grave) et relâchement (plus sec), comme un micro-interrupteur. */
+var clicsWav = {};
 function clicSouris(relache) {
-  if (!sonActif || pcEteint) return;
+  if (!sonActif || pcEteint || enDemarrage) return;
+  try { /* vrai bruit de souris (appui puis relâchement), joué depuis un fichier */
+    var k = relache ? "haut" : "bas", a = clicsWav[k] || (clicsWav[k] = new Audio("sons/clic-" + k + ".wav"));
+    a.volume = Math.min(1, volumeSon * 0.9); a.currentTime = 0; var r = a.play(); if (r && r.catch) r.catch(function () { /* refusé : sans son */ });
+    return;
+  } catch (e) { /* repli : version synthétisée ci-dessous */ }
   tic(relache ? 3000 : 2000, relache ? 0.28 : 0.42, 0.022);
   var c = audio(); if (!c) return;
   var o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
@@ -430,16 +438,29 @@ function disque(n) {
 /* Ronronnement réel : enregistrement de 8 s en boucle (ventilateurs du boîtier et de l’alimentation, disque du CD-ROM, disque dur).
    Repli sur la synthèse ci-dessous si le fichier ne peut pas être lu. */
 function demarrerAmbiance() {
-  if (amb.actif || !sonActif || pcEteint) return;
+  if (amb.actif || !sonActif || pcEteint || enDemarrage) return;
   try {
-    var a = new Audio("sons/ventilo.wav"); a.loop = true; a.volume = Math.min(1, volumeSon * 0.6);
-    a.addEventListener("error", function () { if (amb.audio === a) { clearTimeout(amb.tmr); amb.audio = null; amb.actif = false; demarrerAmbianceSynthese(); } });
-    var pr = a.play(); amb.audio = a; amb.actif = true;
-    if (pr && pr.catch) pr.catch(function () { if (amb.audio === a) { clearTimeout(amb.tmr); amb.audio = null; amb.actif = false; } }); /* lecture refusée : on réessaiera au prochain geste */
+    var A = [new Audio("sons/ventilo.wav"), new Audio("sons/ventilo.wav")], cur = 0, FOND = 1.5; /* FOND : durée du fondu entre deux tours (s) */
+    A.forEach(function (a) { a.loop = false; a.volume = 0; a.addEventListener("error", function () { if (amb.audio === A) { arreterAmbiance(); demarrerAmbianceSynthese(); } }); });
+    amb.audio = A; amb.actif = true; amb.vol = 0.2; /* niveau discret : le fond sonore ne doit jamais couvrir le reste */
+    var pr = A[0].play(); A[0].volume = volumeSon * amb.vol;
+    if (pr && pr.catch) pr.catch(function () { if (amb.audio === A) arreterAmbiance(); }); /* lecture refusée : on réessaiera au prochain geste */
+    /* Toutes les 80 ms : près de la fin du fichier, le suivant démarre et les volumes se croisent (puissance constante). */
+    amb.fond = setInterval(function () {
+      var a = A[cur], b = A[1 - cur], V = volumeSon * amb.vol;
+      if (!a.duration || isNaN(a.duration)) return;
+      var reste = a.duration - a.currentTime;
+      if (reste <= FOND) {
+        if (b.paused) { b.currentTime = 0; var q = b.play(); if (q && q.catch) q.catch(function () { /* ignoré */ }); }
+        var u = Math.min(1, Math.max(0, 1 - reste / FOND));
+        a.volume = V * Math.cos(u * Math.PI / 2); b.volume = V * Math.sin(u * Math.PI / 2);
+        if (reste <= 0.1) { a.pause(); a.currentTime = 0; cur = 1 - cur; }
+      } else { a.volume = V; }
+    }, 80);
     (function rodage() { /* de temps en temps, le disque dur s’agite */
       amb.tmr = setTimeout(function () { disque(2 + Math.floor(Math.random() * 5)); rodage(); }, 2500 + Math.random() * 6000);
     })();
-  } catch (e) { amb.audio = null; amb.actif = false; demarrerAmbianceSynthese(); }
+  } catch (e) { arreterAmbiance(); demarrerAmbianceSynthese(); }
 }
 /* Version de secours : bruit synthétisé (ventilateur grave + souffle + ronflement). */
 function demarrerAmbianceSynthese() {
@@ -464,7 +485,8 @@ function demarrerAmbianceSynthese() {
 }
 function arreterAmbiance() {
   clearTimeout(amb.tmr);
-  if (amb.audio) { try { amb.audio.pause(); } catch (e) { /* ignoré */ } amb.audio = null; }
+  clearInterval(amb.fond);
+  if (amb.audio) { amb.audio.forEach(function (a) { try { a.pause(); } catch (e) { /* ignoré */ } }); amb.audio = null; }
   amb.noeuds.forEach(function (n) { try { n.stop(); } catch (e) { /* ignoré */ } });
   try { if (amb.gain) amb.gain.disconnect(); } catch (e) { /* ignoré */ }
   amb.noeuds = []; amb.gain = null; amb.actif = false;
@@ -1153,7 +1175,7 @@ var ecranDem = document.getElementById("demarrage"), ecranArret = document.getEl
 /* Joue l’écran de démarrage puis révèle le bureau. */
 function demarrer(redemarrage) {
   ecranArret.hidden = true; ecranDem.hidden = false;
-  if (redemarrage) { pcEteint = false; demarrerAmbiance(); son("demarrage"); } /* allumage : le son dure 4 s, l’écran de démarrage aussi */
+  if (redemarrage) { pcEteint = false; enDemarrage = true; arreterAmbiance(); son("demarrage"); } /* allumage : le son dure 4 s, l’écran de démarrage aussi */
   var barre = document.getElementById("prog-barre"), pas = 0;
   var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, total = reduit ? 2 : (redemarrage ? 42 : 16);
   clearInterval(minuteurDem);
@@ -1161,7 +1183,9 @@ function demarrer(redemarrage) {
   ecranDem.focus();
 }
 /* Termine le démarrage. */
-function finDemarrage() { clearInterval(minuteurDem); ecranDem.hidden = true; if (introFinie) son("session"); }
+function finDemarrage() { clearInterval(minuteurDem); ecranDem.hidden = true; if (introFinie) son("session"); finSonsDemarrage(); }
+/* Quand l’intro et l’écran de démarrage sont terminés, le ronronnement de l’ordinateur peut commencer. */
+function finSonsDemarrage() { if (enDemarrage && introFinie && ecranDem.hidden) { enDemarrage = false; demarrerAmbiance(); } }
 ecranArret.addEventListener("click", function () { demarrer(true); });
 ecranArret.addEventListener("keydown", function (e) { if (e.key === "Enter") demarrer(true); });
 /* Boîte « Arrêter » (simulation : la page reste ouverte). */
@@ -1535,7 +1559,7 @@ demarrer();
 var VUE_THEMES = false;
 try { VUE_THEMES = new URLSearchParams(window.location.search).get("vue") === "themes"; } catch (e) { /* ancien navigateur : démarrage normal */ }
 if (VUE_THEMES) { introFinie = true; finDemarrage(); ouvrirThemes(); }
-else if (window.INTROS) INTROS.lancer("xp", function () { introFinie = true; son("session"); });
+else if (window.INTROS) INTROS.lancer("xp", function () { introFinie = true; son("session"); finSonsDemarrage(); });
 else introFinie = true;
 })();
 </script>

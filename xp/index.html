@@ -8,7 +8,7 @@
 <title>Casier XP — Casier Pédagogique Numérique</title>
 <meta name="description" content="Casier Pédagogique Numérique, version Windows XP : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
 <!--
-  Projet : Casier V4 « XP »  ·  Version : 2.2.0  ·  Date : 11/12/2026
+  Projet : Casier V4 « XP »  ·  Version : 2.2.1  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Habillage rétro (style bleu et vert du début des années 2000) du Casier Pédagogique Numérique.
@@ -226,8 +226,11 @@ table.det tr.sel td{background:#316ac5}
 
 /* ===== SECTION : Dans le moniteur (écran bombé) : marges de sécurité, rien dans les coins ===== */
 .cadre #icones{left:38px;top:34px;right:38px;bottom:14px}
-.cadre #barre{padding:0 40px 0 34px}
-.cadre #bureau{bottom:36px}
+.cadre #barre{height:70px;align-items:flex-start;padding:0 52px 0 50px} /* barre plus haute : le bouton démarrer reste au-dessus de la courbure du bas de l’écran */
+.cadre #taches{margin-top:4px}
+.cadre #zone-notif{margin-top:3px}
+.cadre #bureau{bottom:70px}
+.cadre #menu-demarrer{bottom:70px;left:30px}
 .cadre .fenetre.max{left:18px!important;top:14px!important;width:calc(100% - 36px)!important;height:calc(100% - 14px)!important}
 </style>
 </head>
@@ -266,7 +269,7 @@ table.det tr.sel td{background:#316ac5}
 
 /* ===== SECTION : Constantes ===== */
 var CLE_DUEL = "casierxp_v1_duel";                 /* clé de stockage : appli + version du schéma */
-var HAUTEUR_BARRE = 36;                            /* px : hauteur de la barre des tâches */
+var HAUTEUR_BARRE = (function () { try { return window.parent !== window ? 70 : 36; } catch (e) { return 70; } })();                            /* px : hauteur de la barre des tâches */
 var NOM_MODELE = "Claude Sonnet 5.5 (Anthropic)";  /* modèle d’IA affiché dans « À propos » */
 var DONNEES = window.CASIER || { base: "", items: [] };
 var RESSOURCES = DONNEES.items || [];

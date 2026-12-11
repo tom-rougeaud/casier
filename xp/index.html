@@ -8,7 +8,7 @@
 <title>Casier XP — Casier Pédagogique Numérique</title>
 <meta name="description" content="Casier Pédagogique Numérique, version Windows XP : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
 <!--
-  Projet : Casier V4 « XP »  ·  Version : 2.6.7  ·  Date : 11/12/2026
+  Projet : Casier V4 « XP »  ·  Version : 2.6.8  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Habillage rétro (style bleu et vert du début des années 2000) du Casier Pédagogique Numérique.
@@ -1581,9 +1581,9 @@ window.addEventListener("resize", function () { dessinerBureau(); });
 
 
 /* ===== SECTION : Volume (icône près de l’heure : clics de souris et ambiance du PC) ===== */
-var CLE_VOL = "casierxp_v2_volumes_d"; /* clé changée : les nouveaux réglages par défaut remplacent les anciens */           /* clé de stockage : appli + version du schéma */
+var CLE_VOL = "casierxp_v2_volumes_e"; /* clé changée : les nouveaux réglages par défaut remplacent les anciens */           /* clé de stockage : appli + version du schéma */
 var AMB_MAX = 0.60;                            /* niveau maximal de l’ambiance (le curseur à 100 %) */
-var vols = { s: 0.2, i: 0.25, a: 0.5 };        /* s = clics de souris, i = sons internes du PC (notifications, démarrage…), a = son externe du PC (ambiance) ; 0 à 1 */
+var vols = { s: 0.1, i: 0.1, a: 0.5 };        /* s = clics de souris, i = sons internes du PC (notifications, démarrage…), a = son externe du PC (ambiance) ; 0 à 1 */
 (function () { try { var v = JSON.parse(lire(CLE_VOL) || "null"); if (v && v.s >= 0 && v.s <= 1 && v.a >= 0 && v.a <= 1 && v.i >= 0 && v.i <= 1) vols = { s: v.s, i: v.i, a: v.a }; } catch (e) { /* valeurs par défaut */ } })();
 amb.vol = AMB_MAX * vols.a;
 function sauverVols() { ecrire(CLE_VOL, JSON.stringify(vols)); }

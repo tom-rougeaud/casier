@@ -8,7 +8,7 @@
 <title>Casier XP — Casier Pédagogique Numérique</title>
 <meta name="description" content="Casier Pédagogique Numérique, version Windows XP : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
 <!--
-  Projet : Casier V4 « XP »  ·  Version : 2.3.5  ·  Date : 11/12/2026
+  Projet : Casier V4 « XP »  ·  Version : 2.5.0  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Habillage rétro (style bleu et vert du début des années 2000) du Casier Pédagogique Numérique.
@@ -66,7 +66,7 @@ a{color:#000080}
 .menu-btn.ouvert{background:var(--marine);color:#fff}
 .liste-menu{position:absolute;left:0;top:100%;min-width:190px;padding:2px;z-index:99999}
 .liste-menu button,.mdem button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;background:none;border:0;padding:5px 18px 5px 8px}
-.liste-menu button:hover,.mdem button:hover,.mdem .sous:focus-within>button{background:var(--marine);color:#fff}
+.liste-menu button:is(:hover,.surv),.mdem button:is(:hover,.surv),.mdem .sous:focus-within>button{background:var(--marine);color:#fff}
 .liste-menu hr,.mdem hr{margin:3px 1px;border:0;border-top:1px solid #808080;border-bottom:1px solid #fff}
 .adresse{display:flex;align-items:center;gap:6px;padding:3px 4px}
 .adresse .champ{flex:1;padding:3px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -90,7 +90,7 @@ a{color:#000080}
 .mdem button{padding:8px 26px 8px 6px;font-size:13px}
 .mdem .sous{position:relative}
 .flyout{display:none;position:absolute;left:100%;top:-3px;min-width:200px;padding:2px;z-index:100002}
-.mdem .sous:hover>.flyout,.mdem .sous:focus-within>.flyout{display:block}
+.mdem .sous:is(:hover,.surv)>.flyout,.mdem .sous:focus-within>.flyout{display:block}
 .mdem .fleche{margin-left:auto}
 
 /* ===== SECTION : Écrans spéciaux (démarrage, arrêt, écran bleu) ===== */
@@ -151,7 +151,7 @@ html,body{background:#4a93e4 url(fond.webp) center/cover no-repeat}
 .creux{background:#fff;box-shadow:none;border:1px solid #7f9db9}
 .appuye{background:#d6d0c0;box-shadow:inset 1px 1px 3px rgba(0,0,0,.35)}
 .btn{border:1px solid var(--bord);border-radius:3px;background:linear-gradient(#fff,#ece9d8 85%,#d6d0c0);min-height:28px}
-.btn:hover{box-shadow:inset 0 0 0 2px #f8b636}
+.btn:is(:hover,.surv){box-shadow:inset 0 0 0 2px #f8b636}
 .btn:active{background:#d6d0c0;padding:4px 12px;box-shadow:inset 1px 1px 3px rgba(0,0,0,.35)}
 .fenetre,.fenetre.relief{padding:0 4px 4px;background:var(--bleuxp);border-radius:9px 9px 0 0;box-shadow:3px 5px 12px rgba(0,0,0,.45)}
 .titre{height:30px;margin:0 -4px;padding:0 6px;border-radius:9px 9px 0 0;font-size:13px;text-shadow:1px 1px #0a246a;background:linear-gradient(#3d8bf5,#0a5be6 12%,#0a5be6 70%,#0043c8)}
@@ -160,9 +160,9 @@ html,body{background:#4a93e4 url(fond.webp) center/cover no-repeat}
 .titre .bt.fermer{background:linear-gradient(#e69a85,#c8472e)}
 .corps{margin-top:0;background:var(--beige)}
 .barre-menu{background:var(--beige);border-bottom:1px solid #aca899}
-.menu-btn:hover{background:#316ac5;color:#fff}
+.menu-btn:is(:hover,.surv){background:#316ac5;color:#fff}
 .liste-menu{background:#fff;border:1px solid #aca899;box-shadow:3px 3px 4px rgba(0,0,0,.3)}
-.liste-menu button:hover{background:#316ac5;color:#fff}
+.liste-menu button:is(:hover,.surv){background:#316ac5;color:#fff}
 .liste-menu hr{border-top:1px solid #aca899;border-bottom:0}
 .adresse,.statut{background:var(--beige)}
 .onglet{border:1px solid #919b9c;border-radius:3px 3px 0 0;box-shadow:none;background:#f4f3ee}
@@ -186,15 +186,15 @@ table.det tr.sel td{background:#316ac5}
 .xp-g button,.xp-d button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;background:none;border:0;padding:7px 10px;font-size:12px}
 .xp-g button{font-size:13px}
 .xp-d button{color:#00136b;font-weight:bold}
-.xp-g button:hover,.xp-d button:hover,.xp-g .sous:focus-within>button{background:#316ac5;color:#fff}
+.xp-g button:is(:hover,.surv),.xp-d button:is(:hover,.surv),.xp-g .sous:focus-within>button{background:#316ac5;color:#fff}
 .xp-g hr,.xp-d hr{margin:4px 8px;border:0;border-top:1px solid #d0d0bf}
 .xp-g .sous{position:relative}
 .xp-g .flyout{left:100%;top:auto;bottom:0;background:#fff;border:1px solid #aca899;box-shadow:3px 3px 4px rgba(0,0,0,.3);padding:2px}
-.xp-g .sous:hover>.flyout,.xp-g .sous:focus-within>.flyout{display:block}
+.xp-g .sous:is(:hover,.surv)>.flyout,.xp-g .sous:focus-within>.flyout{display:block}
 .xp-g .fleche{margin-left:auto}
 .xp-pied{height:44px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;background:linear-gradient(#1a5fdc,#0a4fc8)}
 .xp-pied button{display:flex;align-items:center;gap:6px;background:none;border:0;color:#fff;padding:5px 9px;border-radius:4px}
-.xp-pied button:hover{background:rgba(255,255,255,.2)}
+.xp-pied button:is(:hover,.surv){background:rgba(255,255,255,.2)}
 #demarrage{background:#000;color:#fff}
 .prog i{background:repeating-linear-gradient(90deg,#2a68d8 0 10px,transparent 10px 14px)}
 .puces{display:flex;flex-wrap:wrap;gap:4px;margin:6px 6px 2px}
@@ -214,7 +214,7 @@ table.det tr.sel td{background:#316ac5}
 .rac::after{content:"↗";position:absolute;left:0;bottom:0;width:14px;height:14px;background:#fff;color:#0a56e0;font:bold 11px/13px var(--police);text-align:center;border:1px solid #0a56e0;border-radius:2px;text-shadow:none}
 .ctx{position:fixed;z-index:100000;min-width:200px;padding:2px;display:flex;flex-direction:column;border:1px solid #7f9db9;box-shadow:3px 3px 6px rgba(0,0,0,.4)}
 .ctx button{text-align:left;padding:5px 24px 5px 26px;background:none;border:0;white-space:nowrap}
-.ctx button:hover,.ctx button:focus{background:#316ac5;color:#fff}
+.ctx button:is(:hover,.surv),.ctx button:focus{background:#316ac5;color:#fff}
 .ctx hr{border:0;border-top:1px solid #aca899;margin:2px 4px}
 .perso{flex:1;display:flex;min-height:0;margin:0 1px}
 .arbre{width:170px;flex:none;overflow:auto;padding:4px;border-right:1px solid #7f9db9}
@@ -233,6 +233,16 @@ table.det tr.sel td{background:#316ac5}
 .cadre #bureau{bottom:70px}
 .cadre #menu-demarrer{bottom:70px;left:30px}
 .cadre .fenetre.max{left:46px!important;top:40px!important;width:calc(100% - 92px)!important;height:calc(100% - 40px)!important} /* zone sûre : la courbure de l’écran ne coupe plus les boutons de la barre de titre */
+
+/* ===== SECTION : Écran bombé (le moniteur courbe l’image ; marges réduites, la courbure fait le reste) ===== */
+.bombe #icones{left:22px;top:18px;right:22px;bottom:6px}
+.bombe #barre{height:40px;align-items:center;padding:0 24px 0 26px;background:linear-gradient(#245edb,#3f8cf3 12%,#245edb 30%,#245edb 80%,#1941a5)}
+.bombe #taches{margin-top:0}.bombe #zone-notif{margin-top:0}
+.bombe #bureau{bottom:40px}
+.bombe #menu-demarrer{bottom:40px;left:20px}
+.bombe .fenetre.max{left:14px!important;top:10px!important;width:calc(100% - 28px)!important;height:calc(100% - 10px)!important}
+#capteur{position:fixed;inset:0;z-index:2147483647;background:transparent;touch-action:none;display:none}
+.bombe #capteur{display:block}
 </style>
 </head>
 <body>
@@ -330,7 +340,7 @@ function adresse(it) { return /^https?:/.test(it.u) ? it.u : (DONNEES.base || ""
 function dateFr(d) { var p = String(d || "").split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : ""; }
 /* Ouvre une adresse dans un nouvel onglet, sans lien de retour vers cette page. */
 function ouvrirLien(url) {
-  cdrom(); /* lancement de la ressource */
+  /* (plus de bruit de CD-ROM à l’ouverture d’une ressource : le fond sonore suffit) */
   var a = document.createElement("a");
   a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
   document.body.appendChild(a); a.click(); a.remove();
@@ -397,7 +407,7 @@ window.addEventListener("message", function (e) {
 /* ===== SECTION : Bruits d’ordinateur d’époque (synthétisés, aucun fichier) : clics de souris, ventilateur, disque dur ===== */
 /* Niveau général des bruits mécaniques (disque dur, disquette, CD-ROM) : volontairement très discret. */
 var NIVEAU_BRUITS = 0.2;
-var ctxAudio = null, amb = { actif: false, noeuds: [], gain: null, tmr: null, audio: null, fond: null, vol: 0.035 }, pcEteint = false;
+var ctxAudio = null, amb = { actif: false, noeuds: [], gain: null, tmr: null, audio: null, fond: null, vol: 0.05 }, pcEteint = false;
 function audio() {
   if (!ctxAudio) { var C = window.AudioContext || window.webkitAudioContext; if (C) { try { ctxAudio = new C(); } catch (e) { ctxAudio = null; } } }
   if (ctxAudio && ctxAudio.state === "suspended") { try { ctxAudio.resume(); } catch (e) { /* ignoré */ } }
@@ -433,6 +443,7 @@ document.addEventListener("pointerdown", function () { clicSouris(false); }, tru
 document.addEventListener("pointerup", function () { clicSouris(true); }, true);
 /* Quelques tics de disque dur (accès au disque quand on ouvre ou déplace quelque chose). */
 function disque(n) {
+  return; /* désactivé : les accès au disque dur sont dans l’enregistrement « ambiance.mp3 » */
   if (!sonActif || pcEteint || !amb.actif) return;
   var i = 0; (function suite() { if (i++ >= n) return; tic(1300 + Math.random() * 500, 0.05, 0.012); setTimeout(suite, 25 + Math.random() * 45); })();
 }
@@ -442,9 +453,9 @@ function disque(n) {
 function demarrerAmbiance() {
   if (amb.actif || !sonActif || pcEteint || enDemarrage) return;
   try {
-    var A = [new Audio("sons/ventilo.wav"), new Audio("sons/ventilo.wav")], cur = 0, FOND = 1.5; /* FOND : durée du fondu entre deux tours (s) */
-    A.forEach(function (a) { a.loop = false; a.volume = 0; a.addEventListener("error", function () { if (amb.audio === A) { arreterAmbiance(); demarrerAmbianceSynthese(); } }); });
-    amb.audio = A; amb.actif = true; amb.vol = 0.035; /* niveau discret : le fond sonore ne doit jamais couvrir le reste */
+    var A = [new Audio("sons/ambiance.mp3"), new Audio("sons/ambiance.mp3")], cur = 0, FOND = 6; /* FOND : durée du fondu entre deux tours (s) */
+    A.forEach(function (a) { a.loop = false; a.preload = "auto"; a.volume = 0; a.addEventListener("error", function () { if (amb.audio === A) { arreterAmbiance(); demarrerAmbianceSynthese(); } }); });
+    amb.audio = A; amb.actif = true; amb.vol = 0.05; /* niveau discret : le fond sonore ne doit jamais couvrir le reste */
     var pr = A[0].play(); A[0].volume = volumeSon * amb.vol;
     if (pr && pr.catch) pr.catch(function () { if (amb.audio === A) arreterAmbiance(); }); /* lecture refusée : on réessaiera au prochain geste */
     /* Toutes les 80 ms : près de la fin du fichier, le suivant démarre et les volumes se croisent (puissance constante). */
@@ -753,7 +764,6 @@ function barreMenu(menus) {
 
 /* ===== SECTION : Fiche d’une ressource (fenêtre « Propriétés ») ===== */
 function ouvrirFiche(it) {
-  disquette(); /* lecture de la fiche */
   ouvrirFenetre({
     id: "fiche-" + it.u, titre: "Propriétés de " + propre(it.t), icone: iconeDe(it), l: 580, h: 560, redim: false,
     contenu: function (corps, f) {
@@ -1398,7 +1408,7 @@ function deposer(ch, x, y) {
     var r = zoneIcones.getBoundingClientRect(), k = (z === zoneIcones) ? caseLibre(Math.floor((x - r.left) / GRILLE_L), Math.floor((y - r.top) / GRILLE_H), n) : caseLibre(null, 0, n);
     n.cx = k[0]; n.cy = k[1];
   } else { delete n.cx; delete n.cy; }
-  noeudSel = n.id; disquette(); sauver(); rafraichirTout(); /* écriture sur le « disque » */
+  noeudSel = n.id; sauver(); rafraichirTout(); /* écriture sur le « disque » */
 }
 
 /* --- Menus contextuels (clic droit ou appui long) --- */
@@ -1552,6 +1562,89 @@ document.getElementById("ico-demarrer").innerHTML = svg("casier", 24);
 document.getElementById("logo-demarrage").innerHTML = svg("casier", 64);
 construireDemarrer();
 if (DANS_CADRE) document.documentElement.classList.add("cadre"); /* page affichée dans le moniteur */
+/* ===== SECTION : Écran bombé : les clics sont recalculés pour tomber sur ce qu’on voit ===== */
+/* Le moniteur (page parente) déforme l’image en « barrique » (paramètre ?bombe=75 : force 0,075).
+   Les éléments restent à leur place dans la page, mais on les voit ailleurs : on rattrape donc chaque geste
+   de souris, on calcule où il tombe vraiment dans la page, puis on le rejoue à cet endroit. */
+(function () {
+  var K = 0, m = /[?&]bombe=(\d+)/.exec(window.location.search);
+  if (m && DANS_CADRE) K = (+m[1]) / 1000;
+  if (!K) return;
+  var racine = document.documentElement, cap = document.createElement("div"); cap.id = "capteur"; cap.setAttribute("aria-hidden", "true");
+  racine.classList.add("bombe"); document.body.appendChild(cap);
+  /* Même formule que la carte de déformation du moniteur : position à l’écran → position dans la page. */
+  function versPage(x, y) {
+    var W = window.innerWidth, H = window.innerHeight, nx = (x - W / 2) / (W / 2), ny = (y - H / 2) / (H / 2), f = (1 + K * (nx * nx + ny * ny)) / (1 + K);
+    return [W / 2 + nx * f * W / 2, H / 2 + ny * f * H / 2];
+  }
+  /* Élément réellement visé : on rend le capteur transparent aux clics le temps de la mesure. */
+  function viser(pt) { cap.style.pointerEvents = "none"; var t = document.elementFromPoint(pt[0], pt[1]); cap.style.pointerEvents = ""; return t && t !== cap ? t : document.body; }
+  var appuiSur = null, survol = [], dernierClic = { t: 0, el: null, x: 0, y: 0 };
+  /* Fabrique un événement souris ou pointeur identique à l’original, mais placé en pt. */
+  function copie(type, e, pt, plus) {
+    var init = { bubbles: true, cancelable: true, composed: true, view: window, clientX: pt[0], clientY: pt[1], screenX: e.screenX, screenY: e.screenY,
+      button: e.button, buttons: e.buttons, ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey, detail: 0 };
+    if (plus) for (var k in plus) init[k] = plus[k];
+    if (type.indexOf("pointer") === 0) { init.pointerId = e.pointerId || 1; init.pointerType = e.pointerType || "mouse"; init.isPrimary = true; return new PointerEvent(type, init); }
+    return new MouseEvent(type, init);
+  }
+  function envoyer(el, type, e, pt, plus) { try { el.dispatchEvent(copie(type, e, pt, plus)); } catch (x) { /* ignoré */ } }
+  /* Survol : la classe .surv remplace :hover (le vrai survol tombe sur le capteur). */
+  function majSurvol(el) {
+    var cha = []; for (var n = el; n && n.nodeType === 1; n = n.parentNode) cha.push(n);
+    survol.forEach(function (n) { if (cha.indexOf(n) < 0) n.classList.remove("surv"); });
+    cha.forEach(function (n) { n.classList.add("surv"); }); survol = cha;
+  }
+  function curseur(el) { try { var c = window.getComputedStyle(el).cursor; cap.style.cursor = (c === "auto" ? "default" : c); } catch (x) { /* ignoré */ } }
+  function focaliser(el) {
+    var f = el.closest && el.closest("button,input,textarea,select,a[href],[tabindex]");
+    try { if (f && f.focus) f.focus({ preventScroll: true }); else if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); } catch (x) { /* ignoré */ }
+  }
+  function defilable(el, dy) {
+    for (var n = el; n && n !== document.body; n = n.parentNode) {
+      if (n.nodeType !== 1) continue; var o = window.getComputedStyle(n).overflowY;
+      if ((o === "auto" || o === "scroll") && n.scrollHeight > n.clientHeight + 1) { var avant = n.scrollTop; n.scrollTop += dy; if (n.scrollTop !== avant) return true; }
+    }
+    return false;
+  }
+  window.addEventListener("pointermove", gerer, true); window.addEventListener("pointerdown", gerer, true); window.addEventListener("pointerup", gerer, true);
+  window.addEventListener("pointercancel", gerer, true); window.addEventListener("contextmenu", gerer, true); window.addEventListener("wheel", gerer, { capture: true, passive: false });
+  ["mousedown", "mouseup", "mousemove", "click", "dblclick", "auxclick", "mouseover", "mouseout", "pointerover", "pointerout"].forEach(function (t) {
+    window.addEventListener(t, function (e) { if (e.isTrusted) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); /* les vrais doublons sont supprimés */
+  });
+  racine.addEventListener("mouseleave", function () { majSurvol(document.body); });
+  function gerer(e) {
+    if (!e.isTrusted) return;                                   /* nos propres événements rejoués : on les laisse passer */
+    e.stopImmediatePropagation(); e.preventDefault();
+    var pt = versPage(e.clientX, e.clientY), t = e.type;
+    if (t === "wheel") { var c = viser(pt); if (!defilable(c, e.deltaY)) { /* rien à faire défiler */ } return; }
+    var cible = (appuiSur && (t === "pointermove" || t === "pointerup" || t === "pointercancel")) ? appuiSur : viser(pt);
+    if (t === "pointermove") {
+      if (!appuiSur) { majSurvol(cible); curseur(cible); }
+      envoyer(cible, "pointermove", e, pt); envoyer(cible, "mousemove", e, pt);
+    } else if (t === "pointerdown") {
+      appuiSur = cible; focaliser(cible);
+      envoyer(cible, "pointerdown", e, pt); envoyer(cible, "mousedown", e, pt, { detail: 1 });
+    } else if (t === "pointerup") {
+      var bas = appuiSur; appuiSur = null;
+      var haut = viser(pt);
+      envoyer(bas || cible, "pointerup", e, pt); envoyer(bas || cible, "mouseup", e, pt, { detail: 1 });
+      if (bas && e.button === 0) {
+        var cl = bas.contains(haut) ? bas : (haut.contains(bas) ? haut : null);   /* comme un vrai clic : appui et relâchement au même endroit */
+        if (cl) {
+          var now = Date.now(), dbl = dernierClic.el === cl && now - dernierClic.t < 450;
+          envoyer(cl, "click", e, pt, { detail: dbl ? 2 : 1 });
+          if (dbl) { envoyer(cl, "dblclick", e, pt, { detail: 2 }); dernierClic = { t: 0, el: null }; } else dernierClic = { t: now, el: cl };
+        }
+      }
+    } else if (t === "pointercancel") {
+      var b2 = appuiSur; appuiSur = null; if (b2) { envoyer(b2, "pointercancel", e, pt); envoyer(b2, "mouseup", e, pt); }
+    } else if (t === "contextmenu") {
+      envoyer(cible, "contextmenu", e, pt, { button: 2 });
+    }
+  }
+})();
+
 chargerFs(); sauver(); dessinerBureau();
 if (!RESSOURCES.length) boite("Casier XP", "La liste des ressources n’a pas pu être lue. Vérifie que le fichier data-casier.js est bien à côté du dossier xp.", "alerte");
 majHorloge(); setInterval(majHorloge, 15000);

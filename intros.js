@@ -244,8 +244,18 @@
   };
   SCENES.xp = function (r) {
     r.innerHTML = casiers(["#f08a2c", "#6fb04a", "#3a7bd5", "#f2c23a"], 110) + '<h1>Casier<b>xp</b></h1><div class="rail"><i></i></div><div class="bas">Chargement de ton casier…</div>';
-    accord([155.56, 233.08, 311.13], 0.2, 3.2, "sine", 0.07, 1.0); accord([466.16, 622.25, 783.99], 0.6, 3.0, "sine", 0.04, 1.2);
-    [622.25, 783.99, 932.33].forEach(function (f, i) { ton(f, 1.4 + i * 0.35, 1.6, "triangle", 0.12); });
+    /* Vrai son de démarrage (fichier xp/sons/demarrage.mp3) ; si le fichier ou la lecture manque, repli sur le petit accord synthétisé. */
+    var vrai = false;
+    try {
+      var son = new Audio("sons/demarrage.mp3"); son.volume = 0.8;
+      var lect = son.play(); vrai = true;
+      if (lect && lect.catch) lect.catch(function () { /* lecture refusée */ });
+      son.addEventListener("error", function () { /* fichier absent : rien de plus */ });
+    } catch (e) { vrai = false; }
+    if (!vrai) {
+      accord([155.56, 233.08, 311.13], 0.2, 3.2, "sine", 0.07, 1.0); accord([466.16, 622.25, 783.99], 0.6, 3.0, "sine", 0.04, 1.2);
+      [622.25, 783.99, 932.33].forEach(function (f, i) { ton(f, 1.4 + i * 0.35, 1.6, "triangle", 0.12); });
+    }
     return 4.4;
   };
   SCENES.macintosh = function (r) {
@@ -385,7 +395,7 @@
     document.addEventListener("keydown", toucheDemarrage, true);
     b.addEventListener("click", function () {
       /* Plein écran à ce premier geste (si le navigateur l’autorise). */
-      try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}); } catch (e) { /* ignoré */ }
+      try { if (window.parent === window && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}); } catch (e) { /* ignoré */ } /* dans un cadre (moniteur), la page parente gère le plein écran */
       var c = audio(); if (c) { try { c.resume(); } catch (e) { /* ignoré */ } T0 = c.currentTime + 0.05; if (maitre) { maitre.gain.cancelScheduledValues(c.currentTime); maitre.gain.setValueAtTime(0.55, c.currentTime); } }
       var rac = document.createElement("div");
       rac.id = "intro"; rac.className = "i-" + theme; rac.setAttribute("aria-label", "Introduction animée");

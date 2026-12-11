@@ -8,7 +8,7 @@
 <title>Casier XP — Casier Pédagogique Numérique</title>
 <meta name="description" content="Casier Pédagogique Numérique, version Windows XP : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
 <!--
-  Projet : Casier V4 « XP »  ·  Version : 2.3.4  ·  Date : 11/12/2026
+  Projet : Casier V4 « XP »  ·  Version : 2.3.5  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Habillage rétro (style bleu et vert du début des années 2000) du Casier Pédagogique Numérique.
@@ -395,7 +395,9 @@ window.addEventListener("message", function (e) {
 });
 
 /* ===== SECTION : Bruits d’ordinateur d’époque (synthétisés, aucun fichier) : clics de souris, ventilateur, disque dur ===== */
-var ctxAudio = null, amb = { actif: false, noeuds: [], gain: null, tmr: null, audio: null, fond: null, vol: 0.2 }, pcEteint = false;
+/* Niveau général des bruits mécaniques (disque dur, disquette, CD-ROM) : volontairement très discret. */
+var NIVEAU_BRUITS = 0.2;
+var ctxAudio = null, amb = { actif: false, noeuds: [], gain: null, tmr: null, audio: null, fond: null, vol: 0.035 }, pcEteint = false;
 function audio() {
   if (!ctxAudio) { var C = window.AudioContext || window.webkitAudioContext; if (C) { try { ctxAudio = new C(); } catch (e) { ctxAudio = null; } } }
   if (ctxAudio && ctxAudio.state === "suspended") { try { ctxAudio.resume(); } catch (e) { /* ignoré */ } }
@@ -408,7 +410,7 @@ function tic(f, vol, duree, ou) {
   var n = Math.max(8, Math.floor(c.sampleRate * duree)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
   for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n * 0.22));
   var src = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
-  src.buffer = b; fl.type = "bandpass"; fl.frequency.value = f; fl.Q.value = 1.1; g.gain.value = vol * volumeSon;
+  src.buffer = b; fl.type = "bandpass"; fl.frequency.value = f; fl.Q.value = 1.1; g.gain.value = vol * volumeSon * NIVEAU_BRUITS;
   src.connect(fl); fl.connect(g); g.connect(ou || c.destination); src.start();
 }
 /* Clic de souris : appui (un peu grave) et relâchement (plus sec), comme un micro-interrupteur. */
@@ -442,7 +444,7 @@ function demarrerAmbiance() {
   try {
     var A = [new Audio("sons/ventilo.wav"), new Audio("sons/ventilo.wav")], cur = 0, FOND = 1.5; /* FOND : durée du fondu entre deux tours (s) */
     A.forEach(function (a) { a.loop = false; a.volume = 0; a.addEventListener("error", function () { if (amb.audio === A) { arreterAmbiance(); demarrerAmbianceSynthese(); } }); });
-    amb.audio = A; amb.actif = true; amb.vol = 0.2; /* niveau discret : le fond sonore ne doit jamais couvrir le reste */
+    amb.audio = A; amb.actif = true; amb.vol = 0.035; /* niveau discret : le fond sonore ne doit jamais couvrir le reste */
     var pr = A[0].play(); A[0].volume = volumeSon * amb.vol;
     if (pr && pr.catch) pr.catch(function () { if (amb.audio === A) arreterAmbiance(); }); /* lecture refusée : on réessaiera au prochain geste */
     /* Toutes les 80 ms : près de la fin du fichier, le suivant démarre et les volumes se croisent (puissance constante). */
@@ -499,7 +501,7 @@ function disquette() {
   o.type = "sawtooth"; o.frequency.setValueAtTime(95, t); o.frequency.linearRampToValueAtTime(140, t + 0.4); o.frequency.linearRampToValueAtTime(80, t + d);
   mod.frequency.value = 26; mg.gain.value = 0.5; /* le « brrr » vient de cette modulation rapide */
   f.type = "bandpass"; f.frequency.value = 900; f.Q.value = 0.9;
-  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.09 * volumeSon, t + 0.05); g.gain.setValueAtTime(0.09 * volumeSon, t + d - 0.15); g.gain.linearRampToValueAtTime(0.0001, t + d);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.09 * volumeSon * NIVEAU_BRUITS, t + 0.05); g.gain.setValueAtTime(0.09 * volumeSon * NIVEAU_BRUITS, t + d - 0.15); g.gain.linearRampToValueAtTime(0.0001, t + d);
   mod.connect(mg); mg.connect(g.gain); o.connect(f); f.connect(g); g.connect(c.destination);
   o.start(t); mod.start(t); o.stop(t + d); mod.stop(t + d);
   for (var i = 0; i < 6; i++) setTimeout(function () { tic(1500, 0.12, 0.015); }, 60 + i * 130); /* les pas des têtes */
@@ -511,7 +513,7 @@ function cdrom() {
   var t = c.currentTime, d = 2.2, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
   o.type = "triangle"; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(1500, t + 1.1); o.frequency.setValueAtTime(1500, t + 1.5); o.frequency.exponentialRampToValueAtTime(260, t + d);
   f.type = "lowpass"; f.frequency.value = 2600;
-  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.05 * volumeSon, t + 0.6); g.gain.setValueAtTime(0.05 * volumeSon, t + 1.5); g.gain.linearRampToValueAtTime(0.0001, t + d);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.05 * volumeSon * NIVEAU_BRUITS, t + 0.6); g.gain.setValueAtTime(0.05 * volumeSon * NIVEAU_BRUITS, t + 1.5); g.gain.linearRampToValueAtTime(0.0001, t + d);
   o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.05);
   setTimeout(function () { disque(5); }, 1300); /* la lecture commence : quelques accès */
 }

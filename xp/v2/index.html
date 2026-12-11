@@ -28,7 +28,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#14171c;font:14px Aria
 /* ===== SECTION : La photo (tout se place en pourcentages de la photo 1672 × 941) ===== */
 :root{--iw:min(100vw,calc(100dvh * 1.7767));--ih:calc(var(--iw) / 1.7767);--cy:.5;--lum:1}
 #poste{position:fixed;inset:0;overflow:hidden}
-#fond{position:absolute;inset:-6%;background:#14171c url(images/moniteur-cadre.webp) center/cover no-repeat;filter:blur(22px) brightness(.55) saturate(.8)}
+#fond{position:absolute;inset:-6%;background:#14171c url(images/moniteur-cadre.webp?v=2) center/cover no-repeat;filter:blur(22px) brightness(.55) saturate(.8)}
 #photo{position:absolute;left:50%;top:50%;width:var(--iw);height:var(--ih);transform:translate(-50%,-50%);user-select:none;-webkit-user-select:none}
 #cadre{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;-webkit-user-drag:none}
 /* Écran = fenêtre verte de la photo */
@@ -79,7 +79,7 @@ body.sans-effets #fx,body.sans-effets #reflet{display:none}
       <div id="osd" role="status" aria-live="polite"></div>
     </div>
     <div id="led" aria-hidden="true"></div>
-    <img id="cadre" src="images/moniteur-cadre.webp" width="1672" height="941" alt="Vieux moniteur à tube posé sur un bureau de salle de classe" draggable="false">
+    <img id="cadre" src="images/moniteur-cadre.webp?v=2" width="1672" height="941" alt="Vieux moniteur à tube posé sur un bureau de salle de classe" draggable="false">
     <div id="boutons" role="group" aria-label="Boutons du moniteur"></div>
   </div>
   <div id="plein" role="status">Clique n’importe où pour le plein écran (ou touche F11)</div>

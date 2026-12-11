@@ -7,9 +7,10 @@
 <meta name="description" content="Casier pédagogique — version Minitel (écran de console d’époque, navigation par numéros et commandes).">
 <title>Casier Minitel — Casier pédagogique</title>
 <!--
-  Projet : Casier — thème « Minitel »  ·  Version : 1.0.0  ·  Date : 21/11/2026
+  Projet : Casier — thème « Minitel »  ·  Version : 1.1.0  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Pleine page, teintes ambre / vert adoucies (bouton COULEUR).
   Principe : console de texte d’époque (40 colonnes) qui lit ../data-casier.js (même source que les autres thèmes).
   Aucun logo ni son d’une marque réelle : décor, icônes et jingles entièrement originaux.
   Aucune donnée personnelle, aucune clé, aucun appel réseau : tout est dans les fichiers du dossier.
@@ -43,22 +44,31 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .l.choisi{background:var(--txt);color:var(--fond);text-shadow:none;filter:none}
 #touches button[aria-pressed=true]{outline:3px solid currentColor;outline-offset:2px}
 
-#boitier{flex:none;width:min(100%,1100px,calc((100vh - 96px) * 1.3));width:min(100%,1100px,calc((100dvh - 96px) * 1.3));aspect-ratio:1.3/1}
-@media (max-aspect-ratio:1/1){#boitier{width:100%;aspect-ratio:3/4;max-height:calc(100dvh - 90px)}}
+/* ===== SECTION : Teintes adoucies (ambre par défaut, vert au choix) ===== */
+:root,:root[data-teinte=ambre]{--txt:#e3b872;--fond:#0c0905;--lueur:rgba(227,184,114,.35);--clair:#f6dcaa;--bord:#8f7340}
+:root[data-teinte=vert]{--txt:#a9d4a3;--fond:#060a07;--lueur:rgba(169,212,163,.32);--clair:#d3ecce;--bord:#5f8a5a}
+
+/* ===== SECTION : Pleine page (l’écran occupe toute la fenêtre, plus de boîtier) ===== */
+html,body{background:var(--fond)}
+#poste{padding:0;gap:0;justify-content:flex-start;align-items:stretch}
+#boitier{flex:1 1 auto;min-height:0;width:100%;max-width:none;aspect-ratio:auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#ecran{border-radius:0;background:var(--fond);box-shadow:none}
 #verre{color:var(--txt);background:var(--fond);text-shadow:0 0 5px var(--lueur)}
 .inv{background:var(--txt);color:var(--fond);text-shadow:none}
 .tit{color:var(--clair)}
+#fx{background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.4))}
 
-:root{--txt:#d8e4d4;--fond:#060806;--lueur:rgba(216,228,212,.5);--clair:#fff}
-body{background:radial-gradient(circle at 50% 30%,#a29c8b,#6f6a5d)}
-#boitier{background:linear-gradient(160deg,#e3dbc7,#cdc4ad);border-radius:30px;padding:clamp(10px,2.6vmin,28px);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 8px rgba(0,0,0,.18)}
-#boitier::after{content:"CASIER";position:absolute;right:30px;bottom:6px;font:bold 10px/1 Arial,sans-serif;letter-spacing:.3em;color:#8a8268}
-#ecran{background:var(--fond);border-radius:22px / 26px;box-shadow:inset 0 0 0 clamp(5px,1.4vmin,14px) #2d2c28,inset 0 0 50px rgba(0,0,0,.9)}
-#touches button{background:linear-gradient(#efe9d8,#cfc7b0);color:#4a4434;border:0;border-radius:8px;padding:10px 12px;min-height:44px;font:bold 12px/1 Arial,sans-serif;letter-spacing:.08em;box-shadow:0 3px 0 #9d957d,0 5px 8px rgba(0,0,0,.3)}
-#touches button:active{transform:translateY(2px);box-shadow:0 1px 0 #9d957d}
-#touches button[data-act=envoi]{background:linear-gradient(#e7d8b4,#c9b88c)}
+/* ===== SECTION : Barre de touches (tactile) ===== */
+#touches{background:var(--fond);border-top:1px solid var(--bord);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+#touches button{background:transparent;color:var(--txt);border:1px solid var(--bord);border-radius:8px;padding:10px 12px;min-height:44px;font:bold 12px/1 "Courier New",monospace;letter-spacing:.08em}
+#touches button:active{background:var(--txt);color:var(--fond)}
+#touches button[data-act=envoi]{border-color:var(--txt)}
 
 </style>
+<script>
+/* Teinte choisie (ambre ou vert) lue avant l’affichage ; stockage protégé, repli ambre. */
+(function(){var t="ambre";try{var v=localStorage.getItem("casier-minitel-v1-teinte");if(v==="vert"||v==="ambre")t=v}catch(e){/* stockage indisponible */}document.documentElement.setAttribute("data-teinte",t)})();
+</script>
 </head>
 <body class="minitel">
 <main id="poste" aria-label="Casier Minitel">
@@ -79,14 +89,21 @@ body{background:radial-gradient(circle at 50% 30%,#a29c8b,#6f6a5d)}
 </main>
 <noscript><p style="position:fixed;inset:0;margin:0;padding:24px;background:#000;color:#ddd">Ce thème a besoin de JavaScript. Le casier classique reste disponible : <a href="../" style="color:#9cf">ouvrir le casier</a>.</p></noscript>
 <script src="../data-casier.js"></script>
-<script src="../intros.js?v=4"></script>
+<script src="../intros.js?v=5"></script>
 <script>
 (function () {
   "use strict";
   /* ===== SECTION : Réglages du thème (remplis par le générateur) ===== */
-  var CONF = {"cle": "minitel", "nom": "Minitel", "mode": "page", "rows": 24, "interligne": 1.34, "vitesse": 16, "maj": false, "sansAccent": false, "sepNum": " . ", "invite": "Choix : ", "titreEntete": "3615 CASIER", "ouverture": "Ouverture dans un nouvel onglet…", "questionRecherche": "Mot à chercher, puis ENVOI :", "erreur": "Choix non valable. Tapez ? pour le guide.", "aucun": "Aucun résultat.", "introuvable": "Rien sous ce nom.", "efface": false, "marge": 6, "banniere": [], "aide": ["Tapez le numéro de votre choix", "puis la touche ENVOI.", "", "SOMMAIRE : retour au sommaire", "RETOUR : page précédente", "SUITE : page suivante", "CORRECTION : efface la saisie", "", "FLÈCHES : choisir avec ↑ ↓,", "puis ENVOI (ou Entrée) pour ouvrir ;", "Retour arrière ou Échap : en arrière.", "On peut aussi toucher une ligne.", "Un mot libre lance une recherche."], "touches": [["GUIDE", "aide"], ["SOMMAIRE", "sommaire"], ["RETOUR", "retour"], ["SUITE", "suite"], ["CORRECTION", "efface"], ["↑", "haut"], ["↓", "bas"], ["FLÈCHES", "fleches"], ["ENVOI", "envoi"]], "pied": function (p, n) { return "Choix + ENVOI" + (n > 1 ? "   SUITE " + p + "/" + n : "") + "   ? = guide"; }};
+  var CONF = {"cle": "minitel", "nom": "Minitel", "mode": "page", "rows": 24, "interligne": 1.34, "vitesse": 16, "maj": false, "sansAccent": false, "sepNum": " . ", "invite": "Choix : ", "titreEntete": "3615 CASIER", "ouverture": "Ouverture dans un nouvel onglet…", "questionRecherche": "Mot à chercher, puis ENVOI :", "erreur": "Choix non valable. Tapez ? pour le guide.", "aucun": "Aucun résultat.", "introuvable": "Rien sous ce nom.", "efface": false, "marge": 6, "banniere": [], "aide": ["Tapez le numéro de votre choix", "puis la touche ENVOI.", "", "SOMMAIRE : retour au sommaire", "RETOUR : page précédente", "SUITE : page suivante", "CORRECTION : efface la saisie", "", "FLÈCHES : choisir avec ↑ ↓,", "puis ENVOI (ou Entrée) pour ouvrir ;", "Retour arrière ou Échap : en arrière.", "On peut aussi toucher une ligne.", "COULEUR : change ambre / vert.", "Un mot libre lance une recherche."], "touches": [["GUIDE", "aide"], ["COULEUR", "teinte"], ["SOMMAIRE", "sommaire"], ["RETOUR", "retour"], ["SUITE", "suite"], ["CORRECTION", "efface"], ["↑", "haut"], ["↓", "bas"], ["FLÈCHES", "fleches"], ["ENVOI", "envoi"]], "pied": function (p, n) { return "Choix + ENVOI" + (n > 1 ? "   SUITE " + p + "/" + n : "") + "   ? = guide"; }};
   var DONNEES = window.CASIER || { base: "", items: [] };
   var RESSOURCES = DONNEES.items || [];
+  /* Classement par famille d’après les étiquettes (les fiches n’ont pas de champ « k ») :
+     Jeu → J ; Évaluation → E ; Cours ou Révisions → C ; tout le reste → O (Outils). */
+  RESSOURCES.forEach(function (r) {
+    if (r.k) return;
+    var g = r.g || [];
+    r.k = g.indexOf("Jeu") >= 0 ? "J" : g.indexOf("Évaluation") >= 0 ? "E" : (g.indexOf("Cours") >= 0 || g.indexOf("Révisions") >= 0) ? "C" : "O";
+  });
   var FAMILLES = { J: "Jeux", O: "Outils", C: "Cours et manuels", E: "Évaluations" };
   var ORDRE = ["J", "O", "C", "E"];
   var COLS = 40, ROWS = CONF.rows;
@@ -127,6 +144,14 @@ body{background:radial-gradient(circle at 50% 30%,#a29c8b,#6f6a5d)}
   }
   function famille(k) { return RESSOURCES.filter(function (r) { return r.k === k; }); }
 
+  /* ===== SECTION : Teinte (ambre ↔ vert), mémorisée sur l’appareil uniquement ===== */
+  var teinteMem = "ambre"; /* repli en mémoire si le stockage est indisponible */
+  function changerTeinte() {
+    var h = document.documentElement, n = h.getAttribute("data-teinte") === "vert" ? "ambre" : "vert";
+    h.setAttribute("data-teinte", n); teinteMem = n;
+    try { localStorage.setItem("casier-minitel-v1-teinte", n); } catch (e) { /* stockage plein ou bloqué : on garde le choix en mémoire */ }
+  }
+
   /* ===== SECTION : Mise à l’échelle (40 colonnes toujours entières à l’écran) ===== */
   var ratio = 0.6;
   function mesurer() {
@@ -139,7 +164,7 @@ body{background:radial-gradient(circle at 50% 30%,#a29c8b,#6f6a5d)}
     var e = $("ecran").getBoundingClientRect();
     var pad = CONF.marge || 0, w = Math.max(160, e.width - pad * 2), h = Math.max(120, e.height - pad * 2);
     var fs = Math.floor(Math.min(w / (COLS * ratio), h / (ROWS * CONF.interligne)) * 10) / 10;
-    fs = Math.max(8, Math.min(fs, 34));
+    fs = Math.max(8, Math.min(fs, 64));
     var lh = Math.round(fs * CONF.interligne * 10) / 10, cw = fs * ratio;
     var st = document.documentElement.style;
     st.setProperty("--fs", fs + "px"); st.setProperty("--lh", lh + "px"); st.setProperty("--cw", cw + "px");
@@ -413,6 +438,7 @@ body{background:radial-gradient(circle at 50% 30%,#a29c8b,#6f6a5d)}
       else if (t[1] === "prec") pageSuivante(-1);
       else if (t[1] === "efface") { clavier.value = ""; texte.textContent = ""; }
       else if (t[1] === "aide") valider("aide");
+      else if (t[1] === "teinte") changerTeinte();
       try { clavier.focus({ preventScroll: true }); } catch (x) { /* ignoré */ }
     });
     if (t[1] === "fleches") { boutonFleches = b; b.setAttribute("aria-pressed", "false"); }

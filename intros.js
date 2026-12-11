@@ -21,7 +21,7 @@
     "98": ["#2a6a8a", "#fff", "#c0c0c0", "l’ordinateur"], xp: ["#000", "#e8e8e8", "#3a7bd5", "l’ordinateur"],
     macintosh: ["#e9e9ee", "#333", "#8e8e99", "l’ordinateur"], classique: ["#d8d8d8", "#222", "#888", "l’ordinateur"],
     w31: ["#000", "#c0c0c0", "#808080", "l’ordinateur"], amiga: ["#0055aa", "#fff", "#ff8800", "l’ordinateur"],
-    beos: ["#336699", "#fff", "#ffcb00", "l’ordinateur"], minitel: ["#000", "#d8e4d4", "#8ea58a", "le Minitel"],
+    beos: ["#336699", "#fff", "#ffcb00", "l’ordinateur"], minitel: ["#000", "var(--txt,#d8e4d4)", "#8ea58a", "le Minitel"],
     c64: ["#4a45b0", "#b9b5f5", "#8f8be0", "l’ordinateur"], apple2: ["#000", "#f0a800", "#a87400", "le moniteur"],
     horizon: ["#0b0d12", "#e8eaf2", "#6b78e0", "l’écran"], atomique: ["#120c07", "#f1e6c9", "#b8412f", "le poste"]
   };
@@ -185,7 +185,7 @@
     /* Terminaux à phosphore (Minitel, C64, Apple II) */
     ".i-minitel,.i-apple2{background:#000}",
     ".i-term{width:min(92vw,720px);padding:22px;white-space:pre;font-size:min(3.4vw,20px);line-height:1.35;animation:ichauffe .9s ease-out both}",
-    ".i-minitel .i-term{color:#d8e4d4;text-shadow:0 0 6px rgba(216,228,212,.55)}",
+    ".i-minitel .i-term{color:var(--txt,#d8e4d4);text-shadow:0 0 6px var(--lueur,rgba(216,228,212,.55))}",
     ".i-apple2 .i-term{color:#f0a800;text-shadow:0 0 7px rgba(240,168,0,.6)}",
     ".i-term .gros{font-size:2.2em;letter-spacing:.08em;line-height:1.1;display:block}",
     ".i-term .cur{display:inline-block;width:.6em;height:1em;background:currentColor;vertical-align:-.12em;animation:iclig 1s steps(1) infinite}",

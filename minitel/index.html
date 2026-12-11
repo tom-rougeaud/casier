@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#14171c">
 <title>Casier Minitel — Casier pédagogique</title>
 <!--
-  Projet : Casier — thème « Minitel »  ·  Version : 2.0.0  ·  Date : 11/12/2026
+  Projet : Casier — thème « Minitel »  ·  Version : 2.1.0  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Principe : une photo de Minitel (images/minitel-cadre.webp, fenêtre de l’écran détourée) est posée par-dessus un faux écran.
@@ -25,7 +25,7 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:#14171c}
 body{overflow:hidden;font-family:"Courier New","DejaVu Sans Mono","Liberation Mono",monospace}
-#verre{position:relative;display:flex;flex-direction:column;overflow:hidden;white-space:pre;color:var(--txt);background:var(--fond);text-shadow:0 0 1px var(--txt),0 0 7px var(--lueur);filter:blur(.25px) contrast(1.06)}
+#verre{position:relative;display:flex;flex-direction:column;overflow:hidden;white-space:pre;color:var(--txt);background:var(--fond);text-shadow:.7px 0 1px rgba(255,70,50,.16),-.7px 0 1px rgba(60,130,255,.13),0 0 1px var(--txt),0 0 8px var(--lueur);filter:blur(.25px) contrast(1.06)}
 .l{white-space:pre;overflow:hidden;min-height:var(--lh);height:var(--lh);line-height:var(--lh)}
 .l.cl{cursor:pointer}
 #sortie{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
@@ -43,9 +43,15 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
 @keyframes scintille{0%,100%{opacity:1}47%{opacity:.965}50%{opacity:1}73%{opacity:.975}}
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-7%,4%)}50%{transform:translate(5%,-6%)}75%{transform:translate(-3%,-3%)}100%{transform:translate(0,0)}}
 @keyframes roule{0%{transform:translateY(-40%)}100%{transform:translateY(520%)}}
-@keyframes degauss{0%{filter:brightness(2.4) saturate(.2);transform:scale(1.05,.94) skewX(3deg)}12%{transform:scale(.96,1.04) skewX(-2deg)}26%{filter:brightness(1.6);transform:scale(1.03,.98) skewX(1.2deg)}45%{transform:scale(.99,1.01) skewX(-.6deg)}70%{filter:brightness(1.15);transform:scale(1.004,.998)}100%{filter:blur(.25px) contrast(1.06);transform:none}}
-#verre.degauss{animation:degauss 1.2s ease-out 1,scintille 5s infinite}
-@media (prefers-reduced-motion:reduce){#bloc{animation:none}#verre,#verre.degauss{animation:none!important}#fx::after,#bande{animation:none}}
+/* Allumage d’un tube cathodique : l’écran monte doucement en luminosité, avec un halo qui se résorbe. Aucun mouvement. */
+@keyframes degauss{0%{filter:brightness(0) blur(.25px)}18%{filter:brightness(.25) blur(.5px)}55%{filter:brightness(1.7) blur(.7px)}100%{filter:blur(.25px) contrast(1.06)}}
+#verre.degauss{animation:degauss 1.8s cubic-bezier(.3,.1,.4,1) 1}
+@media (prefers-reduced-motion:reduce){#bloc{animation:none}#verre,#verre.degauss{animation:none!important}#fx::after,/* Tremblement rare de l’image (parasite de ligne) et pulsation lente de la haute tension */
+@keyframes parasite{0%,96%,100%{transform:none}97%{transform:translateX(1.4px)}98%{transform:translateX(-1px) skewX(.4deg)}99%{transform:translateX(.6px)}}
+@keyframes halo{0%,100%{opacity:.1}50%{opacity:.125}}
+#zone{animation:parasite 11s steps(1) infinite}
+#lueur{animation:halo 6s ease-in-out infinite}
+#bande{animation:none}}
 @media (prefers-reduced-motion:no-preference){#verre{animation:scintille 5s infinite}}
 
 /* ===== SECTION : Teintes de l’écran (ambre par défaut, vert au choix) ===== */
@@ -58,13 +64,15 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
 #fond{position:absolute;inset:-6%;background:#14171c url(images/minitel-cadre.webp) center/cover no-repeat;filter:blur(22px) brightness(.5) saturate(.8)}
 #photo{position:absolute;left:50%;top:50%;width:var(--iw);height:var(--ih);transform:translate(-50%,-50%);user-select:none;-webkit-user-select:none}
 #cadre{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;-webkit-user-drag:none}
+/* Signature gravée dans la coque (petite, usée, comme moulée dans le plastique) */
+#signature{position:absolute;left:71.2%;top:6.1%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;font:italic 700 calc(var(--iw) * .0098)/1 "Segoe UI","Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;color:#b9b2a2;opacity:.62;white-space:nowrap;text-shadow:0 -1px 0 rgba(0,0,0,.95),0 1px 0 rgba(255,245,225,.13);filter:blur(.35px);-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><filter id='u'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='11'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3.2 2.55'/></filter><rect width='100%' height='100%' filter='url(%23u)'/></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><filter id='u'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='11'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3.2 2.55'/></filter><rect width='100%' height='100%' filter='url(%23u)'/></svg>");-webkit-mask-size:100% 100%;mask-size:100% 100%}
 #lueur{position:absolute;left:22.6675%;top:10.4145%;width:54.3062%;height:49.0967%;z-index:3;pointer-events:none;background:var(--txt);opacity:.1;filter:blur(2.2vmin);mix-blend-mode:screen;border-radius:6%}
 
 /* La fenêtre verte devient l’écran : le texte est dans #zone, les reflets du verre par-dessus */
 #ecran{position:absolute;left:22.6675%;top:10.4145%;width:54.3062%;height:49.0967%;z-index:1;overflow:hidden;background:var(--fond)}
 #zone{position:absolute;left:5.5066%;top:6.2771%;width:88.6564%;height:87.4459%;display:flex;align-items:center;justify-content:center;z-index:1}
 #ecran>.eff{position:absolute;inset:0;pointer-events:none}
-#fx{z-index:4;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(0,0,0,.17) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.4))}
+#fx{z-index:4;overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 9%,transparent 91%,rgba(0,0,0,.28)),repeating-linear-gradient(90deg,rgba(255,60,40,.025) 0 1px,rgba(60,255,60,.02) 1px 2px,rgba(60,90,255,.025) 2px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.17) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.4))}
 #fx::after{content:"";position:absolute;inset:-20%;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='1' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.45'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");opacity:.08;mix-blend-mode:screen;animation:grain .7s steps(4) infinite}
 #bande{z-index:4;top:-12%;bottom:auto;height:18%;background:linear-gradient(transparent,rgba(255,255,255,.05),transparent);animation:roule 8s linear infinite}
 #usure-verre{z-index:5;background-size:100% 100%;background-repeat:no-repeat}
@@ -105,7 +113,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
 #ecran #intro-porte{background:var(--fond)!important;padding:0}
 #ecran #intro-marche{width:calc(var(--lh) * 3);height:calc(var(--lh) * 3);border-width:2px}
 #ecran .i-minitel{background:var(--fond)}
-#ecran .i-term{width:100%;padding:0 4%;font-size:var(--fs);line-height:var(--lh)}
+#ecran .i-term{animation:none!important;width:100%;padding:0 4%;font-size:var(--fs);line-height:var(--lh)}
 </style>
 <script>
 /* Teinte choisie (ambre ou vert) lue avant l’affichage ; stockage protégé, repli ambre. */
@@ -134,6 +142,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
       <div id="ombre" class="eff" aria-hidden="true"></div>
     </div>
     <img id="cadre" src="images/minitel-cadre.webp" width="1672" height="941" alt="Minitel posé sur un bureau de salle de classe" draggable="false">
+    <div id="signature" aria-hidden="true">Tom Rougeaud</div>
     <div id="lueur" aria-hidden="true"></div>
     <div id="touches-photo" role="group" aria-label="Clavier du Minitel"></div>
   </div>
@@ -152,7 +161,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
 (function () {
   "use strict";
   /* ===== SECTION : Réglages du thème (remplis par le générateur) ===== */
-  var CONF = {"cle": "minitel", "nom": "Minitel", "mode": "page", "rows": 14, "interligne": 1.34, "vitesse": 16, "maj": false, "sansAccent": false, "sepNum": " . ", "invite": "Choix : ", "titreEntete": "3615 CASIER", "ouverture": "Ouverture dans un nouvel onglet…", "questionRecherche": "Mot à chercher, puis ENVOI :", "erreur": "Choix non valable. Tapez ? pour le guide.", "aucun": "Aucun résultat.", "introuvable": "Rien sous ce nom.", "efface": false, "marge": 6, "banniere": [], "aide": ["Tapez le numéro de votre choix", "puis la touche ENVOI.", "", "SOMMAIRE : retour au sommaire", "RETOUR : page précédente", "SUITE : page suivante", "CORRECTION : efface la saisie", "", "FLÈCHES : choisir avec ↑ ↓,", "puis ENVOI (ou Entrée) pour ouvrir ;", "Retour arrière ou Échap : en arrière.", "On peut aussi toucher une ligne.", "COULEUR : change ambre / vert.", "Un mot libre lance une recherche."], "touches": [["GUIDE", "aide"], ["COULEUR", "teinte"], ["SON", "son"], ["SOMMAIRE", "sommaire"], ["RETOUR", "retour"], ["SUITE", "suite"], ["CORRECTION", "efface"], ["↑", "haut"], ["↓", "bas"], ["FLÈCHES", "fleches"], ["ENVOI", "envoi"]], "pied": function (p, n) { return "Choix + ENVOI" + (n > 1 ? "   SUITE " + p + "/" + n : "") + "   ? = guide"; }};
+  var CONF = {"cle": "minitel", "nom": "Minitel", "mode": "page", "rows": 14, "interligne": 1.34, "vitesse": 16, "maj": false, "sansAccent": false, "sepNum": " . ", "invite": "Choix : ", "titreEntete": "3615 CASIER", "ouverture": "Ouverture dans un nouvel onglet…", "questionRecherche": "Mot à chercher, puis ENVOI :", "erreur": "Choix non valable. Tapez ? pour le guide.", "aucun": "Aucun résultat.", "introuvable": "Rien sous ce nom.", "efface": false, "marge": 6, "banniere": [], "aide": ["Tapez un numéro, puis la grande touche ENVOI.", "", "SOMMAIRE et ACCUEIL : retour au sommaire", "RÉPÉTITION (2e touche SOM) : réaffiche la page", "RETOUR : page précédente   SUITE : page suivante", "CORRECTION (EFF) : efface ce que vous tapez", "Touche vide (à droite de P) : efface 1 lettre", "GUIDE (EPP) : cette aide", "COULEUR (drapeau) : ambre ou vert", "FLÈCHES (touche icône) : choisir avec HAUT et BAS", "« 6bis » tape un tiret. Un mot libre = recherche.", "On peut aussi toucher une ligne du menu."], "touches": [["GUIDE", "aide"], ["COULEUR", "teinte"], ["SON", "son"], ["SOMMAIRE", "sommaire"], ["RETOUR", "retour"], ["SUITE", "suite"], ["CORRECTION", "efface"], ["↑", "haut"], ["↓", "bas"], ["FLÈCHES", "fleches"], ["ENVOI", "envoi"]], "pied": function (p, n) { return "Choix + ENVOI" + (n > 1 ? "   SUITE " + p + "/" + n : "") + "   ? = guide"; }};
   var DONNEES = window.CASIER || { base: "", items: [] };
   var RESSOURCES = DONNEES.items || [];
   /* Classement par famille d’après les étiquettes (les fiches n’ont pas de champ « k ») :
@@ -334,20 +343,19 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     return d;
   }
   /* ===== SECTION : Apparition progressive (le texte se dessine caractère par caractère, comme sur un Minitel) ===== */
-  var CARS_PAR_SECONDE = 260; /* vitesse lisible ; le vrai Minitel affichait environ 120 caractères par seconde */
-  /* Dévoile la ligne d de gauche à droite ; fin() est appelé quand elle est entièrement visible. */
+  var CARS_PAR_SECONDE = 110; /* vitesse d’un Minitel (1200 bauds ≈ 120 caractères par seconde) */
+  /* Dévoile la ligne d de gauche à droite, au rythme de l’horloge ; fin() est appelé quand elle est entièrement visible. */
   function reveler(d, fin) {
     var n = (d.textContent || "").length;
     if (reduit || n < 2) { fin(); return; }
-    var cw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--cw")) || 8;
-    var pasMs = 16, par = Math.max(1, Math.round(CARS_PAR_SECONDE * pasMs / 1000)), i = 0;
+    var cw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--cw")) || 8, t0 = Date.now();
     function avance() {
-      i += par;
+      var i = Math.floor((Date.now() - t0) / 1000 * CARS_PAR_SECONDE);
       if (i >= n) { d.style.clipPath = ""; fin(); return; }
       d.style.clipPath = "inset(0 " + Math.max(0, d.clientWidth - i * cw) + "px 0 0)";
-      minuteur = setTimeout(avance, pasMs);
+      minuteur = setTimeout(avance, 16);
     }
-    d.style.clipPath = "inset(0 100% 0 0)"; minuteur = setTimeout(avance, pasMs);
+    d.style.clipPath = "inset(0 100% 0 0)"; minuteur = setTimeout(avance, 16);
   }
   /* Écrit des lignes ; cb est appelé quand tout est écrit. */
   function ecrire(lignes, cb) {
@@ -379,6 +387,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     clearTimeout(minuteur);
     while (file.length) { var j = file.shift(); j.l.forEach(function (l) { sortie.appendChild(creerLigne(l)); }); if (j.cb) j.cb(); }
     Array.prototype.forEach.call(sortie.children, function (d) { d.style.clipPath = ""; });
+    entete.style.clipPath = ""; pied.style.clipPath = ""; pied.style.visibility = "";
     suivre(); enCours = false; ligneVisible(true); marquer();
   }
   /* Navigation aux flèches : lignes cliquables de l’écran courant, la ligne choisie est en vidéo inverse. */
@@ -478,7 +487,10 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
       entete.textContent = net(" " + CONF.titreEntete + new Array(Math.max(1, COLS - CONF.titreEntete.length - c.titre.length - 2)).join(" ") + c.titre + " ").slice(0, COLS);
       var morceau = c.lignes.slice(v.p * lpp, v.p * lpp + lpp);
       pied.textContent = net(" " + CONF.pied(v.p + 1, np)).slice(0, COLS);
-      ecrire([""].concat(morceau));
+      var txtPied = pied.textContent; pied.style.visibility = "hidden";
+      reveler(entete, function () {});
+      ecrire([""].concat(morceau), function () { pied.style.visibility = ""; reveler(pied, function () {}); });
+      pied.textContent = txtPied;
     } else {
       var sortieL = c.lignes.slice();
       if (v.t !== "menu" || !v.neuf) sortieL.unshift("");
@@ -606,6 +618,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     else if (act === "efface") { clavier.value = ""; texte.textContent = ""; }
     else if (act === "supprime") effacerUn();
     else if (act === "aide") valider("aide");
+    else if (act === "repete") { if (vue) montrer(vue, true); else sommaire(); }
     else if (act === "teinte") changerTeinte();
     else if (act === "son") basculerSon();
   }
@@ -638,8 +651,8 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
   /* Cartographie des touches de la photo : [libellé, action, centre x, haut y, bas y, largeur] en pixels de la photo (1672 × 941).
      « c:X » = taper le caractère X ; « a:nom » = fonction du Minitel. */
   var IMG_L = 1672, IMG_H = 941;
-  var TOUCHES_PHOTO = [["1", "c:1", 428, 639, 670, 62], ["2", "c:2", 495, 639, 670, 62], ["3", "c:3", 561, 639, 670, 62], ["4", "c:4", 625, 639, 670, 62], ["5", "c:5", 691, 639, 670, 62], ["6", "c:6", 757, 639, 670, 62], ["6bis", "c:-", 820, 639, 670, 62], ["7", "c:7", 886, 639, 670, 62], ["8", "c:8", 949, 639, 670, 62], ["9", "c:9", 1015, 639, 670, 62], ["0", "c:0", 1080, 639, 670, 62], ["EFF", "a:efface", 1180, 639, 670, 80], ["EPP", "a:aide", 1276, 639, 670, 76], ["icône", "a:fleches", 390, 670, 700, 62], ["A", "c:A", 452, 669, 700, 63], ["Z", "c:Z", 520, 669, 700, 63], ["E", "c:E", 589, 669, 700, 63], ["R", "c:R", 656, 669, 700, 63], ["T", "c:T", 722, 669, 700, 63], ["T2", "c:T", 789, 669, 700, 63], ["Y", "c:Y", 857, 669, 700, 63], ["J", "c:J", 921, 669, 700, 63], ["O", "c:O", 990, 669, 700, 63], ["P", "c:P", 1058, 669, 700, 63], ["vide", "a:supprime", 1112, 672, 700, 46], ["SOM", "a:sommaire", 387, 701, 732, 98], ["Q", "c:Q", 476, 701, 732, 65], ["S", "c:S", 545, 701, 732, 65], ["D", "c:D", 615, 701, 732, 65], ["F", "c:F", 685, 701, 732, 65], ["G", "c:G", 755, 701, 732, 65], ["H", "c:H", 825, 701, 732, 65], ["J2", "c:J", 895, 701, 732, 65], ["K", "c:K", 962, 701, 732, 65], ["L", "c:L", 1031, 701, 732, 65], ["M", "c:M", 1102, 701, 732, 65], ["SOM2", "a:sommaire", 372, 733, 768, 104], ["W", "c:W", 495, 733, 768, 65], ["X", "c:X", 572, 733, 768, 65], ["C", "c:C", 645, 733, 768, 65], ["V", "c:V", 719, 733, 768, 65], ["B", "c:B", 790, 733, 768, 65], ["N", "c:N", 860, 733, 768, 65], [",", "c:,", 932, 733, 768, 65], [";", "c:;", 1002, 733, 768, 65], [":", "c::", 1074, 733, 768, 65], ["!", "c:!", 1146, 733, 768, 65], ["drapeau", "a:teinte", 367, 770, 808, 96], ["ACCUEIL", "a:sommaire", 479, 770, 808, 108], ["ESPACE", "c: ", 832, 774, 808, 560], ["RETOUR", "a:retour", 1200, 770, 808, 118], ["SUITE", "a:suite", 1320, 770, 808, 98], ["ENTREE", "a:envoi", 1271, 674, 760, 155]];
-  var NOMS_ACTIONS = { envoi: "ENVOI (grande touche ENTRÉE)", retour: "RETOUR", suite: "SUITE", sommaire: "SOMMAIRE", aide: "GUIDE", efface: "CORRECTION : efface la saisie", fleches: "FLÈCHES : choisir avec ↑ ↓", teinte: "COULEUR : ambre ou vert", supprime: "Effacer un caractère" };
+  var TOUCHES_PHOTO = [["1", "c:1", 428, 639, 670, 62], ["2", "c:2", 495, 639, 670, 62], ["3", "c:3", 561, 639, 670, 62], ["4", "c:4", 625, 639, 670, 62], ["5", "c:5", 691, 639, 670, 62], ["6", "c:6", 757, 639, 670, 62], ["6bis", "c:-", 820, 639, 670, 62], ["7", "c:7", 886, 639, 670, 62], ["8", "c:8", 949, 639, 670, 62], ["9", "c:9", 1015, 639, 670, 62], ["0", "c:0", 1080, 639, 670, 62], ["EFF", "a:efface", 1180, 639, 670, 80], ["EPP", "a:aide", 1276, 639, 670, 76], ["icône", "a:fleches", 390, 670, 700, 62], ["A", "c:A", 452, 669, 700, 63], ["Z", "c:Z", 520, 669, 700, 63], ["E", "c:E", 589, 669, 700, 63], ["R", "c:R", 656, 669, 700, 63], ["T", "c:T", 722, 669, 700, 63], ["T2", "c:T", 789, 669, 700, 63], ["Y", "c:Y", 857, 669, 700, 63], ["J", "c:J", 921, 669, 700, 63], ["O", "c:O", 990, 669, 700, 63], ["P", "c:P", 1058, 669, 700, 63], ["vide", "a:supprime", 1112, 672, 700, 46], ["SOM", "a:sommaire", 387, 701, 732, 98], ["Q", "c:Q", 476, 701, 732, 65], ["S", "c:S", 545, 701, 732, 65], ["D", "c:D", 615, 701, 732, 65], ["F", "c:F", 685, 701, 732, 65], ["G", "c:G", 755, 701, 732, 65], ["H", "c:H", 825, 701, 732, 65], ["J2", "c:J", 895, 701, 732, 65], ["K", "c:K", 962, 701, 732, 65], ["L", "c:L", 1031, 701, 732, 65], ["M", "c:M", 1102, 701, 732, 65], ["SOM2", "a:repete", 372, 733, 768, 104], ["W", "c:W", 495, 733, 768, 65], ["X", "c:X", 572, 733, 768, 65], ["C", "c:C", 645, 733, 768, 65], ["V", "c:V", 719, 733, 768, 65], ["B", "c:B", 790, 733, 768, 65], ["N", "c:N", 860, 733, 768, 65], [",", "c:,", 932, 733, 768, 65], [";", "c:;", 1002, 733, 768, 65], [":", "c::", 1074, 733, 768, 65], ["!", "c:!", 1146, 733, 768, 65], ["drapeau", "a:teinte", 367, 770, 808, 96], ["ACCUEIL", "a:sommaire", 479, 770, 808, 108], ["ESPACE", "c: ", 832, 774, 808, 560], ["RETOUR", "a:retour", 1200, 770, 808, 118], ["SUITE", "a:suite", 1320, 770, 808, 98], ["ENTREE", "a:envoi", 1271, 674, 760, 155]];
+  var NOMS_ACTIONS = { envoi: "ENVOI (grande touche ENTRÉE)", retour: "RETOUR", suite: "SUITE", sommaire: "SOMMAIRE", aide: "GUIDE", efface: "CORRECTION : efface la saisie", fleches: "FLÈCHES : choisir avec ↑ ↓", teinte: "COULEUR : ambre ou vert", supprime: "Effacer un caractère", repete: "RÉPÉTITION : réaffiche la page" };
   function construireTouchesPhoto() {
     var hote = $("touches-photo");
     TOUCHES_PHOTO.forEach(function (t) {

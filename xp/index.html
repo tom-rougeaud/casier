@@ -8,7 +8,7 @@
 <title>Casier XP — Casier Pédagogique Numérique</title>
 <meta name="description" content="Casier Pédagogique Numérique, version Windows XP : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
 <!--
-  Projet : Casier V4 « XP »  ·  Version : 2.6.8  ·  Date : 11/12/2026
+  Projet : Casier V4 « XP »  ·  Version : 2.6.9  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Habillage rétro (style bleu et vert du début des années 2000) du Casier Pédagogique Numérique.
@@ -226,15 +226,17 @@ table.det tr.sel td{background:#316ac5}
 
 /* ===== SECTION : Dans le moniteur (écran bombé) : marges de sécurité, rien dans les coins ===== */
 .cadre #icones{left:38px;top:34px;right:38px;bottom:14px}
-.cadre #barre{height:54px;align-items:flex-start;padding:0 30px 0 22px;clip-path:url(#clip-barre);background:linear-gradient(#245edb,#3f8cf3 7%,#245edb 20%,#245edb 80%,#1941a5)} /* seule la barre est incurvée : son haut et son bas suivent la courbure du verre (voir #clip-barre) ; bande bleue de 40 px ; marges 22 px (gauche) et 30 px (droite) pour que le coin du verre ne coupe rien */
+.cadre #barre{height:54px;align-items:flex-start;padding:0 30px 0 0;clip-path:url(#clip-barre);background:linear-gradient(#245edb,#3f8cf3 7%,#245edb 20%,#245edb 80%,#1941a5)} /* seule la barre est incurvée : son haut et son bas suivent la courbure du verre (voir #clip-barre) ; bande bleue de 40 px ; collée à gauche ; marge de 30 px à droite */
 .cadre #taches{margin-top:14px} /* le milieu de la barre est plus bas : les boutons de fenêtres suivent la courbe */
-.cadre #barre>.btn-demarrer{height:38px;margin-top:3px;font-size:22px;border-radius:18px} /* le bouton démarrer remplit toute la hauteur de la bande bleue */
+.cadre #barre>.btn-demarrer,.cadre #barre>.btn-demarrer.appuye{width:230px;height:48px;margin-top:0;padding:0 0 8px;justify-content:center;border-radius:0;font-size:20px;filter:none;clip-path:path('M0,0 Q104.0,5.29 208.0,8.59 C221.2,8.59 230.0,18.59 230.0,28.59 C230.0,38.59 221.2,48.59 208.0,48.59 Q104.0,45.29 0,40 Z')} /* le bouton épouse la courbe de la barre (haut et bas suivent la même parabole), texte droit et relevé de 4 px */
+.cadre #ico-demarrer{display:none} /* pas d’icône sur le bouton */
+.cadre #taches{margin-left:6px}
 .cadre #zone-notif{display:contents} /* l’icône de son et l’heure deviennent deux éléments séparés de la barre */
 .cadre #horloge,.cadre #btn-volume{height:36px;margin-top:3px}
 .cadre #horloge{display:flex;align-items:center;padding:0 14px;color:#fff;background:linear-gradient(#1291e6,#0f77d8);border-radius:0 8px 8px 0;font-size:13px}
 .cadre #btn-volume{width:36px;margin-left:8px;background:linear-gradient(#1291e6,#0f77d8);border-radius:8px}
 .cadre #bureau{bottom:50px}
-.cadre #menu-demarrer{bottom:48px;left:30px}
+.cadre #menu-demarrer{bottom:48px;left:10px}
 .cadre .fenetre.max{left:46px!important;top:40px!important;width:calc(100% - 92px)!important;height:calc(100% - 40px)!important} /* zone sûre : la courbure de l’écran ne coupe plus les boutons de la barre de titre */
 
 /* ===== SECTION : Écran bombé (le moniteur courbe l’image ; marges réduites, la courbure fait le reste) ===== */

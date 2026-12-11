@@ -358,7 +358,9 @@
     if (fin) { var f = fin; fin = null; setTimeout(f, reduit ? 20 : 200); }
   }
   /* Lance l’intro du thème puis appelle fin(). Si l’intro est désactivée, fin() est appelée aussitôt. */
-  function lancer(theme, fin) {
+  /* hote (facultatif) : élément dans lequel l’intro s’affiche (ex. l’écran d’un faux Minitel) ; sinon toute la page. */
+  function lancer(theme, fin, hote) {
+    var cible = hote || document.body;
     var suite = function () { try { if (typeof fin === "function") fin(); } catch (e) { /* ignoré */ } };
     if (!SCENES[theme]) { suite(); return; }
     injecterStyle();
@@ -370,7 +372,7 @@
     /* Seul le bouton marche / arrêt est visible : aucun texte, et l’intro est toujours jouée en entier. */
     porte.innerHTML = '<button id="intro-marche" type="button" aria-label="Allumer ' + P[3] + '">' + ICO_MARCHE + '</button>';
     porte.querySelector("#intro-marche").style.color = P[1];
-    document.body.appendChild(porte);
+    cible.appendChild(porte);
     var b = porte.querySelector("#intro-marche"); try { b.focus({ preventScroll: true }); } catch (e) { /* ignoré */ }
     b.addEventListener("click", function () {
       /* Plein écran à ce premier geste (si le navigateur l’autorise). */
@@ -380,7 +382,7 @@
       rac.id = "intro"; rac.className = "i-" + theme; rac.setAttribute("aria-label", "Introduction animée");
       var duree = 4;
       try { duree = SCENES[theme](rac, c) || 4; } catch (e) { duree = 0.2; }
-      document.body.appendChild(rac);
+      cible.appendChild(rac);
       porte.classList.add("fin"); setTimeout(function () { if (porte.parentNode) porte.parentNode.removeChild(porte); }, 480);
       var fini = false;
       function terminer() { if (fini) return; fini = true; sortir(rac, suite); }

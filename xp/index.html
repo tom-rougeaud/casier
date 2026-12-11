@@ -8,7 +8,7 @@
 <title>Casier XP — Casier Pédagogique Numérique</title>
 <meta name="description" content="Casier Pédagogique Numérique, version Windows XP : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
 <!--
-  Projet : Casier V4 « XP »  ·  Version : 2.6.4  ·  Date : 11/12/2026
+  Projet : Casier V4 « XP »  ·  Version : 2.6.5  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Habillage rétro (style bleu et vert du début des années 2000) du Casier Pédagogique Numérique.
@@ -226,12 +226,13 @@ table.det tr.sel td{background:#316ac5}
 
 /* ===== SECTION : Dans le moniteur (écran bombé) : marges de sécurité, rien dans les coins ===== */
 .cadre #icones{left:38px;top:34px;right:38px;bottom:14px}
-.cadre #barre{height:52px;align-items:flex-start;padding:4px 50px 0 46px;clip-path:url(#clip-barre);background:linear-gradient(#245edb,#3f8cf3 8%,#245edb 22%,#245edb 80%,#1941a5)} /* seule la barre est incurvée : son haut et son bas suivent la courbure du verre (voir #clip-barre) */
-.cadre #taches{margin-top:7px} /* le milieu de la barre est plus bas : les boutons de fenêtres suivent la courbe */
-.cadre #zone-notif{margin-top:0}
+.cadre #barre{height:54px;align-items:flex-start;padding:0 50px 0 46px;clip-path:url(#clip-barre);background:linear-gradient(#245edb,#3f8cf3 7%,#245edb 20%,#245edb 80%,#1941a5)} /* seule la barre est incurvée : son haut et son bas suivent la courbure du verre (voir #clip-barre) ; bande bleue de 40 px */
+.cadre #taches{margin-top:14px} /* le milieu de la barre est plus bas : les boutons de fenêtres suivent la courbe */
+.cadre #barre>.btn-demarrer{height:38px;margin-top:3px;font-size:22px} /* le bouton démarrer remplit toute la hauteur de la bande bleue */
+.cadre #zone-notif{height:36px;margin-top:3px}
 .cadre .btn-demarrer{filter:brightness(1.18) saturate(1.1)} /* l’ombre du verre assombrit le bas de l’écran : on éclaircit le bouton */
-.cadre #bureau{bottom:46px}
-.cadre #menu-demarrer{bottom:46px;left:30px}
+.cadre #bureau{bottom:50px}
+.cadre #menu-demarrer{bottom:48px;left:30px}
 .cadre .fenetre.max{left:46px!important;top:40px!important;width:calc(100% - 92px)!important;height:calc(100% - 40px)!important} /* zone sûre : la courbure de l’écran ne coupe plus les boutons de la barre de titre */
 
 /* ===== SECTION : Écran bombé (le moniteur courbe l’image ; marges réduites, la courbure fait le reste) ===== */
@@ -270,7 +271,7 @@ table.det tr.sel td{background:#316ac5}
   <div id="taches"></div>
   <div id="zone-notif" class="creux"><button id="btn-volume" type="button" class="icone-son" aria-label="Volume" aria-haspopup="true" aria-expanded="false" title="Volume"></button><span id="horloge"></span></div>
 </div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="clip-barre" clipPathUnits="objectBoundingBox"><path d="M0,0.038 Q0.5,0.424 1,0.038 L1,0.808 Q0.5,1.192 0,0.808 Z"/></clipPath></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="clip-barre" clipPathUnits="objectBoundingBox"><path d="M0,0.0000 Q0.5,0.5185 1,0.0000 L1,0.7407 Q0.5,1.2593 0,0.7407 Z"/></clipPath></defs></svg>
 <div id="menu-demarrer" class="relief" hidden></div>
 <div id="mixeur" role="dialog" aria-label="Volume" hidden></div>
 

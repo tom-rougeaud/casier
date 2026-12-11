@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#14171c">
 <title>Casier Minitel — Casier pédagogique</title>
 <!--
-  Projet : Casier — thème « Minitel »  ·  Version : 2.2.0  ·  Date : 11/12/2026
+  Projet : Casier — thème « Minitel »  ·  Version : 2.2.1  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Principe : une photo de Minitel (images/minitel-cadre.webp, fenêtre de l’écran détourée) est posée par-dessus un faux écran.
@@ -438,7 +438,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     var o = [];
     ORDRE.forEach(function (k, i) { o.push(ligneMenu(i + 1, FAMILLES[k] + " (" + famille(k).length + ")")); });
     o.push(ligneMenu(5, "Rechercher")); o.push(ligneMenu(6, "À propos")); o.push(ligneMenu(7, "Autres thèmes")); o.push(ligneMenu(8, "Quitter (casier classique)"));
-    if (galerieDebloquee()) o.push(ligneMenu(9, "Galerie videotex"));
+    o.push(ligneMenu(9, "Galerie videotex")); /* visible pour tout le monde : plus de code à trouver */
     return { titre: "SOMMAIRE", lignes: o };
   }
   function contenuListe(v) {
@@ -480,11 +480,11 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     "Licence CC BY-NC 4.0.", "",
     "Photo du Minitel : image créée avec une IA,", "fournie par Tom Rougeaud.",
     "Son de connexion : La Sonothèque.", "",
-    "Aucune donnée collectée ni envoyée : seuls", "la couleur, le son et un déblocage restent", "sur l’appareil."
+    "Aucune donnée collectée ni envoyée : seuls", "la couleur et le son restent sur l’appareil."
   ];
 
 
-  /* ===== SECTION : Galerie vidéotex (cachée : code « VIDEOTEX » ou 3 touchers sur la plaque 3615 CASIER) ===== */
+  /* ===== SECTION : Galerie vidéotex (entrée 9 du sommaire ; le code « VIDEOTEX » et les 3 touchers sur la plaque restent des raccourcis) ===== */
   /* Liste à plat de toutes les images : la couverture de chaque ressource, puis ses captures supplémentaires (champ « j »). */
   var FLUX = [];
   RESSOURCES.forEach(function (r) {
@@ -658,7 +658,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
       else if (n === 6) montrer({ t: "texte", titre: "À PROPOS", lignes: TEXTE_APROPOS.map(function (l) { return " " + net(l); }) });
       else if (n === 7) window.location.href = "../themes/";
       else if (n === 8) window.location.href = "../";
-      else if (n === 9 && galerieDebloquee()) ouvrirGalerie();
+      else if (n === 9) ouvrirGalerie();
       else erreur();
     } else if (vue.t === "liste") {
       var it = vue.items[n - 1]; if (!it) erreur(); else if (vue.k === "galerie") ouvrirImage(it); else ouvrirFiche(it);

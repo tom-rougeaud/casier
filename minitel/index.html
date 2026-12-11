@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#14171c">
 <title>Casier Minitel — Casier pédagogique</title>
 <!--
-  Projet : Casier — thème « Minitel »  ·  Version : 2.2.1  ·  Date : 11/12/2026
+  Projet : Casier — thème « Minitel »  ·  Version : 2.3.2  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Principe : une photo de Minitel (images/minitel-cadre.webp, fenêtre de l’écran détourée) est posée par-dessus un faux écran.
@@ -62,7 +62,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
 :root{--iw:min(100vw,calc(100dvh * 1.7767));--ih:calc(var(--iw) / 1.7767);--barre:0px;--cy:.349}
 #poste{position:fixed;inset:0;overflow:hidden}
 #fond{position:absolute;inset:-6%;background:#14171c url(images/minitel-cadre.webp) center/cover no-repeat;filter:blur(22px) brightness(.5) saturate(.8)}
-#photo{position:absolute;left:50%;top:50%;width:var(--iw);height:var(--ih);transform:translate(-50%,-50%);user-select:none;-webkit-user-select:none}
+#photo{transition:width .6s ease,height .6s ease,top .6s ease;position:absolute;left:50%;top:50%;width:var(--iw);height:var(--ih);transform:translate(-50%,-50%);user-select:none;-webkit-user-select:none}
 #cadre{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;-webkit-user-drag:none}
 /* Signature gravée dans la coque (petite, usée, comme moulée dans le plastique) */
 #signature{position:absolute;left:71.2%;top:6.1%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;font:italic 700 calc(var(--iw) * .0098)/1 "Segoe UI","Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;color:#b9b2a2;opacity:.62;white-space:nowrap;text-shadow:0 -1px 0 rgba(0,0,0,.95),0 1px 0 rgba(255,245,225,.13);filter:blur(.35px);-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><filter id='u'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='11'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3.2 2.55'/></filter><rect width='100%' height='100%' filter='url(%23u)'/></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><filter id='u'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='11'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3.2 2.55'/></filter><rect width='100%' height='100%' filter='url(%23u)'/></svg>");-webkit-mask-size:100% 100%;mask-size:100% 100%}
@@ -97,15 +97,22 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
 #touches button[data-act=envoi]{border-color:var(--txt)}
 /* Portrait (téléphone, tablette) : on zoome sur l’écran et on affiche la barre de touches */
 @media (orientation:portrait){
-  :root{--iw:177vw;--barre:172px}
+  :root{--iw:155vw;--barre:0px;--cy:.5} /* plus de barre de boutons : les touches de la photo suffisent */
   #photo{top:calc((100dvh - var(--barre)) / 2 - var(--cy) * var(--ih));transform:translateX(-50%)}
-  #touches{display:flex}#commandes{display:none}
+  #touches{display:none}
+  #commandes [data-act=haut],#commandes [data-act=bas],#commandes [data-act=teinte]{display:none} /* doublons des touches de la photo */
+  /* Fond prolongeant la salle : mur (couleurs du haut de la photo) et bureau en bois (couleurs du bas), fondus avec la photo */
+  #fond{inset:0;filter:blur(14px);background:linear-gradient(90deg,#c2dfce,#8d7963 25%,#9a825e 50%,#c2a783 75%,#244339) top/100% 51% no-repeat,linear-gradient(90deg,#c9bfd2,#876036 25%,#6b4724 50%,#73522d 75%,#ba8b67) bottom/100% 51% no-repeat,#6b4724}
+  #photo{-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
 }
+/* Bouton ZOOM (téléphone) : bascule entre l’écran agrandi (lisible) et la photo entière avec la salle de classe */
+html.ensemble{--iw:100vw;--cy:.5}
 /* Paysage très bas (téléphone couché) : zoom plus fort, barre d’une seule ligne qui défile */
 @media (orientation:landscape) and (max-height:520px){
-  :root{--iw:170vw;--barre:58px}
+  :root{--iw:140vw;--barre:0px;--cy:.5}
   #photo{top:calc((100dvh - var(--barre)) / 2 - var(--cy) * var(--ih));transform:translateX(-50%)}
-  #touches{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}#commandes{display:none}
+  #touches{display:none}
+  #commandes [data-act=haut],#commandes [data-act=bas],#commandes [data-act=teinte]{display:none}
 }
 
 /* ===== SECTION : Démarrage dans l’écran (bouton marche + intro animée restent dans la fenêtre verte) ===== */
@@ -151,6 +158,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     <button type="button" data-act="bas" aria-label="Choix suivant">↓</button>
     <button type="button" data-act="son" aria-pressed="true" aria-label="Son : activer ou couper">SON</button>
     <button type="button" data-act="teinte" aria-label="Changer la couleur de l’écran : ambre ou vert">COULEUR</button>
+    <button type="button" data-act="zoom" aria-pressed="false" aria-label="Zoom : écran agrandi ou photo entière">ZOOM</button>
   </div>
   <div id="touches" role="group" aria-label="Touches"></div>
 </main>
@@ -161,7 +169,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
 (function () {
   "use strict";
   /* ===== SECTION : Réglages du thème (remplis par le générateur) ===== */
-  var CONF = {"cle": "minitel", "nom": "Minitel", "mode": "page", "rows": 14, "interligne": 1.34, "vitesse": 16, "maj": false, "sansAccent": false, "sepNum": " . ", "invite": "Choix : ", "titreEntete": "3615 CASIER", "ouverture": "Ouverture dans un nouvel onglet…", "questionRecherche": "Mot à chercher, puis ENVOI :", "erreur": "Choix non valable. Tapez ? pour le guide.", "aucun": "Aucun résultat.", "introuvable": "Rien sous ce nom.", "efface": false, "marge": 6, "banniere": [], "aide": ["Tapez un numéro, puis la grande touche ENVOI.", "", "SOMMAIRE et ACCUEIL : retour au sommaire", "RÉPÉTITION (2e touche SOM) : réaffiche la page", "RETOUR : page précédente   SUITE : page suivante", "CORRECTION (EFF) : efface ce que vous tapez", "Touche vide (à droite de P) : efface 1 lettre", "GUIDE (EPP) : cette aide", "COULEUR (drapeau) : ambre ou vert", "FLÈCHES (touche icône) : choisir avec HAUT et BAS", "« 6bis » tape un tiret. Un mot libre = recherche.", "On peut aussi toucher une ligne du menu."], "touches": [["GUIDE", "aide"], ["COULEUR", "teinte"], ["SON", "son"], ["SOMMAIRE", "sommaire"], ["RETOUR", "retour"], ["SUITE", "suite"], ["CORRECTION", "efface"], ["↑", "haut"], ["↓", "bas"], ["FLÈCHES", "fleches"], ["ENVOI", "envoi"]], "pied": function (p, n) { return "Choix + ENVOI" + (n > 1 ? "   SUITE " + p + "/" + n : "") + "   ? = guide"; }};
+  var CONF = {"cle": "minitel", "nom": "Minitel", "mode": "page", "rows": 14, "interligne": 1.34, "vitesse": 16, "maj": false, "sansAccent": false, "sepNum": " . ", "invite": "Choix : ", "titreEntete": "3615 CASIER", "ouverture": "Ouverture dans un nouvel onglet…", "questionRecherche": "Mot à chercher, puis ENVOI :", "erreur": "Choix non valable. Tapez ? pour le guide.", "aucun": "Aucun résultat.", "introuvable": "Rien sous ce nom.", "efface": false, "marge": 6, "banniere": [], "aide": ["Tapez un numéro, puis la grande touche ENVOI.", "", "SOMMAIRE et ACCUEIL : retour au sommaire", "RÉPÉTITION (2e touche SOM) : réaffiche la page", "RETOUR : page précédente   SUITE : page suivante", "CORRECTION (EFF) : efface ce que vous tapez", "Touche vide (à droite de P) : efface 1 lettre", "GUIDE (EPP) : cette aide", "COULEUR (drapeau) : ambre ou vert", "FLÈCHES (touche icône) : choisir avec HAUT et BAS", "« 6bis » tape un tiret. Un mot libre = recherche.", "On peut aussi toucher une ligne du menu."], "touches": [["GUIDE", "aide"], ["COULEUR", "teinte"], ["SON", "son"], ["ZOOM", "zoom"], ["SOMMAIRE", "sommaire"], ["RETOUR", "retour"], ["SUITE", "suite"], ["CORRECTION", "efface"], ["↑", "haut"], ["↓", "bas"], ["FLÈCHES", "fleches"], ["ENVOI", "envoi"]], "pied": function (p, n) { return "Choix + ENVOI" + (n > 1 ? "   SUITE " + p + "/" + n : "") + "   ? = guide"; }};
   var DONNEES = window.CASIER || { base: "", items: [] };
   var RESSOURCES = DONNEES.items || [];
   /* Classement par famille d’après les étiquettes (les fiches n’ont pas de champ « k ») :
@@ -752,6 +760,10 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     else if (act === "repete") { if (vue) montrer(vue, true); else sommaire(); }
     else if (act === "teinte") changerTeinte();
     else if (act === "son") basculerSon();
+    else if (act === "zoom") {
+      var h = document.documentElement; h.classList.toggle("ensemble");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-act=zoom]"), function (b) { b.setAttribute("aria-pressed", h.classList.contains("ensemble") ? "true" : "false"); });
+    }
   }
   function rendreFocus() { try { clavier.focus({ preventScroll: true }); } catch (x) { /* ignoré */ } }
   /* Sur écran tactile, on ne redonne pas le focus : sinon le clavier du téléphone s’ouvre à chaque touche. */
@@ -770,7 +782,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
   CONF.touches.forEach(function (t) {
     var b = document.createElement("button"); b.type = "button"; b.textContent = t[0]; b.setAttribute("data-act", t[1]);
     b.addEventListener("click", function () { clac(t[1] === "envoi"); actionTouche(t[1]); rendreFocus(); });
-    if (t[1] === "fleches") b.setAttribute("aria-pressed", "false");
+    if (t[1] === "fleches" || t[1] === "zoom") b.setAttribute("aria-pressed", "false");
     $("touches").appendChild(b);
   });
   /* Boutons de réglage flottants (↑ ↓ SON COULEUR) : mêmes actions. */
@@ -783,7 +795,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
      « c:X » = taper le caractère X ; « a:nom » = fonction du Minitel. */
   var IMG_L = 1672, IMG_H = 941;
   var TOUCHES_PHOTO = [["1", "c:1", 428, 639, 670, 62], ["2", "c:2", 495, 639, 670, 62], ["3", "c:3", 561, 639, 670, 62], ["4", "c:4", 625, 639, 670, 62], ["5", "c:5", 691, 639, 670, 62], ["6", "c:6", 757, 639, 670, 62], ["6bis", "c:-", 820, 639, 670, 62], ["7", "c:7", 886, 639, 670, 62], ["8", "c:8", 949, 639, 670, 62], ["9", "c:9", 1015, 639, 670, 62], ["0", "c:0", 1080, 639, 670, 62], ["EFF", "a:efface", 1180, 639, 670, 80], ["EPP", "a:aide", 1276, 639, 670, 76], ["icône", "a:fleches", 390, 670, 700, 62], ["A", "c:A", 452, 669, 700, 63], ["Z", "c:Z", 520, 669, 700, 63], ["E", "c:E", 589, 669, 700, 63], ["R", "c:R", 656, 669, 700, 63], ["T", "c:T", 722, 669, 700, 63], ["T2", "c:T", 789, 669, 700, 63], ["Y", "c:Y", 857, 669, 700, 63], ["J", "c:J", 921, 669, 700, 63], ["O", "c:O", 990, 669, 700, 63], ["P", "c:P", 1058, 669, 700, 63], ["vide", "a:supprime", 1112, 672, 700, 46], ["SOM", "a:sommaire", 387, 701, 732, 98], ["Q", "c:Q", 476, 701, 732, 65], ["S", "c:S", 545, 701, 732, 65], ["D", "c:D", 615, 701, 732, 65], ["F", "c:F", 685, 701, 732, 65], ["G", "c:G", 755, 701, 732, 65], ["H", "c:H", 825, 701, 732, 65], ["J2", "c:J", 895, 701, 732, 65], ["K", "c:K", 962, 701, 732, 65], ["L", "c:L", 1031, 701, 732, 65], ["M", "c:M", 1102, 701, 732, 65], ["SOM2", "a:repete", 372, 733, 768, 104], ["W", "c:W", 495, 733, 768, 65], ["X", "c:X", 572, 733, 768, 65], ["C", "c:C", 645, 733, 768, 65], ["V", "c:V", 719, 733, 768, 65], ["B", "c:B", 790, 733, 768, 65], ["N", "c:N", 860, 733, 768, 65], [",", "c:,", 932, 733, 768, 65], [";", "c:;", 1002, 733, 768, 65], [":", "c::", 1074, 733, 768, 65], ["!", "c:!", 1146, 733, 768, 65], ["drapeau", "a:teinte", 367, 770, 808, 96], ["ACCUEIL", "a:sommaire", 479, 770, 808, 108], ["ESPACE", "c: ", 832, 774, 808, 560], ["RETOUR", "a:retour", 1200, 770, 808, 118], ["SUITE", "a:suite", 1320, 770, 808, 98], ["ENTREE", "a:envoi", 1271, 674, 760, 155], ["plaque", "a:secret", 835, 856, 907, 285]];
-  var NOMS_ACTIONS = { envoi: "ENVOI (grande touche ENTRÉE)", retour: "RETOUR", suite: "SUITE", sommaire: "SOMMAIRE", aide: "GUIDE", efface: "CORRECTION : efface la saisie", fleches: "FLÈCHES : choisir avec ↑ ↓", teinte: "COULEUR : ambre ou vert", supprime: "Effacer un caractère", repete: "RÉPÉTITION : réaffiche la page" };
+  var NOMS_ACTIONS = { zoom: "ZOOM : écran agrandi ou photo entière", envoi: "ENVOI (grande touche ENTRÉE)", retour: "RETOUR", suite: "SUITE", sommaire: "SOMMAIRE", aide: "GUIDE", efface: "CORRECTION : efface la saisie", fleches: "FLÈCHES : choisir avec ↑ ↓", teinte: "COULEUR : ambre ou vert", supprime: "Effacer un caractère", repete: "RÉPÉTITION : réaffiche la page" };
   function construireTouchesPhoto() {
     var hote = $("touches-photo");
     TOUCHES_PHOTO.forEach(function (t) {

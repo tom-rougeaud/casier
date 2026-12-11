@@ -8,7 +8,7 @@
 <title>Casier XP — Casier Pédagogique Numérique</title>
 <meta name="description" content="Casier Pédagogique Numérique, version Windows XP : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
 <!--
-  Projet : Casier V4 « XP »  ·  Version : 2.3.0  ·  Date : 11/12/2026
+  Projet : Casier V4 « XP »  ·  Version : 2.3.1  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Habillage rétro (style bleu et vert du début des années 2000) du Casier Pédagogique Numérique.
@@ -226,9 +226,10 @@ table.det tr.sel td{background:#316ac5}
 
 /* ===== SECTION : Dans le moniteur (écran bombé) : marges de sécurité, rien dans les coins ===== */
 .cadre #icones{left:38px;top:34px;right:38px;bottom:14px}
-.cadre #barre{height:70px;align-items:flex-start;padding:0 52px 0 50px} /* barre plus haute : le bouton démarrer reste au-dessus de la courbure du bas de l’écran */
+.cadre #barre{height:70px;align-items:flex-start;padding:0 52px 0 50px;background:linear-gradient(#245edb,#3f8cf3 12%,#245edb 30%,#245edb 80%,#1941a5) top/100% 36px no-repeat,linear-gradient(#1941a5,#16358a)} /* barre plus haute : le bouton démarrer reste au-dessus de la courbure du bas de l’écran */
 .cadre #taches{margin-top:4px}
-.cadre #zone-notif{margin-top:3px}
+.cadre #zone-notif{margin-top:0}
+.cadre .btn-demarrer{filter:brightness(1.18) saturate(1.1)} /* l’ombre du verre assombrit le bas de l’écran : on éclaircit le bouton */
 .cadre #bureau{bottom:70px}
 .cadre #menu-demarrer{bottom:70px;left:30px}
 .cadre .fenetre.max{left:18px!important;top:14px!important;width:calc(100% - 36px)!important;height:calc(100% - 14px)!important}
@@ -389,11 +390,11 @@ function basculerSon() {
 /* Le moniteur (page parente) peut régler le volume avec ses touches < et >. */
 window.addEventListener("message", function (e) {
   if (e.origin !== window.location.origin || !e.data || e.data.casier !== "volume") return;
-  var v = +e.data.v; if (v >= 0 && v <= 1) { volumeSon = v; if (amb.gain) amb.gain.gain.value = v; son("info"); }
+  var v = +e.data.v; if (v >= 0 && v <= 1) { volumeSon = v; if (amb.gain) amb.gain.gain.value = v; if (amb.audio) amb.audio.volume = Math.min(1, v * 0.6); son("info"); }
 });
 
 /* ===== SECTION : Bruits d’ordinateur d’époque (synthétisés, aucun fichier) : clics de souris, ventilateur, disque dur ===== */
-var ctxAudio = null, amb = { actif: false, noeuds: [], gain: null, tmr: null }, pcEteint = false;
+var ctxAudio = null, amb = { actif: false, noeuds: [], gain: null, tmr: null, audio: null }, pcEteint = false;
 function audio() {
   if (!ctxAudio) { var C = window.AudioContext || window.webkitAudioContext; if (C) { try { ctxAudio = new C(); } catch (e) { ctxAudio = null; } } }
   if (ctxAudio && ctxAudio.state === "suspended") { try { ctxAudio.resume(); } catch (e) { /* ignoré */ } }
@@ -426,7 +427,22 @@ function disque(n) {
   var i = 0; (function suite() { if (i++ >= n) return; tic(1300 + Math.random() * 500, 0.05, 0.012); setTimeout(suite, 25 + Math.random() * 45); })();
 }
 /* Ronronnement continu : ventilateur (bruit grave bouclé), léger souffle et ronflement de l’alimentation. */
+/* Ronronnement réel : enregistrement de 8 s en boucle (ventilateurs du boîtier et de l’alimentation, disque du CD-ROM, disque dur).
+   Repli sur la synthèse ci-dessous si le fichier ne peut pas être lu. */
 function demarrerAmbiance() {
+  if (amb.actif || !sonActif || pcEteint) return;
+  try {
+    var a = new Audio("sons/ventilo.wav"); a.loop = true; a.volume = Math.min(1, volumeSon * 0.6);
+    a.addEventListener("error", function () { if (amb.audio === a) { clearTimeout(amb.tmr); amb.audio = null; amb.actif = false; demarrerAmbianceSynthese(); } });
+    var pr = a.play(); amb.audio = a; amb.actif = true;
+    if (pr && pr.catch) pr.catch(function () { if (amb.audio === a) { clearTimeout(amb.tmr); amb.audio = null; amb.actif = false; } }); /* lecture refusée : on réessaiera au prochain geste */
+    (function rodage() { /* de temps en temps, le disque dur s’agite */
+      amb.tmr = setTimeout(function () { disque(2 + Math.floor(Math.random() * 5)); rodage(); }, 2500 + Math.random() * 6000);
+    })();
+  } catch (e) { amb.audio = null; amb.actif = false; demarrerAmbianceSynthese(); }
+}
+/* Version de secours : bruit synthétisé (ventilateur grave + souffle + ronflement). */
+function demarrerAmbianceSynthese() {
   if (amb.actif || !sonActif || pcEteint) return;
   var c = audio(); if (!c) return;
   var len = Math.floor(c.sampleRate * 4), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0), last = 0, i;
@@ -448,6 +464,7 @@ function demarrerAmbiance() {
 }
 function arreterAmbiance() {
   clearTimeout(amb.tmr);
+  if (amb.audio) { try { amb.audio.pause(); } catch (e) { /* ignoré */ } amb.audio = null; }
   amb.noeuds.forEach(function (n) { try { n.stop(); } catch (e) { /* ignoré */ } });
   try { if (amb.gain) amb.gain.disconnect(); } catch (e) { /* ignoré */ }
   amb.noeuds = []; amb.gain = null; amb.actif = false;

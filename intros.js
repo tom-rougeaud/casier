@@ -374,6 +374,15 @@
     porte.querySelector("#intro-marche").style.color = P[1];
     cible.appendChild(porte);
     var b = porte.querySelector("#intro-marche"); try { b.focus({ preventScroll: true }); } catch (e) { /* ignoré */ }
+    /* Clavier : Espace, Entrée et les flèches allument aussi (même effet qu’un clic sur le bouton marche / arrêt). */
+    function toucheDemarrage(e) {
+      if (!document.getElementById("intro-porte")) { document.removeEventListener("keydown", toucheDemarrage, true); return; }
+      if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+      if (/^(Enter|ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(e.key) || e.key === " " || e.code === "Space") {
+        e.preventDefault(); e.stopPropagation(); document.removeEventListener("keydown", toucheDemarrage, true); b.click();
+      }
+    }
+    document.addEventListener("keydown", toucheDemarrage, true);
     b.addEventListener("click", function () {
       /* Plein écran à ce premier geste (si le navigateur l’autorise). */
       try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}); } catch (e) { /* ignoré */ }

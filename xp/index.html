@@ -8,7 +8,7 @@
 <title>Casier XP — Casier Pédagogique Numérique</title>
 <meta name="description" content="Casier Pédagogique Numérique, version Windows XP : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
 <!--
-  Projet : Casier V4 « XP »  ·  Version : 2.6.3  ·  Date : 11/12/2026
+  Projet : Casier V4 « XP »  ·  Version : 2.6.4  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Habillage rétro (style bleu et vert du début des années 2000) du Casier Pédagogique Numérique.
@@ -448,7 +448,7 @@ function clicSouris(relache) {
   if (!sonActif || pcEteint || enDemarrage) return;
   try { /* vrai bruit de souris (appui puis relâchement), joué depuis un fichier */
     var k = relache ? "haut" : "bas", a = clicsWav[k] || (clicsWav[k] = new Audio("sons/clic-" + k + ".wav"));
-    a.volume = Math.min(1, volumeSon * 1.1 * vols.s); a.currentTime = 0; var r = a.play(); if (r && r.catch) r.catch(function () { /* refusé : sans son */ });
+    a.volume = Math.min(1, volumeSon * 0.35 * vols.s); /* 0,35 = niveau du curseur à 100 % (réduit : 1,1 était trop fort) */ a.currentTime = 0; var r = a.play(); if (r && r.catch) r.catch(function () { /* refusé : sans son */ });
     return;
   } catch (e) { /* repli : version synthétisée ci-dessous */ }
   tic(relache ? 3000 : 2000, relache ? 0.28 : 0.42, 0.022);
@@ -1578,9 +1578,9 @@ window.addEventListener("resize", function () { dessinerBureau(); });
 
 
 /* ===== SECTION : Volume (icône près de l’heure : clics de souris et ambiance du PC) ===== */
-var CLE_VOL = "casierxp_v2_volumes_b"; /* clé changée : les nouveaux réglages par défaut remplacent les anciens */           /* clé de stockage : appli + version du schéma */
+var CLE_VOL = "casierxp_v2_volumes_c"; /* clé changée : les nouveaux réglages par défaut remplacent les anciens */           /* clé de stockage : appli + version du schéma */
 var AMB_MAX = 0.60;                            /* niveau maximal de l’ambiance (le curseur à 100 %) */
-var vols = { s: 0.1, a: 0.5 };                 /* s = clics de souris, a = ambiance du PC (0 à 1) */
+var vols = { s: 0.2, a: 0.5 };                 /* s = clics de souris, a = ambiance du PC (0 à 1) */
 (function () { try { var v = JSON.parse(lire(CLE_VOL) || "null"); if (v && v.s >= 0 && v.s <= 1 && v.a >= 0 && v.a <= 1) vols = { s: v.s, a: v.a }; } catch (e) { /* valeurs par défaut */ } })();
 amb.vol = AMB_MAX * vols.a;
 function sauverVols() { ecrire(CLE_VOL, JSON.stringify(vols)); }

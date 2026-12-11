@@ -7,7 +7,7 @@
 <meta name="description" content="Casier pédagogique — version Minitel (écran de console d’époque, navigation par numéros et commandes).">
 <title>Casier Minitel — Casier pédagogique</title>
 <!--
-  Projet : Casier — thème « Minitel »  ·  Version : 1.2.0  ·  Date : 11/12/2026
+  Projet : Casier — thème « Minitel »  ·  Version : 1.3.0  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Appareil Minitel en relief (skeuomorphisme) : coque, écran de verre bombé, clavier fonctionnel ; teintes ambre / vert adoucies.
@@ -55,6 +55,7 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 @media (max-width:700px) and (orientation:portrait){
   :root{--W:760;--H:1030;--gw:640;--gh:858;--m:18;--t:18;--bt:52;--ls-em:0;--barre:165px}
   #base,#aeration{display:none}
+  #minitel #etiquette{display:none}
   #poste #touches{display:flex}
   #scene{align-items:center}
   #minitel{margin-bottom:0}
@@ -123,6 +124,65 @@ html,body{background:#1d222a}
 #touches button:active{background:var(--txt);color:var(--fond)}
 #touches button[data-act=envoi]{border-color:var(--txt)}
 
+
+/* ===== SECTION : Matière, reflets et usure (plastique jauni, grain, verre sale) ===== */
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-7%,4%)}50%{transform:translate(5%,-6%)}75%{transform:translate(-3%,-3%)}100%{transform:translate(0,0)}}
+@keyframes roule{0%{transform:translateY(-40%)}100%{transform:translateY(520%)}}
+@keyframes degauss{0%{filter:brightness(2.4) saturate(.2);transform:scale(1.05,.94) skewX(3deg)}12%{transform:scale(.96,1.04) skewX(-2deg)}26%{filter:brightness(1.6);transform:scale(1.03,.98) skewX(1.2deg)}45%{transform:scale(.99,1.01) skewX(-.6deg)}70%{filter:brightness(1.15);transform:scale(1.004,.998)}100%{filter:none;transform:none}}
+.usure{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat}
+
+/* Coque : beige jauni par les années, texture « peau d’orange » et taches de vieillissement */
+#tete{background:linear-gradient(180deg,#e0d6b8 0%,#d3c8a6 50%,#bdb08a 100%);
+  box-shadow:inset 0 calc(var(--u) * (3)) 0 rgba(255,255,255,.6),inset 0 calc(var(--u) * (-12)) calc(var(--u) * (20)) rgba(0,0,0,.17),inset calc(var(--u) * (12)) 0 calc(var(--u) * (20)) rgba(255,255,255,.08),inset 0 0 calc(var(--u) * (34)) rgba(112,84,36,.3),0 calc(var(--u) * (6)) calc(var(--u) * (14)) rgba(0,0,0,.35)}
+#tete::before,#base::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' seed='4' stitchTiles='stitch' result='n'/><feDiffuseLighting in='n' lighting-color='%23fff' surfaceScale='1.6' diffuseConstant='1.05'><feDistantLight azimuth='225' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><filter id='j' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.007' numOctaves='3' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .52  0 0 0 0 .38  0 0 0 0 .14  2 0 0 0 -.85'/></filter><rect width='100%' height='100%' filter='url(%23j)'/></svg>"),linear-gradient(180deg,rgba(170,128,50,.26) 0,rgba(170,128,50,.05) 38%,rgba(104,80,40,.18) 100%);background-size:calc(var(--u) * (300)) calc(var(--u) * (300)),calc(var(--u) * (640)) calc(var(--u) * (640)),100% 100%}
+#base{background:linear-gradient(#cdc2a1,#b0a37e 85%,#928564)}
+#base{box-shadow:inset 0 calc(var(--u) * (4)) 0 rgba(255,255,255,.45),inset 0 calc(var(--u) * (-14)) calc(var(--u) * (20)) rgba(0,0,0,.2),inset 0 0 calc(var(--u) * (30)) rgba(112,84,36,.28),0 calc(var(--u) * (16)) calc(var(--u) * (26)) rgba(0,0,0,.5)}
+#puits{position:relative}
+#cadre{box-shadow:inset 0 calc(var(--u) * (6)) calc(var(--u) * (16)) rgba(0,0,0,.9),0 calc(var(--u) * (2)) 0 rgba(255,255,255,.4),0 0 0 calc(var(--u) * (5)) rgba(0,0,0,.12),0 0 calc(var(--u) * (14)) calc(var(--u) * (3)) rgba(98,72,30,.38)}
+#marque{color:#988e74}
+#voyant{filter:saturate(.85)}
+
+/* Étiquette de papier collée sur la coque (jaunie, légèrement de travers) */
+#etiquette{position:absolute;top:calc(var(--u) * (7));left:calc(var(--u) * (62));width:calc(var(--u) * (128));height:calc(var(--u) * (22));transform:rotate(-1.3deg);display:flex;align-items:center;justify-content:center;border-radius:calc(var(--u) * (2));
+  background:linear-gradient(105deg,#e9dcae,#d8c88f 60%,#cdbb7c);color:#6a5a34;font:700 calc(var(--u) * (11))/1 "Courier New",monospace;letter-spacing:.14em;
+  box-shadow:0 1px 1px rgba(0,0,0,.35),inset 0 0 calc(var(--u) * (6)) rgba(120,90,30,.35)}
+#etiquette::after{content:"";position:absolute;right:0;bottom:0;width:calc(var(--u) * (22));height:calc(var(--u) * (12));background:linear-gradient(135deg,transparent 50%,rgba(60,40,10,.18) 50%);border-bottom-right-radius:calc(var(--u) * (2))}
+
+/* Touches : plastique jauni (teinte propre à chaque touche), grain fin, lettres passées */
+.tk{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),radial-gradient(ellipse at 50% 22%,rgba(255,255,255,.36),transparent 62%),linear-gradient(hsl(46 calc(20% + var(--j,.5) * 26%) 90%),hsl(42 calc(24% + var(--j,.5) * 28%) 77%));color:rgba(52,47,36,.82);
+  box-shadow:0 calc(var(--u) * (4)) 0 #86795c,0 calc(var(--u) * (6)) calc(var(--u) * (7)) rgba(0,0,0,.5),inset 0 calc(var(--u) * (2)) 0 rgba(255,255,255,.7),inset 0 calc(var(--u) * (-3)) calc(var(--u) * (5)) rgba(110,84,36,.25)}
+.tk.use{filter:brightness(.93) saturate(1.2);color:rgba(52,47,36,.62)}
+.tk.fn{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),radial-gradient(ellipse at 50% 22%,rgba(255,255,255,.22),transparent 62%),linear-gradient(#7b766a,#5a564b);color:rgba(239,233,214,.86);
+  box-shadow:0 calc(var(--u) * (4)) 0 #35322b,0 calc(var(--u) * (6)) calc(var(--u) * (7)) rgba(0,0,0,.55),inset 0 calc(var(--u) * (2)) 0 rgba(255,255,255,.26)}
+.tk.fn.envoi{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),radial-gradient(ellipse at 50% 22%,rgba(255,255,255,.3),transparent 62%),linear-gradient(#d6c590,#b39b62);color:rgba(58,51,34,.78)}
+.tk:active{box-shadow:0 calc(var(--u) * (1)) 0 #86795c,0 calc(var(--u) * (2)) calc(var(--u) * (3)) rgba(0,0,0,.4),inset 0 calc(var(--u) * (2)) 0 rgba(255,255,255,.5)}
+
+/* Boutons de la plaque : COULEUR et SON */
+#boutons-plaque{display:flex;gap:calc(var(--u) * (8))}
+#bouton-son{display:flex;align-items:center;gap:calc(var(--u) * (6));height:calc(var(--u) * (28));padding:0 calc(var(--u) * (12));border:0;border-radius:calc(var(--u) * (14));cursor:pointer;background:linear-gradient(#cfc9b8,#b9b3a1);color:#5c5849;font:700 calc(var(--u) * (11))/1 Arial,Helvetica,sans-serif;letter-spacing:.12em;box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.75)}
+#bouton-son .pt{width:calc(var(--u) * (10));height:calc(var(--u) * (10));border-radius:50%;background:#b0482f;opacity:.3}
+#bouton-son[aria-pressed=true] .pt{opacity:1;background:#6f9a4a}
+#bouton-couleur,#bouton-son{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(#cdc3a4,#b5a982)}
+
+/* Écran : verre bombé, lueur du phosphore, rémanence, balayage, grain vivant, rayures */
+#ecran{box-shadow:inset 0 0 calc(var(--u) * (46)) rgba(0,0,0,.92),inset 0 0 calc(var(--u) * (6)) #000,inset 0 0 calc(var(--u) * (90)) rgba(0,0,0,.35)}
+#verre{text-shadow:0 0 1px var(--txt),0 0 7px var(--lueur);filter:blur(.28px) contrast(1.08)}
+#verre.degauss{animation:degauss 1.2s ease-out 1,scintille 5s infinite}
+#ecran::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--txt) 7%,transparent) 0 7%,transparent 7% 92%,color-mix(in srgb,var(--txt) 6%,transparent) 92%)}
+#fx::after{content:"";position:absolute;inset:-20%;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='1' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.45'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");opacity:.085;mix-blend-mode:screen;animation:grain .7s steps(4) infinite}
+#bande{position:absolute;left:0;right:0;top:-12%;height:18%;pointer-events:none;background:linear-gradient(transparent,rgba(255,255,255,.05),transparent);animation:roule 8s linear infinite}
+#reflet{background:radial-gradient(ellipse 56% 30% at 24% 9%,rgba(255,255,255,.2),transparent 72%),radial-gradient(ellipse 30% 18% at 82% 88%,rgba(255,255,255,.07),transparent 70%),linear-gradient(118deg,rgba(255,255,255,.07) 0 24%,transparent 24.4%),linear-gradient(118deg,transparent 0 30%,rgba(255,255,255,.035) 30% 31.6%,transparent 31.7%)}
+@media (prefers-reduced-motion:reduce){#fx::after,#bande{animation:none}#verre.degauss{animation:none}}
+
+/* Scène : mur de papier peint fatigué, bureau en bois ciré, tache de tasse, câble */
+#scene{background:radial-gradient(ellipse at 22% 6%,rgba(255,226,170,.16),transparent 55%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='q'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .12 0'/></filter><rect width='100%' height='100%' filter='url(%23q)'/></svg>"),repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 calc(var(--u) * (30)),rgba(0,0,0,.03) calc(var(--u) * (30)) calc(var(--u) * (60))),radial-gradient(ellipse at 50% 30%,#3b4452,#212730 78%)}
+#scene::before{z-index:0;background:radial-gradient(circle at 12% 62%,transparent 0 calc(var(--u) * (32)),rgba(52,28,12,.4) calc(var(--u) * (34)) calc(var(--u) * (38)),rgba(52,28,12,.1) calc(var(--u) * (39)) calc(var(--u) * (50)),transparent calc(var(--u) * (51))),linear-gradient(rgba(255,226,170,.1),transparent 40%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='260'><filter id='w' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.003 .16' numOctaves='4' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12  0 0 0 0 .07  0 0 0 0 .03  -1.5 0 0 0 1.05'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>"),linear-gradient(#6f5539,#3e2e21)}
+#scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.4))}
+#minitel{z-index:1}
+#cable{position:absolute;z-index:0;bottom:calc(var(--u) * (66));left:calc(50% + var(--u) * 300);width:calc(var(--u) * (340));height:calc(var(--u) * (120));filter:drop-shadow(0 4px 3px rgba(0,0,0,.55))}
+@media (max-width:700px) and (orientation:portrait){#cable{display:none}}
+@media (max-height:560px) and (orientation:landscape){#cable{display:none}}
 </style>
 <script>
 /* Teinte choisie (ambre ou vert) lue avant l’affichage ; stockage protégé, repli ambre. */
@@ -132,9 +192,12 @@ html,body{background:#1d222a}
 <body class="minitel">
 <main id="poste" aria-label="Casier Minitel">
   <div id="scene">
+    <svg id="cable" viewBox="0 0 340 120" aria-hidden="true"><path d="M0 34 C90 20 120 104 214 88 S306 40 324 72" fill="none" stroke="#24211d" stroke-width="13" stroke-linecap="round"/><path d="M0 33 C90 19 120 103 214 87 S306 39 324 71" fill="none" stroke="#c9c1a8" stroke-width="9" stroke-linecap="round"/><path d="M0 30 C90 16 120 100 214 84 S306 36 324 68" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round"/><rect x="318" y="55" width="22" height="32" rx="4" fill="#2f2c27"/><rect x="322" y="60" width="14" height="22" rx="2" fill="#4a463d"/></svg>
     <div id="minitel">
       <div id="tete">
         <div id="aeration" aria-hidden="true"></div>
+        <div id="usure-tete" class="usure" aria-hidden="true"></div>
+        <div id="etiquette" aria-hidden="true">3615 CASIER</div>
         <div id="cadre">
           <div id="ecran">
             <div id="verre">
@@ -146,16 +209,19 @@ html,body{background:#1d222a}
               <div id="pied" class="l inv"></div>
             </div>
             <div id="fx"></div>
+            <div id="bande" aria-hidden="true"></div>
+            <div id="usure-verre" class="usure" aria-hidden="true"></div>
             <div id="reflet"></div>
           </div>
         </div>
         <div id="plaque">
           <span id="voyant" aria-hidden="true"></span>
           <span id="marque" aria-hidden="true">CASIER</span>
-          <button id="bouton-couleur" type="button" data-act="teinte" aria-label="Changer la couleur de l’écran : ambre ou vert"><span class="pt a"></span><span class="pt v"></span>COULEUR</button>
+          <div id="boutons-plaque"><button id="bouton-son" type="button" data-act="son" aria-pressed="true" aria-label="Son : activer ou couper"><span class="pt"></span>SON</button><button id="bouton-couleur" type="button" data-act="teinte" aria-label="Changer la couleur de l’écran : ambre ou vert"><span class="pt a"></span><span class="pt v"></span>COULEUR</button></div>
         </div>
       </div>
       <div id="base">
+        <div id="usure-base" class="usure" aria-hidden="true"></div>
         <div id="puits">
           <div id="touches-fn" role="group" aria-label="Touches de fonction"></div>
           <div id="touches-lettres" aria-hidden="true"></div>
@@ -172,7 +238,7 @@ html,body{background:#1d222a}
 (function () {
   "use strict";
   /* ===== SECTION : Réglages du thème (remplis par le générateur) ===== */
-  var CONF = {"cle": "minitel", "nom": "Minitel", "mode": "page", "rows": 24, "interligne": 1.34, "vitesse": 16, "maj": false, "sansAccent": false, "sepNum": " . ", "invite": "Choix : ", "titreEntete": "3615 CASIER", "ouverture": "Ouverture dans un nouvel onglet…", "questionRecherche": "Mot à chercher, puis ENVOI :", "erreur": "Choix non valable. Tapez ? pour le guide.", "aucun": "Aucun résultat.", "introuvable": "Rien sous ce nom.", "efface": false, "marge": 6, "banniere": [], "aide": ["Tapez le numéro de votre choix", "puis la touche ENVOI.", "", "SOMMAIRE : retour au sommaire", "RETOUR : page précédente", "SUITE : page suivante", "CORRECTION : efface la saisie", "", "FLÈCHES : choisir avec ↑ ↓,", "puis ENVOI (ou Entrée) pour ouvrir ;", "Retour arrière ou Échap : en arrière.", "On peut aussi toucher une ligne.", "COULEUR : change ambre / vert.", "Un mot libre lance une recherche."], "touches": [["GUIDE", "aide"], ["COULEUR", "teinte"], ["SOMMAIRE", "sommaire"], ["RETOUR", "retour"], ["SUITE", "suite"], ["CORRECTION", "efface"], ["↑", "haut"], ["↓", "bas"], ["FLÈCHES", "fleches"], ["ENVOI", "envoi"]], "pied": function (p, n) { return "Choix + ENVOI" + (n > 1 ? "   SUITE " + p + "/" + n : "") + "   ? = guide"; }};
+  var CONF = {"cle": "minitel", "nom": "Minitel", "mode": "page", "rows": 24, "interligne": 1.34, "vitesse": 16, "maj": false, "sansAccent": false, "sepNum": " . ", "invite": "Choix : ", "titreEntete": "3615 CASIER", "ouverture": "Ouverture dans un nouvel onglet…", "questionRecherche": "Mot à chercher, puis ENVOI :", "erreur": "Choix non valable. Tapez ? pour le guide.", "aucun": "Aucun résultat.", "introuvable": "Rien sous ce nom.", "efface": false, "marge": 6, "banniere": [], "aide": ["Tapez le numéro de votre choix", "puis la touche ENVOI.", "", "SOMMAIRE : retour au sommaire", "RETOUR : page précédente", "SUITE : page suivante", "CORRECTION : efface la saisie", "", "FLÈCHES : choisir avec ↑ ↓,", "puis ENVOI (ou Entrée) pour ouvrir ;", "Retour arrière ou Échap : en arrière.", "On peut aussi toucher une ligne.", "COULEUR : change ambre / vert.", "Un mot libre lance une recherche."], "touches": [["GUIDE", "aide"], ["COULEUR", "teinte"], ["SON", "son"], ["SOMMAIRE", "sommaire"], ["RETOUR", "retour"], ["SUITE", "suite"], ["CORRECTION", "efface"], ["↑", "haut"], ["↓", "bas"], ["FLÈCHES", "fleches"], ["ENVOI", "envoi"]], "pied": function (p, n) { return "Choix + ENVOI" + (n > 1 ? "   SUITE " + p + "/" + n : "") + "   ? = guide"; }};
   var DONNEES = window.CASIER || { base: "", items: [] };
   var RESSOURCES = DONNEES.items || [];
   /* Classement par famille d’après les étiquettes (les fiches n’ont pas de champ « k ») :
@@ -229,6 +295,101 @@ html,body{background:#1d222a}
     h.setAttribute("data-teinte", n); teinteMem = n;
     try { localStorage.setItem("casier-minitel-v1-teinte", n); } catch (e) { /* stockage plein ou bloqué : on garde le choix en mémoire */ }
   }
+
+  /* ===== SECTION : Usure (rayures, poussière, taches) dessinée en SVG avec un hasard fixe ===== */
+  /* Générateur pseudo-aléatoire à graine : l’appareil vieilli est toujours identique d’une visite à l’autre. */
+  function alea(g) { return function () { g |= 0; g = g + 0x6D2B79F5 | 0; var t = Math.imul(g ^ g >>> 15, 1 | g); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var hasardTouches = alea(20261211);
+  function hasardUsure() { return hasardTouches(); }
+  /* Fabrique une image SVG de rayures claires/sombres, de poussière et de taches floues. */
+  function svgUsure(w, h, graine, o) {
+    var r = alea(graine), f = [], i, x, y, a, l;
+    f.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none"><defs><filter id="fl"><feGaussianBlur stdDeviation="' + o.flou + '"/></filter></defs>');
+    for (i = 0; i < o.taches; i++) f.push('<ellipse cx="' + (r() * w).toFixed(0) + '" cy="' + (r() * h).toFixed(0) + '" rx="' + (10 + r() * o.tailleTache).toFixed(0) + '" ry="' + (6 + r() * o.tailleTache * .6).toFixed(0) + '" fill="' + (r() < .6 ? "rgba(255,255,255," : "rgba(90,66,28,") + (.05 + r() * o.forceTache).toFixed(3) + ')" filter="url(#fl)"/>');
+    for (i = 0; i < o.rayures; i++) {
+      x = r() * w; y = r() * h; a = r() * Math.PI; l = 6 + r() * o.long;
+      f.push('<line x1="' + x.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (x + Math.cos(a) * l).toFixed(1) + '" y2="' + (y + Math.sin(a) * l).toFixed(1) + '" stroke="' + (r() < .65 ? "rgba(255,255,255," : "rgba(40,28,10,") + (.14 + r() * o.force).toFixed(2) + ')" stroke-width="' + (.35 + r() * .7).toFixed(2) + '" stroke-linecap="round"/>');
+    }
+    for (i = 0; i < o.poussiere; i++) f.push('<circle cx="' + (r() * w).toFixed(1) + '" cy="' + (r() * h).toFixed(1) + '" r="' + (.35 + r() * 1.1).toFixed(2) + '" fill="' + (r() < .5 ? "rgba(255,255,255," : "rgba(40,30,12,") + (.15 + r() * .35).toFixed(2) + ')"/>');
+    f.push("</svg>");
+    return 'url("data:image/svg+xml;utf8,' + encodeURIComponent(f.join("")) + '")';
+  }
+  function appliquerUsure() {
+    var cfg = [["usure-tete", 700, 620, 11, { flou: 7, taches: 14, tailleTache: 60, forceTache: .1, rayures: 55, long: 40, force: .3, poussiere: 90 }],
+               ["usure-base", 780, 300, 12, { flou: 6, taches: 10, tailleTache: 50, forceTache: .1, rayures: 45, long: 36, force: .3, poussiere: 70 }],
+               ["usure-verre", 532, 467, 13, { flou: 9, taches: 9, tailleTache: 55, forceTache: .045, rayures: 26, long: 50, force: .17, poussiere: 60 }]];
+    cfg.forEach(function (c) { var e = $(c[0]); if (e) e.style.backgroundImage = svgUsure(c[1], c[2], c[3], c[4]); });
+  }
+  appliquerUsure();
+
+  /* ===== SECTION : Son d’époque (Web Audio, tout est synthétisé : aucun fichier, rien n’est envoyé) ===== */
+  var AC = null, maitre = null, bruit = null, sonActif = true, ronfle = false;
+  try { if (localStorage.getItem("casier-minitel-v1-son") === "0") sonActif = false; } catch (e) { /* stockage indisponible : son actif par défaut */ }
+  /* Crée le contexte audio au premier geste (obligatoire sur les navigateurs). */
+  function initSon() {
+    if (AC) { try { AC.resume(); } catch (e) { /* ignoré */ } return; }
+    try {
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+      AC = new C(); maitre = AC.createGain(); maitre.gain.value = sonActif ? 0.8 : 0; maitre.connect(AC.destination);
+      bruit = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); var d = bruit.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      document.addEventListener("visibilitychange", function () { try { if (document.hidden) AC.suspend(); else AC.resume(); } catch (e) { /* ignoré */ } });
+    } catch (e) { AC = null; }
+  }
+  function sonPret() { return !!(AC && sonActif && AC.state !== "closed"); }
+  /* Salve de bruit filtrée (base du « clac » et du « tic »). */
+  function salve(t, freq, q, vol, dur) {
+    var s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+    s.buffer = bruit; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.001); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(maitre); s.start(t, Math.random() * 0.5, dur + 0.02);
+  }
+  function note(t, type, f0, f1, vol, dur) {
+    var o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t);
+    if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(maitre); o.start(t); o.stop(t + dur + 0.03);
+  }
+  /* Touche enfoncée : claquement sec du clavier + petit rebond au relâchement (plus grave pour ENVOI). */
+  function clac(fort) {
+    if (!sonPret()) return; var t = AC.currentTime, k = fort ? 0.75 : 1;
+    salve(t, (2300 + Math.random() * 900) * k, 1.1, 0.5, 0.03);
+    note(t, "sine", 170 * k, 80, 0.3, 0.05);
+    salve(t + 0.055, 3200 * k, 1.4, 0.2, 0.018);
+  }
+  /* Bip d’erreur (choix non valable). */
+  function bip() {
+    if (!sonPret()) return; var t = AC.currentTime;
+    note(t, "sine", 1300, 0, 0.2, 0.16); note(t, "sine", 2600, 0, 0.05, 0.16);
+  }
+  /* Changement de page : petit « tic » de relais et souffle bref. */
+  function tic() {
+    if (!sonPret()) return; var t = AC.currentTime;
+    salve(t, 1500, 2, 0.22, 0.012); salve(t + 0.02, 600, 0.8, 0.07, 0.09);
+  }
+  /* Allumage : « bong » de démagnétisation du tube (visuel + son). */
+  function degauss() {
+    try { $("verre").classList.add("degauss"); setTimeout(function () { $("verre").classList.remove("degauss"); }, 1400); } catch (e) { /* ignoré */ }
+    if (!sonPret()) return; var t = AC.currentTime;
+    note(t, "sine", 55, 38, 0.55, 0.9); note(t, "sine", 110, 70, 0.18, 0.7); salve(t, 220, 0.6, 0.35, 0.5);
+  }
+  /* Ronflement continu du transformateur (50 Hz) et léger souffle du tube, très bas. */
+  function ronfler() {
+    if (!AC || ronfle) return; ronfle = true;
+    [[50, 0.011], [100, 0.006], [150, 0.002]].forEach(function (p) {
+      var o = AC.createOscillator(), g = AC.createGain(); o.type = "sine"; o.frequency.value = p[0]; g.gain.value = p[1]; o.connect(g); g.connect(maitre); o.start();
+    });
+    var s = AC.createBufferSource(), f = AC.createBiquadFilter(), g2 = AC.createGain(); s.buffer = bruit; s.loop = true; f.type = "lowpass"; f.frequency.value = 900; g2.gain.value = 0.005;
+    s.connect(f); f.connect(g2); g2.connect(maitre); s.start();
+  }
+  /* Bouton SON : coupe ou remet tout (réglage gardé sur l’appareil). */
+  function basculerSon() {
+    sonActif = !sonActif;
+    try { localStorage.setItem("casier-minitel-v1-son", sonActif ? "1" : "0"); } catch (e) { /* stockage plein ou bloqué */ }
+    if (maitre) maitre.gain.setTargetAtTime(sonActif ? 0.8 : 0, AC.currentTime, 0.05);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-act=son]"), function (b) { b.setAttribute("aria-pressed", sonActif ? "true" : "false"); });
+    if (sonActif) { initSon(); clac(); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-act=son]"), function (b) { b.setAttribute("aria-pressed", sonActif ? "true" : "false"); });
 
   /* ===== SECTION : Mise à l’échelle (40 colonnes toujours entières à l’écran) ===== */
   var ratio = 0.6;
@@ -379,6 +540,7 @@ html,body{background:#1d222a}
 
   /* ===== SECTION : Navigation ===== */
   function montrer(v, sansPile) {
+    tic();
     if (!sansPile && vue) pile.push(vue);
     vue = v; v.p = v.p || 0; serie++; sel = fleches ? 0 : -1;
     var c = contenuPour(v);
@@ -438,7 +600,7 @@ html,body{background:#1d222a}
     } else erreur();
   }
   function dire(m) { ecrire([""].concat(net(m).split("\n"))); }
-  function erreur() { dire(CONF.erreur); }
+  function erreur() { bip(); dire(CONF.erreur); }
 
   /* Trouve une famille ou une fiche à partir d’un nom (commande LOAD, RUN…). */
   function chercher(nom) {
@@ -491,6 +653,7 @@ html,body{background:#1d222a}
   /* Saisie : le champ caché reçoit le clavier (y compris mobile) et sa valeur est recopiée à l’écran. */
   clavier.addEventListener("input", function () { texte.textContent = net(clavier.value).slice(0, COLS - invite.textContent.length - 1); });
   clavier.addEventListener("keydown", function (e) {
+    clac(e.key === "Enter");
     if (enCours && e.key !== "Tab") { sauter(); if (e.key === "Enter") e.preventDefault(); }
     if (e.key === "ArrowDown") { e.preventDefault(); deplacer(1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); deplacer(-1); }
@@ -516,6 +679,7 @@ html,body{background:#1d222a}
     else if (act === "efface") { clavier.value = ""; texte.textContent = ""; }
     else if (act === "aide") valider("aide");
     else if (act === "teinte") changerTeinte();
+    else if (act === "son") basculerSon();
   }
   function rendreFocus() { try { clavier.focus({ preventScroll: true }); } catch (x) { /* ignoré */ } }
   /* Sur écran tactile, on ne redonne pas le focus : sinon le clavier du téléphone s’ouvre à chaque touche. */
@@ -524,7 +688,7 @@ html,body{background:#1d222a}
   /* Barre tactile (téléphone) : boutons de 44 px. */
   CONF.touches.forEach(function (t) {
     var b = document.createElement("button"); b.type = "button"; b.textContent = t[0]; b.setAttribute("data-act", t[1]);
-    b.addEventListener("click", function () { actionTouche(t[1]); rendreFocus(); });
+    b.addEventListener("click", function () { clac(t[1] === "envoi"); actionTouche(t[1]); rendreFocus(); });
     if (t[1] === "fleches") b.setAttribute("aria-pressed", "false");
     $("touches").appendChild(b);
   });
@@ -540,9 +704,9 @@ html,body{background:#1d222a}
 
   /* Fabrique une touche en relief ; "mousedown" est bloqué pour ne pas faire perdre le focus à la saisie. */
   function creerTouche(classe, libelle, action) {
-    var b = document.createElement("button"); b.type = "button"; b.className = "tk " + classe; b.textContent = libelle;
+    var b = document.createElement("button"); b.type = "button"; b.className = "tk " + classe + (/^[EASRNTIO1]$/.test(libelle) ? " use" : ""); b.textContent = libelle; b.style.setProperty("--j", hasardUsure().toFixed(2));
     b.addEventListener("mousedown", function (e) { e.preventDefault(); });
-    b.addEventListener("click", function () { action(b); if (!toucheTactile()) rendreFocus(); });
+    b.addEventListener("click", function () { clac(libelle === "ENVOI"); action(b); if (!toucheTactile()) rendreFocus(); });
     return b;
   }
   function construireClavier() {
@@ -564,12 +728,15 @@ html,body{background:#1d222a}
       lt.appendChild(r);
     });
     $("bouton-couleur").addEventListener("mousedown", function (e) { e.preventDefault(); });
-    $("bouton-couleur").addEventListener("click", function () { actionTouche("teinte"); if (!toucheTactile()) rendreFocus(); });
+    $("bouton-couleur").addEventListener("click", function () { clac(); actionTouche("teinte"); if (!toucheTactile()) rendreFocus(); });
+    $("bouton-son").addEventListener("mousedown", function (e) { e.preventDefault(); });
+    $("bouton-son").addEventListener("click", function () { actionTouche("son"); if (!toucheTactile()) rendreFocus(); });
   }
   construireClavier();
 
   /* Plein écran au premier geste (si l’intro est désactivée, elle ne le fait pas). */
   function premierGeste() {
+    initSon();
     document.removeEventListener("pointerdown", premierGeste, true); document.removeEventListener("keydown", premierGeste, true);
     try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}); } catch (e) { /* ignoré */ }
   }
@@ -584,6 +751,7 @@ html,body{background:#1d222a}
     if (PAGE) { montrer({ t: "menu" }, true); }
     else { ecrire(ban); var m = contenuMenu(); vue = { t: "menu", neuf: true, p: 0 }; ecrire(m.lignes.concat(CONF.apresVue ? CONF.apresVue(vue) : [])); }
     ligneVisible(true);
+    degauss(); ronfler();
   }
   window.addEventListener("resize", function () { mesurer(); ajuster(); });
   /* Écran allumé : intro animée (intros.js) puis console. */

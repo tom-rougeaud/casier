@@ -8,7 +8,7 @@
 <title>Casier XP — Casier Pédagogique Numérique</title>
 <meta name="description" content="Casier Pédagogique Numérique, version Windows XP : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
 <!--
-  Projet : Casier V4 « XP »  ·  Version : 2.5.0  ·  Date : 11/12/2026
+  Projet : Casier V4 « XP »  ·  Version : 2.6.0  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Habillage rétro (style bleu et vert du début des années 2000) du Casier Pédagogique Numérique.
@@ -236,13 +236,30 @@ table.det tr.sel td{background:#316ac5}
 
 /* ===== SECTION : Écran bombé (le moniteur courbe l’image ; marges réduites, la courbure fait le reste) ===== */
 .bombe #icones{left:22px;top:18px;right:22px;bottom:6px}
-.bombe #barre{height:40px;align-items:center;padding:0 24px 0 26px;background:linear-gradient(#245edb,#3f8cf3 12%,#245edb 30%,#245edb 80%,#1941a5)}
+.bombe #barre{height:40px;align-items:center;padding:0;background:linear-gradient(#245edb,#3f8cf3 12%,#245edb 30%,#245edb 80%,#1941a5)}
 .bombe #taches{margin-top:0}.bombe #zone-notif{margin-top:0}
 .bombe #bureau{bottom:40px}
-.bombe #menu-demarrer{bottom:40px;left:20px}
-.bombe .fenetre.max{left:14px!important;top:10px!important;width:calc(100% - 28px)!important;height:calc(100% - 10px)!important}
+.bombe #menu-demarrer{bottom:40px;left:0}
+.bombe .fenetre.max{left:0!important;top:0!important;width:100%!important;height:100%!important}
 #capteur{position:fixed;inset:0;z-index:2147483647;background:transparent;touch-action:none;display:none}
 .bombe #capteur{display:block}
+
+/* ===== SECTION : Icône de son et mélangeur de volume (à côté de l’heure) ===== */
+#zone-notif{gap:8px}
+.icone-son{width:24px;height:24px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:4px}
+.icone-son:hover,.icone-son:focus-visible,.icone-son.ouvert{background:rgba(255,255,255,.25);outline:none}
+.icone-son svg{width:18px;height:18px;display:block}
+#mixeur{position:fixed;z-index:100002;width:230px;padding:10px 12px 12px;background:#ece9d8;border:1px solid #0a3fb0;border-radius:6px;box-shadow:3px 3px 8px rgba(0,0,0,.45);color:#000;font:12px var(--police,Tahoma,Verdana,sans-serif)}
+#mixeur[hidden]{display:none}
+#mixeur h3{margin:0 0 8px;font-size:12px;font-weight:bold;color:#0a3fb0}
+#mixeur .ligne{margin:0 0 10px}
+#mixeur .ligne label{display:flex;justify-content:space-between;margin-bottom:5px}
+.curseur{position:relative;height:22px;cursor:pointer;touch-action:none}
+.curseur::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border:1px solid #7f9db9;background:#fff;border-radius:2px}
+.curseur i{position:absolute;left:0;top:9px;height:4px;background:#3a7bd5;border-radius:2px}
+.curseur b{position:absolute;top:2px;width:12px;height:18px;margin-left:-6px;border:1px solid #0a3fb0;border-radius:3px;background:linear-gradient(#fff,#cfd8ef)}
+.curseur:focus-visible b{outline:2px solid #f90}
+#mixeur .btn{width:100%}
 </style>
 </head>
 <body>
@@ -251,9 +268,10 @@ table.det tr.sel td{background:#316ac5}
   <button id="btn-demarrer" class="relief btn-demarrer" aria-haspopup="true" aria-expanded="false"><span id="ico-demarrer"></span>démarrer</button>
   <span class="sep"></span>
   <div id="taches"></div>
-  <div id="zone-notif" class="creux"><span id="horloge"></span></div>
+  <div id="zone-notif" class="creux"><button id="btn-volume" type="button" class="icone-son" aria-label="Volume" aria-haspopup="true" aria-expanded="false" title="Volume"></button><span id="horloge"></span></div>
 </div>
 <div id="menu-demarrer" class="relief" hidden></div>
+<div id="mixeur" role="dialog" aria-label="Volume" hidden></div>
 
 <div id="demarrage" role="status" tabindex="0">
   <div id="logo-demarrage"></div>
@@ -407,7 +425,7 @@ window.addEventListener("message", function (e) {
 /* ===== SECTION : Bruits d’ordinateur d’époque (synthétisés, aucun fichier) : clics de souris, ventilateur, disque dur ===== */
 /* Niveau général des bruits mécaniques (disque dur, disquette, CD-ROM) : volontairement très discret. */
 var NIVEAU_BRUITS = 0.2;
-var ctxAudio = null, amb = { actif: false, noeuds: [], gain: null, tmr: null, audio: null, fond: null, vol: 0.05 }, pcEteint = false;
+var ctxAudio = null, amb = { actif: false, noeuds: [], gain: null, tmr: null, audio: null, fond: null, vol: 0.15 }, pcEteint = false;
 function audio() {
   if (!ctxAudio) { var C = window.AudioContext || window.webkitAudioContext; if (C) { try { ctxAudio = new C(); } catch (e) { ctxAudio = null; } } }
   if (ctxAudio && ctxAudio.state === "suspended") { try { ctxAudio.resume(); } catch (e) { /* ignoré */ } }
@@ -429,7 +447,7 @@ function clicSouris(relache) {
   if (!sonActif || pcEteint || enDemarrage) return;
   try { /* vrai bruit de souris (appui puis relâchement), joué depuis un fichier */
     var k = relache ? "haut" : "bas", a = clicsWav[k] || (clicsWav[k] = new Audio("sons/clic-" + k + ".wav"));
-    a.volume = Math.min(1, volumeSon * 0.9); a.currentTime = 0; var r = a.play(); if (r && r.catch) r.catch(function () { /* refusé : sans son */ });
+    a.volume = Math.min(1, volumeSon * 1.1 * vols.s); a.currentTime = 0; var r = a.play(); if (r && r.catch) r.catch(function () { /* refusé : sans son */ });
     return;
   } catch (e) { /* repli : version synthétisée ci-dessous */ }
   tic(relache ? 3000 : 2000, relache ? 0.28 : 0.42, 0.022);
@@ -455,7 +473,7 @@ function demarrerAmbiance() {
   try {
     var A = [new Audio("sons/ambiance.mp3"), new Audio("sons/ambiance.mp3")], cur = 0, FOND = 6; /* FOND : durée du fondu entre deux tours (s) */
     A.forEach(function (a) { a.loop = false; a.preload = "auto"; a.volume = 0; a.addEventListener("error", function () { if (amb.audio === A) { arreterAmbiance(); demarrerAmbianceSynthese(); } }); });
-    amb.audio = A; amb.actif = true; amb.vol = 0.05; /* niveau discret : le fond sonore ne doit jamais couvrir le reste */
+    amb.audio = A; amb.actif = true; amb.vol = AMB_MAX * vols.a; /* niveau discret : le fond sonore ne doit jamais couvrir le reste */
     var pr = A[0].play(); A[0].volume = volumeSon * amb.vol;
     if (pr && pr.catch) pr.catch(function () { if (amb.audio === A) arreterAmbiance(); }); /* lecture refusée : on réessaiera au prochain geste */
     /* Toutes les 80 ms : près de la fin du fichier, le suivant démarre et les volumes se croisent (puissance constante). */
@@ -1556,6 +1574,60 @@ function ouvrirPerso(id0) {
   } });
 }
 window.addEventListener("resize", function () { dessinerBureau(); });
+
+
+/* ===== SECTION : Volume (icône près de l’heure : clics de souris et ambiance du PC) ===== */
+var CLE_VOL = "casierxp_v2_volumes";           /* clé de stockage : appli + version du schéma */
+var AMB_MAX = 0.30;                            /* niveau maximal de l’ambiance (le curseur à 100 %) */
+var vols = { s: 0.6, a: 0.5 };                 /* s = clics de souris, a = ambiance du PC (0 à 1) */
+(function () { try { var v = JSON.parse(lire(CLE_VOL) || "null"); if (v && v.s >= 0 && v.s <= 1 && v.a >= 0 && v.a <= 1) vols = { s: v.s, a: v.a }; } catch (e) { /* valeurs par défaut */ } })();
+amb.vol = AMB_MAX * vols.a;
+function sauverVols() { ecrire(CLE_VOL, JSON.stringify(vols)); }
+/* Curseur maison (une barre + une poignée) : fonctionne à la souris, au doigt et au clavier, même dans l’écran bombé. */
+function creerCurseur(libelle, valeur, change, fin) {
+  var c = el("div", "curseur"), plein = el("i"), poignee = el("b"); c.appendChild(plein); c.appendChild(poignee);
+  c.tabIndex = 0; c.setAttribute("role", "slider"); c.setAttribute("aria-label", libelle); c.setAttribute("aria-valuemin", "0"); c.setAttribute("aria-valuemax", "100");
+  var v = valeur, tire = false;
+  function dessiner() { var pc = Math.round(v * 100); plein.style.width = pc + "%"; poignee.style.left = pc + "%"; c.setAttribute("aria-valuenow", String(pc)); }
+  function depuis(ev) { var r = c.getBoundingClientRect(); v = Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width))); dessiner(); change(v); }
+  c.addEventListener("pointerdown", function (ev) { tire = true; try { c.setPointerCapture(ev.pointerId); } catch (e) { /* ignoré */ } depuis(ev); });
+  c.addEventListener("pointermove", function (ev) { if (tire) depuis(ev); });
+  function lache() { if (tire) { tire = false; if (fin) fin(v); } }
+  c.addEventListener("pointerup", lache); c.addEventListener("pointercancel", lache);
+  c.addEventListener("keydown", function (ev) {
+    var d = ev.key === "ArrowRight" || ev.key === "ArrowUp" ? 0.05 : (ev.key === "ArrowLeft" || ev.key === "ArrowDown" ? -0.05 : 0);
+    if (d) { ev.preventDefault(); v = Math.max(0, Math.min(1, v + d)); dessiner(); change(v); if (fin) fin(v); }
+  });
+  dessiner(); return c;
+}
+var mixeur = document.getElementById("mixeur"), btnVol = document.getElementById("btn-volume");
+btnVol.appendChild(iconeSon());
+/* Icône de haut-parleur (dessin simple, blanc sur la barre bleue). */
+function iconeSon() {
+  var ns = "http://www.w3.org/2000/svg", sv = document.createElementNS(ns, "svg"); sv.setAttribute("viewBox", "0 0 24 24"); sv.setAttribute("aria-hidden", "true");
+  var p = document.createElementNS(ns, "path"); p.setAttribute("d", "M3 9h4l5-4v14l-5-4H3zM15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12");
+  p.setAttribute("fill", "#fff"); p.setAttribute("stroke", "#fff"); p.setAttribute("stroke-width", "1.6"); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round"); sv.appendChild(p);
+  var q = sv.querySelectorAll("path")[0]; q.setAttribute("fill-rule", "evenodd"); return sv;
+}
+function construireMixeur() {
+  mixeur.textContent = "";
+  mixeur.appendChild(el("h3", "", "Volume"));
+  var l1 = el("div", "ligne"), lab1 = el("label", "", ""); lab1.appendChild(el("span", "", "Clics de souris")); var p1 = el("span", "", Math.round(vols.s * 100) + " %"); lab1.appendChild(p1);
+  l1.appendChild(lab1); l1.appendChild(creerCurseur("Volume des clics de souris", vols.s, function (v) { vols.s = v; p1.textContent = Math.round(v * 100) + " %"; sauverVols(); }, function () { clicSouris(false); setTimeout(function () { clicSouris(true); }, 90); }));
+  var l2 = el("div", "ligne"), lab2 = el("label", "", ""); lab2.appendChild(el("span", "", "Ambiance du PC")); var p2 = el("span", "", Math.round(vols.a * 100) + " %"); lab2.appendChild(p2);
+  l2.appendChild(lab2); l2.appendChild(creerCurseur("Volume de l’ambiance du PC", vols.a, function (v) { vols.a = v; amb.vol = AMB_MAX * v; p2.textContent = Math.round(v * 100) + " %"; sauverVols(); }));
+  mixeur.appendChild(l1); mixeur.appendChild(l2);
+  var cp = bouton("relief btn", sonActif ? "Couper tous les sons" : "Remettre le son", function () { basculerSon(); construireMixeur(); }); mixeur.appendChild(cp);
+}
+function fermerMixeur() { mixeur.hidden = true; btnVol.classList.remove("ouvert"); btnVol.setAttribute("aria-expanded", "false"); }
+btnVol.addEventListener("click", function () {
+  if (!mixeur.hidden) { fermerMixeur(); return; }
+  fermerMenus(); construireMixeur(); mixeur.hidden = false; btnVol.classList.add("ouvert"); btnVol.setAttribute("aria-expanded", "true");
+  var r = btnVol.getBoundingClientRect(), w = mixeur.offsetWidth, h = mixeur.offsetHeight;
+  mixeur.style.left = Math.max(4, Math.min(window.innerWidth - w - 4, r.right - w + 20)) + "px"; mixeur.style.top = Math.max(4, r.top - h - 8) + "px";
+});
+document.addEventListener("pointerdown", function (e) { if (!mixeur.hidden && !mixeur.contains(e.target) && !btnVol.contains(e.target)) fermerMixeur(); }, true);
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !mixeur.hidden) { fermerMixeur(); btnVol.focus(); } });
 
 /* ===== SECTION : Démarrage de l’appli ===== */
 document.getElementById("ico-demarrer").innerHTML = svg("casier", 24);

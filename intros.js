@@ -285,15 +285,29 @@
   };
   SCENES.minitel = function (r) {
     r.innerHTML = '<div class="i-term mono"><span id="im-t"></span><span class="cur"></span></div>';
-    var el = r.querySelector("#im-t");
-    [[697, 1209], [770, 1477], [697, 1209], [852, 1336]].forEach(function (p, i) { dtmf(p[0], p[1], 0.5 + i * 0.28, 0.2); });
+    var el = r.querySelector("#im-t"), muet = false;
+    try { muet = localStorage.getItem("casier-minitel-v1-son") === "0"; } catch (e) { /* ignoré : son actif par défaut */ }
+    /* Repli : tonalités synthétisées si le fichier son ne peut pas être lu. */
+    function tonsSecours() {
+      [[697, 1209], [770, 1477], [697, 1209], [852, 1336]].forEach(function (p, i) { dtmf(p[0], p[1], 0.5 + i * 0.28, 0.2); });
+      for (var i = 0; i < 6; i++) ton(i % 2 ? 2100 : 1300, 2.0 + i * 0.2, 0.18, "sine", 0.08, 0, 0.005);
+      bruit(2.0, 1.4, 1800, 0.05, 2); ton(1300, 3.4, 0.45, "sine", 0.18, 0, 0.005);
+    }
+    /* Vrai son de connexion (17,4 s), lancé au geste de l’utilisateur(trice) ; rien si le son est coupé. */
+    if (!muet && !reduit) {
+      try {
+        var son = new Audio("connexion.mp3"); son.volume = 0.85;
+        son.addEventListener("error", tonsSecours);
+        var pr = son.play(); if (pr && pr.catch) pr.catch(tonsSecours);
+      } catch (e) { tonsSecours(); }
+    }
+    /* Texte calé sur les phases du son : numérotation, poignée de main du modem, données, liaison. */
     taper(el, "Numérotation  3615…\n", 400, 45);
-    for (var i = 0; i < 6; i++) ton(i % 2 ? 2100 : 1300, 2.0 + i * 0.2, 0.18, "sine", 0.08, 0, 0.005);
-    bruit(2.0, 1.4, 1800, 0.05, 2);
-    apres(2000, function () { el.textContent += "\nConnexion en cours"; });
-    apres(3400, function () { el.innerHTML = '<span class="gros">3615</span><span class="gros">CASIER</span>\n<span class="inv"> ENVOI </span> pour continuer'; });
-    ton(1300, 3.4, 0.45, "sine", 0.18, 0, 0.005);
-    return 5.2;
+    apres(2400, function () { el.textContent += "\nConnexion en cours"; });
+    apres(4200, function () { el.textContent += "\nÉchange des porteuses"; });
+    apres(10500, function () { el.textContent += "\nLiaison établie"; });
+    apres(12500, function () { el.innerHTML = '<span class="gros">3615</span><span class="gros">CASIER</span>\n<span class="inv"> ENVOI </span> pour continuer'; });
+    return 17.6;
   };
   SCENES.c64 = function (r) {
     r.innerHTML = '<div class="ecr mono" id="ic-t"></div>';

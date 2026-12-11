@@ -3,15 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'">
 <meta name="description" content="Casier pédagogique — version Minitel (écran de console d’époque, navigation par numéros et commandes).">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#1d222a">
 <title>Casier Minitel — Casier pédagogique</title>
 <!--
-  Projet : Casier — thème « Minitel »  ·  Version : 1.3.0  ·  Date : 11/12/2026
+  Projet : Casier — thème « Minitel »  ·  Version : 1.4.0  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Appareil Minitel en relief (skeuomorphisme) : coque, écran de verre bombé, clavier fonctionnel ; teintes ambre / vert adoucies.
   Principe : console de texte d’époque (40 colonnes) qui lit ../data-casier.js (même source que les autres thèmes).
+  Son de connexion : « COMTelm Connexion internet 2 » (ID 0158), La Sonothèque (lasonotheque.fr), fichier connexion.mp3.
   Aucun logo ni son d’une marque réelle : décor, icônes et jingles entièrement originaux.
   Aucune donnée personnelle, aucune clé, aucun appel réseau : tout est dans les fichiers du dossier.
 -->
@@ -49,11 +54,11 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 :root[data-teinte=vert]{--txt:#a9d4a3;--fond:#060a07;--lueur:rgba(169,212,163,.32);--clair:#d3ecce;--bord:#5f8a5a}
 
 /* ===== SECTION : Échelle de l’appareil (1 unité de dessin = --u pixels, tout suit la fenêtre) ===== */
-:root{--W:800;--H:990;--gw:532;--gh:467;--m:50;--t:36;--bt:49;--ls-em:.3;--barre:0px;
-  --u:min(calc(100vw / var(--W)), calc((100dvh - var(--barre)) / var(--H)), 1.7px)}
+:root{--W:790;--H:905;--gw:532;--gh:467;--m:50;--t:24;--bt:44;--ls-em:.3;--barre:0px;
+  --u:min(calc(100vw / var(--W)), calc((100dvh - var(--barre)) / var(--H)), 2.6px)}
 /* Téléphone en portrait : on ne montre que la tête du Minitel, en grand, pour que le texte reste lisible */
 @media (max-width:700px) and (orientation:portrait){
-  :root{--W:760;--H:1030;--gw:640;--gh:858;--m:18;--t:18;--bt:52;--ls-em:0;--barre:165px}
+  :root{--W:760;--H:1010;--gw:640;--gh:858;--m:18;--t:18;--bt:52;--ls-em:0;--barre:165px}
   #base,#aeration{display:none}
   #minitel #etiquette{display:none}
   #poste #touches{display:flex}
@@ -72,15 +77,15 @@ html,body{background:#1d222a}
 #poste{padding:0;gap:0;justify-content:flex-start;align-items:stretch}
 #scene{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3b4452,#222831 75%)}
 #scene::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--u) * (150));background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 9px),linear-gradient(#6d543d,#3d2e22);box-shadow:inset 0 3px 0 rgba(255,255,255,.14),0 -12px 30px rgba(0,0,0,.35)}
-#minitel{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;margin-bottom:calc(var(--u) * (50))}
+#minitel{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;margin-bottom:calc(var(--u) * (20))}
 #minitel::after{content:"";position:absolute;z-index:-1;left:4%;right:4%;bottom:calc(var(--u) * (-24));height:calc(var(--u) * (46));background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 70%)}
 
 /* ===== SECTION : Tête du Minitel (coque + cadre + écran de verre) ===== */
-#tete{position:relative;width:calc(var(--u) * (var(--gw) + 68 + 2 * var(--m)));height:calc(var(--u) * (var(--gh) + 68 + var(--t) + var(--bt)));border-radius:calc(var(--u) * (44)) calc(var(--u) * (44)) calc(var(--u) * (10)) calc(var(--u) * (10));
+#tete{position:relative;width:calc(var(--u) * (var(--gw) + 56 + 2 * var(--m)));height:calc(var(--u) * (var(--gh) + 56 + var(--t) + var(--bt)));border-radius:calc(var(--u) * (44)) calc(var(--u) * (44)) calc(var(--u) * (10)) calc(var(--u) * (10));
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(180deg,#e4dfd0 0%,#d3cebe 55%,#bdb7a5 100%);
   box-shadow:inset 0 calc(var(--u) * (3)) 0 rgba(255,255,255,.75),inset 0 calc(var(--u) * (-12)) calc(var(--u) * (20)) rgba(0,0,0,.15),inset calc(var(--u) * (12)) 0 calc(var(--u) * (20)) rgba(255,255,255,.1),inset calc(var(--u) * (-12)) 0 calc(var(--u) * (20)) rgba(0,0,0,.08)}
-#aeration{position:absolute;top:calc(var(--u) * (12));right:calc(var(--u) * (70));width:calc(var(--u) * (110));height:calc(var(--u) * (14));border-radius:calc(var(--u) * (7));background:repeating-linear-gradient(90deg,#4a463c 0 calc(var(--u) * (4)),transparent calc(var(--u) * (4)) calc(var(--u) * (10)));box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
-#cadre{position:absolute;left:calc(var(--u) * (var(--m)));top:calc(var(--u) * (var(--t)));width:calc(var(--u) * (var(--gw) + 68));height:calc(var(--u) * (var(--gh) + 68));padding:calc(var(--u) * (34));display:flex;border-radius:calc(var(--u) * (46));
+#aeration{position:absolute;top:calc(var(--u) * (5));right:calc(var(--u) * (70));width:calc(var(--u) * (110));height:calc(var(--u) * (13));border-radius:calc(var(--u) * (7));background:repeating-linear-gradient(90deg,#4a463c 0 calc(var(--u) * (4)),transparent calc(var(--u) * (4)) calc(var(--u) * (10)));box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+#cadre{position:absolute;left:calc(var(--u) * (var(--m)));top:calc(var(--u) * (var(--t)));width:calc(var(--u) * (var(--gw) + 56));height:calc(var(--u) * (var(--gh) + 56));padding:calc(var(--u) * (28));display:flex;border-radius:calc(var(--u) * (46));
   background:linear-gradient(145deg,#1b1a17,#37342c 60%,#23211d);
   box-shadow:inset 0 calc(var(--u) * (6)) calc(var(--u) * (16)) rgba(0,0,0,.9),0 calc(var(--u) * (2)) 0 rgba(255,255,255,.55),0 0 0 calc(var(--u) * (5)) rgba(0,0,0,.1)}
 #ecran{width:100%;height:100%;border-radius:calc(var(--u) * (62)) / calc(var(--u) * (54));background:var(--fond);box-shadow:inset 0 0 calc(var(--u) * (46)) rgba(0,0,0,.9),inset 0 0 calc(var(--u) * (6)) #000}
@@ -101,12 +106,12 @@ html,body{background:#1d222a}
 :root[data-teinte=ambre] #bouton-couleur .pt.a,:root[data-teinte=vert] #bouton-couleur .pt.v{opacity:1;box-shadow:0 0 calc(var(--u) * (5)) currentColor}
 
 /* ===== SECTION : Base du Minitel (clavier en relief) ===== */
-#base{position:relative;width:calc(var(--u) * (var(--gw) + 68 + 2 * var(--m) + 80));height:calc(var(--u) * (300));margin-top:calc(var(--u) * (-2));padding:calc(var(--u) * (26)) calc(var(--u) * (26)) calc(var(--u) * (30));border-radius:calc(var(--u) * (12)) calc(var(--u) * (12)) calc(var(--u) * (34)) calc(var(--u) * (34));
+#base{position:relative;width:calc(var(--u) * (var(--gw) + 56 + 2 * var(--m) + 80));height:calc(var(--u) * (280));margin-top:calc(var(--u) * (-2));padding:calc(var(--u) * (26)) calc(var(--u) * (26)) calc(var(--u) * (30));border-radius:calc(var(--u) * (12)) calc(var(--u) * (12)) calc(var(--u) * (34)) calc(var(--u) * (34));
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(#cbc6b5,#aca694 85%,#908b7a);
   box-shadow:inset 0 calc(var(--u) * (4)) 0 rgba(255,255,255,.55),inset 0 calc(var(--u) * (-14)) calc(var(--u) * (20)) rgba(0,0,0,.18),0 calc(var(--u) * (16)) calc(var(--u) * (26)) rgba(0,0,0,.45)}
 #base::before{content:"";position:absolute;left:calc(var(--u) * (40));right:calc(var(--u) * (40));top:calc(var(--u) * (-5));height:calc(var(--u) * (9));border-radius:calc(var(--u) * (4));background:linear-gradient(#6f6a5d,#d8d3c3)}
 #puits{height:100%;display:flex;flex-direction:column;gap:calc(var(--u) * (8));padding:calc(var(--u) * (12)) calc(var(--u) * (16)) calc(var(--u) * (14));border-radius:calc(var(--u) * (16));background:linear-gradient(#2d2a24,#3d3930);box-shadow:inset 0 calc(var(--u) * (6)) calc(var(--u) * (14)) rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.45)}
-#touches-fn{display:flex;gap:calc(var(--u) * (8));height:calc(var(--u) * (44));flex:none}
+#touches-fn{display:flex;gap:calc(var(--u) * (8));height:calc(var(--u) * (38));flex:none}
 #touches-lettres{display:flex;flex-direction:column;gap:calc(var(--u) * (8));flex:1;min-height:0}
 .rang{display:flex;gap:calc(var(--u) * (8));flex:1;min-height:0}
 .rang:nth-child(3){padding-left:calc(var(--u) * (18))}.rang:nth-child(4){padding-left:calc(var(--u) * (36))}
@@ -144,7 +149,7 @@ html,body{background:#1d222a}
 #voyant{filter:saturate(.85)}
 
 /* Étiquette de papier collée sur la coque (jaunie, légèrement de travers) */
-#etiquette{position:absolute;top:calc(var(--u) * (7));left:calc(var(--u) * (62));width:calc(var(--u) * (128));height:calc(var(--u) * (22));transform:rotate(-1.3deg);display:flex;align-items:center;justify-content:center;border-radius:calc(var(--u) * (2));
+#etiquette{position:absolute;top:calc(var(--u) * (3));left:calc(var(--u) * (62));width:calc(var(--u) * (128));height:calc(var(--u) * (19));transform:rotate(-1.3deg);display:flex;align-items:center;justify-content:center;border-radius:calc(var(--u) * (2));
   background:linear-gradient(105deg,#e9dcae,#d8c88f 60%,#cdbb7c);color:#6a5a34;font:700 calc(var(--u) * (11))/1 "Courier New",monospace;letter-spacing:.14em;
   box-shadow:0 1px 1px rgba(0,0,0,.35),inset 0 0 calc(var(--u) * (6)) rgba(120,90,30,.35)}
 #etiquette::after{content:"";position:absolute;right:0;bottom:0;width:calc(var(--u) * (22));height:calc(var(--u) * (12));background:linear-gradient(135deg,transparent 50%,rgba(60,40,10,.18) 50%);border-bottom-right-radius:calc(var(--u) * (2))}
@@ -233,7 +238,7 @@ html,body{background:#1d222a}
 </main>
 <noscript><p style="position:fixed;inset:0;margin:0;padding:24px;background:#000;color:#ddd">Ce thème a besoin de JavaScript. Le casier classique reste disponible : <a href="../" style="color:#9cf">ouvrir le casier</a>.</p></noscript>
 <script src="../data-casier.js"></script>
-<script src="../intros.js?v=5"></script>
+<script src="../intros.js?v=6"></script>
 <script>
 (function () {
   "use strict";
@@ -424,6 +429,22 @@ html,body{background:#1d222a}
     }
     return d;
   }
+  /* ===== SECTION : Apparition progressive (le texte se dessine caractère par caractère, comme sur un Minitel) ===== */
+  var CARS_PAR_SECONDE = 260; /* vitesse lisible ; le vrai Minitel affichait environ 120 caractères par seconde */
+  /* Dévoile la ligne d de gauche à droite ; fin() est appelé quand elle est entièrement visible. */
+  function reveler(d, fin) {
+    var n = (d.textContent || "").length;
+    if (reduit || n < 2) { fin(); return; }
+    var cw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--cw")) || 8;
+    var pasMs = 16, par = Math.max(1, Math.round(CARS_PAR_SECONDE * pasMs / 1000)), i = 0;
+    function avance() {
+      i += par;
+      if (i >= n) { d.style.clipPath = ""; fin(); return; }
+      d.style.clipPath = "inset(0 " + Math.max(0, d.clientWidth - i * cw) + "px 0 0)";
+      minuteur = setTimeout(avance, pasMs);
+    }
+    d.style.clipPath = "inset(0 100% 0 0)"; minuteur = setTimeout(avance, pasMs);
+  }
   /* Écrit des lignes ; cb est appelé quand tout est écrit. */
   function ecrire(lignes, cb) {
     file.push({ l: lignes.slice(), cb: cb }); if (!enCours) suite();
@@ -434,9 +455,9 @@ html,body{background:#1d222a}
     enCours = true; ligneVisible(false);
     function pas() {
       if (!job.l.length) { file.shift(); var f = job.cb; if (f) f(); suite(); return; }
-      sortie.appendChild(creerLigne(job.l.shift()));
+      var d = creerLigne(job.l.shift()); sortie.appendChild(d);
       suivre(); marquer();
-      minuteur = setTimeout(pas, reduit ? 0 : CONF.vitesse);
+      reveler(d, function () { minuteur = setTimeout(pas, reduit ? 0 : CONF.vitesse); });
     }
     pas();
   }
@@ -453,6 +474,7 @@ html,body{background:#1d222a}
     if (!enCours) return;
     clearTimeout(minuteur);
     while (file.length) { var j = file.shift(); j.l.forEach(function (l) { sortie.appendChild(creerLigne(l)); }); if (j.cb) j.cb(); }
+    Array.prototype.forEach.call(sortie.children, function (d) { d.style.clipPath = ""; });
     suivre(); enCours = false; ligneVisible(true); marquer();
   }
   /* Navigation aux flèches : lignes cliquables de l’écran courant, la ligne choisie est en vidéo inverse. */
@@ -534,8 +556,9 @@ html,body{background:#1d222a}
     "CASIER - THEME " + CONF.nom.toUpperCase(), "",
     "Créé par Tom Rougeaud.", "Réalisé avec l’aide de l’IA :", "Claude Sonnet 5.5 (Anthropic).", "",
     "Licence CC BY-NC 4.0.", "",
-    "Décor d’époque entièrement original :", "aucun logo, aucune image, aucun son", "d’une marque réelle.", "",
-    "Confidentialité : aucune donnée n’est", "collectée, envoyée ni enregistrée."
+    "Décor d’époque original : aucun logo", "ni image d’une marque réelle.", "",
+    "Son de connexion : La Sonothèque", "(lasonotheque.fr).", "",
+    "Confidentialité : aucune donnée n’est", "collectée ni envoyée. Seuls la couleur", "et le son restent sur l’appareil."
   ];
 
   /* ===== SECTION : Navigation ===== */

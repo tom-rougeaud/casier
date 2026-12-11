@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#14171c">
 <title>Casier Minitel — Casier pédagogique</title>
 <!--
-  Projet : Casier — thème « Minitel »  ·  Version : 3.1.0  ·  Date : 11/12/2026
+  Projet : Casier — thème « Minitel »  ·  Version : 3.1.1  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Principe : une photo de Minitel (images/minitel-cadre.webp, fenêtre de l’écran détourée) est posée par-dessus un faux écran.
@@ -81,7 +81,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
 
 /* La fenêtre verte devient l’écran : le texte est dans #zone, les reflets du verre par-dessus */
 #ecran{position:absolute;left:21.7703%;top:11.3709%;width:56.1005%;height:46.8650%;z-index:1;overflow:hidden;background:var(--fond)}
-#zone{position:absolute;left:5.5066%;top:6.2771%;width:88.6564%;height:87.4459%;display:flex;align-items:center;justify-content:center;z-index:1}
+#zone{position:absolute;left:3.6%;top:4.6%;width:92.8%;height:90.8%;display:flex;align-items:center;justify-content:center;z-index:1}
 #ecran>.eff{position:absolute;inset:0;pointer-events:none}
 #fx{z-index:4;overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 9%,transparent 91%,rgba(0,0,0,.28)),repeating-linear-gradient(90deg,rgba(255,60,40,.025) 0 1px,rgba(60,255,60,.02) 1px 2px,rgba(60,90,255,.025) 2px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.17) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.4))}
 #fx::after{content:"";position:absolute;inset:-20%;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='1' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.45'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");opacity:.08;mix-blend-mode:screen;animation:grain .7s steps(4) infinite}
@@ -165,12 +165,12 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
 </main>
 <noscript><p style="position:fixed;inset:0;margin:0;padding:24px;background:#000;color:#ddd">Ce thème a besoin de JavaScript. Le casier classique reste disponible : <a href="../" style="color:#9cf">ouvrir le casier</a>.</p></noscript>
 <script src="../data-casier.js"></script>
-<script src="../intros.js?v=8"></script>
+<script src="../intros.js?v=10"></script>
 <script>
 (function () {
   "use strict";
   /* ===== SECTION : Réglages du thème (remplis par le générateur) ===== */
-  var CONF = {"cle": "minitel", "nom": "Minitel", "mode": "page", "rows": 14, "interligne": 1.34, "vitesse": 16, "maj": false, "sansAccent": false, "sepNum": " . ", "invite": "Choix : ", "titreEntete": "3615 CASIER", "ouverture": "Ouverture dans un nouvel onglet…", "questionRecherche": "Mot à chercher, puis ENVOI :", "erreur": "Choix non valable. Tapez ? pour le guide.", "aucun": "Aucun résultat.", "introuvable": "Rien sous ce nom.", "efface": false, "marge": 6, "banniere": [], "aide": ["Tapez un numéro, puis la grande touche ENTREE.", "", "SOMMAIRE et ACCUEIL : retour au sommaire", "RETOUR : page précédente   SUITE : page suivante", "EFF : efface la saisie, puis RETOUR", "CORR : efface une lettre, puis RETOUR", "Touche drapeau : cette aide", "COULEUR : ambre ou vert   SON : son", "Flèches du clavier : choisir (PC). Mot libre = recherche.", "On peut aussi toucher une ligne du menu."], "touches": [["GUIDE", "aide"], ["COULEUR", "teinte"], ["SON", "son"], ["SOMMAIRE", "sommaire"], ["RETOUR", "retour"], ["SUITE", "suite"], ["CORRECTION", "efface"], ["↑", "haut"], ["↓", "bas"], ["FLÈCHES", "fleches"], ["ENVOI", "envoi"]], "pied": function (p, n) { return "Choix + ENVOI" + (n > 1 ? "   SUITE " + p + "/" + n : "") + "   ? = guide"; }};
+  var CONF = {"cle": "minitel", "nom": "Minitel", "mode": "page", "rows": 14, "interligne": 1.34, "vitesse": 16, "maj": false, "sansAccent": false, "sepNum": " . ", "invite": "Choix : ", "titreEntete": "3615 CASIER", "ouverture": "Ouverture dans un nouvel onglet…", "questionRecherche": "Mot à chercher, puis ENTREE :", "erreur": "Choix non valable. Tapez ? pour le guide.", "aucun": "Aucun résultat.", "introuvable": "Rien sous ce nom.", "efface": false, "marge": 6, "banniere": [], "aide": ["Tapez un numéro, puis la grande touche ENTREE.", "", "SOMMAIRE et ACCUEIL : retour au sommaire", "RETOUR : page précédente   SUITE : page suivante", "EFF : efface la saisie, puis RETOUR", "CORR : efface une lettre, puis RETOUR", "Touche drapeau : cette aide", "COULEUR : ambre ou vert   SON : son", "Flèches du clavier : choisir (PC). Mot libre = recherche.", "On peut aussi toucher une ligne du menu."], "touches": [["GUIDE", "aide"], ["COULEUR", "teinte"], ["SON", "son"], ["SOMMAIRE", "sommaire"], ["RETOUR", "retour"], ["SUITE", "suite"], ["CORRECTION", "efface"], ["↑", "haut"], ["↓", "bas"], ["FLÈCHES", "fleches"], ["ENTREE", "envoi"]], "pied": function (p, n) { return "Choix + ENTREE" + (n > 1 ? "   SUITE " + p + "/" + n : "") + "   ? = guide"; }};
   var DONNEES = window.CASIER || { base: "", items: [] };
   var RESSOURCES = DONNEES.items || [];
   /* Classement par famille d’après les étiquettes (les fiches n’ont pas de champ « k ») :
@@ -285,7 +285,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(maitre); o.start(t); o.stop(t + dur + 0.03);
   }
-  /* Touche enfoncée : claquement sec du clavier + petit rebond au relâchement (plus grave pour ENVOI). */
+  /* Touche enfoncée : claquement sec du clavier + petit rebond au relâchement (plus grave pour ENTREE). */
   function clac(fort) {
     if (!sonPret()) return; var t = AC.currentTime, k = fort ? 0.75 : 1;
     salve(t, (2300 + Math.random() * 900) * k, 1.1, 0.5, 0.03);
@@ -496,7 +496,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
 
 
   /* ===== SECTION : Galerie vidéotex (mosaïque d’images + page détail) ===== */
-  var THEMES = [{"t": "Windows 98", "x": "Bureau turquoise, fenêtres grises en relief, menu Démarrer, Démineur et Lecteur audio.", "img": "themes/98.webp", "u": "../98/", "g": "Fenêtres d’époque"}, {"t": "Windows XP", "x": "Colline verte et ciel bleu, fenêtres bleues arrondies, bouton « démarrer » vert, fond d’écran personnalisable.", "img": "themes/xp.webp", "u": "../xp/", "g": "Fenêtres d’époque"}, {"t": "Macintosh années 2000", "x": "Fenêtres arrondies, dock, poire multicolore et grand « hello » cursif. Le Duel est gagné d’avance.", "img": "themes/macintosh.webp", "u": "../macintosh/", "g": "Fenêtres d’époque"}, {"t": "Macintosh classique", "x": "Noir et blanc, fenêtres rayées, barre de menus blanche : l’esprit des premiers Macintosh.", "img": "themes/classique.webp", "u": "../macintosh/classique/", "g": "Fenêtres d’époque"}, {"t": "Windows 3.1", "x": "Fenêtres plates à cadre épais, titres bleu marine, sans barre des tâches : l’esprit du Gestionnaire de programmes.", "img": "themes/w31.webp", "u": "../w31/", "g": "Fenêtres d’époque"}, {"t": "Workbench", "x": "Écran bleu, texte blanc et orange, barre d’écran en haut, disquette à insérer au démarrage.", "img": "themes/amiga.webp", "u": "../amiga/", "g": "Fenêtres d’époque"}, {"t": "BeOS", "x": "Fenêtres gris clair à onglet jaune, mini-barre en haut à droite, formes nettes et sobres.", "img": "themes/beos.webp", "u": "../beos/", "g": "Fenêtres d’époque"}, {"t": "Minitel 3615 CASIER", "x": "Écran noir en 40 colonnes, menus numérotés, touches ENVOI, RETOUR, SOMMAIRE ; bruit de connexion au démarrage.", "img": "themes/minitel.webp", "u": "../minitel/", "g": "Consoles à phosphore"}, {"t": "Terminal ambre", "x": "Phosphore ambre sur fond noir, invite « ] », commandes CATALOG et RUN, bip et bruit de disque au démarrage.", "img": "themes/apple2.webp", "u": "../apple2/", "g": "Consoles à phosphore"}, {"t": "Console C64", "x": "Écran bleu, bordure bleu clair, « READY. » et curseur clignotant : on navigue avec LOAD, LIST et RUN.", "img": "themes/c64.webp", "u": "../c64/", "g": "Consoles à phosphore"}, {"t": "Horizon (moderne)", "x": "Site vitrine animé : titre qui grossit, parallaxe, galerie horizontale, cartes empilées et inclinables.", "img": "themes/horizon.webp", "u": "../horizon/", "g": "Sites animés"}, {"t": "Atomique (années 50)", "x": "Le futur vu depuis 1957 : chaque projet est présenté sur une machine imaginaire (téléviseur à dôme, calculateur à lampes, radio-visionneuse, robot majordome), avec bois, chrome, bakélite et polices anciennes.", "img": "themes/atomique.webp", "u": "../atomique/", "g": "Sites animés"}]; /* catalogue des thèmes du casier (recopie de la page /themes) */
+  var THEMES = [{"t": "Windows 98", "x": "Bureau turquoise, fenêtres grises en relief, menu Démarrer, Démineur et Lecteur audio.", "img": "themes/98.webp", "u": "../98/", "g": "Fenêtres d’époque"}, {"t": "Windows XP", "x": "Colline verte et ciel bleu, fenêtres bleues arrondies, bouton « démarrer » vert, fond d’écran personnalisable.", "img": "themes/xp.webp", "u": "../xp/", "g": "Fenêtres d’époque"}, {"t": "Macintosh années 2000", "x": "Fenêtres arrondies, dock, poire multicolore et grand « hello » cursif. Le Duel est gagné d’avance.", "img": "themes/macintosh.webp", "u": "../macintosh/", "g": "Fenêtres d’époque"}, {"t": "Macintosh classique", "x": "Noir et blanc, fenêtres rayées, barre de menus blanche : l’esprit des premiers Macintosh.", "img": "themes/classique.webp", "u": "../macintosh/classique/", "g": "Fenêtres d’époque"}, {"t": "Windows 3.1", "x": "Fenêtres plates à cadre épais, titres bleu marine, sans barre des tâches : l’esprit du Gestionnaire de programmes.", "img": "themes/w31.webp", "u": "../w31/", "g": "Fenêtres d’époque"}, {"t": "Workbench", "x": "Écran bleu, texte blanc et orange, barre d’écran en haut, disquette à insérer au démarrage.", "img": "themes/amiga.webp", "u": "../amiga/", "g": "Fenêtres d’époque"}, {"t": "BeOS", "x": "Fenêtres gris clair à onglet jaune, mini-barre en haut à droite, formes nettes et sobres.", "img": "themes/beos.webp", "u": "../beos/", "g": "Fenêtres d’époque"}, {"t": "Minitel 3615 CASIER", "x": "Écran noir en 40 colonnes, menus numérotés, touches ENTREE, RETOUR, SOMMAIRE ; bruit de connexion au démarrage.", "img": "themes/minitel.webp", "u": "../minitel/", "g": "Consoles à phosphore"}, {"t": "Terminal ambre", "x": "Phosphore ambre sur fond noir, invite « ] », commandes CATALOG et RUN, bip et bruit de disque au démarrage.", "img": "themes/apple2.webp", "u": "../apple2/", "g": "Consoles à phosphore"}, {"t": "Console C64", "x": "Écran bleu, bordure bleu clair, « READY. » et curseur clignotant : on navigue avec LOAD, LIST et RUN.", "img": "themes/c64.webp", "u": "../c64/", "g": "Consoles à phosphore"}, {"t": "Horizon (moderne)", "x": "Site vitrine animé : titre qui grossit, parallaxe, galerie horizontale, cartes empilées et inclinables.", "img": "themes/horizon.webp", "u": "../horizon/", "g": "Sites animés"}, {"t": "Atomique (années 50)", "x": "Le futur vu depuis 1957 : chaque projet est présenté sur une machine imaginaire (téléviseur à dôme, calculateur à lampes, radio-visionneuse, robot majordome), avec bois, chrome, bakélite et polices anciennes.", "img": "themes/atomique.webp", "u": "../atomique/", "g": "Sites animés"}]; /* catalogue des thèmes du casier (recopie de la page /themes) */
   function galerieCasier() {
     return { k: "casier", titre: "Galerie videotex", items: RESSOURCES.filter(function (r) { return !!r.i; }).map(function (r) { return { t: r.t, x: r.x || "", g: r.g || [], imgs: [r.i].concat(r.j || []), r: r }; }) };
   }
@@ -553,7 +553,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     for (y = 0; y < FH; y++) for (x = 0; x < FW; x++) {
       k = y * FW + x; var u = Math.max(0, Math.min(1, (lum[k] - mini) / (maxi - mini)));
       niv[k] = Math.max(0, Math.min(15, Math.round(u * 15 + (BAYER[(y & 3) * 4 + (x & 3)] / 16 - .47) * .9)));
-      for (ch = 0; ch < 3; ch++) chr[k * 3 + ch] = Math.max(-127, Math.min(127, Math.round((px[k * 4 + ch] - lum[k]) * .6)));
+      for (ch = 0; ch < 3; ch++) chr[k * 3 + ch] = Math.max(-127, Math.min(127, Math.round((px[k * 4 + ch] - lum[k]) * .15)));
     }
     return { FW: FW, FH: FH, niv: niv, chr: chr };
   }
@@ -605,7 +605,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
   function montrerMosaique(v) {
     var g = v.g; sauter(); effacerEcran(); stopImage(); fleches = false; sel = -1;
     enteteGalerie(g, net(g.titre).toUpperCase());
-    pied.textContent = net(" FLECHES : choisir   ENVOI : voir   RETOUR").slice(0, COLS); pied.style.visibility = "";
+    pied.textContent = net(" FLECHES : choisir   ENTREE : voir   RETOUR").slice(0, COLS); pied.style.visibility = "";
     var W = sortie.clientWidth, gap = 8, cols = Math.max(2, Math.min(4, Math.floor(W / 190)));
     var tw = Math.floor((W - 8 - gap * (cols - 1)) / cols), FW = Math.max(24, Math.floor(tw / 2)), FH = Math.round(FW * 9 / 16);
     var hote = document.createElement("div"); hote.className = "mos"; hote.style.gridTemplateColumns = "repeat(" + cols + ",1fr)"; hote.style.gap = gap + "px";
@@ -840,9 +840,19 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     else if (e.key === "ArrowDown") { e.preventDefault(); deplacer(1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); deplacer(-1); }
     else if (e.key === "Enter") { e.preventDefault(); if (imgAnim && imgAnim.actif) { imgAnim.finir(); return; } if (!clavier.value && activerChoix()) return; valider(clavier.value); }
-    else if (e.key === "Backspace" && !clavier.value && fleches) { e.preventDefault(); retour(); }
+    else if (e.key === "Backspace" && !clavier.value) { e.preventDefault(); retour(); } /* Retour arrière sur saisie vide = RETOUR */
+    else if (e.key === "Delete") { e.preventDefault(); actionTouche("efface"); } /* Suppr = EFF : efface la saisie, puis RETOUR */
     else if (e.key === "PageDown") { e.preventDefault(); pageSuivante(1); }
     else if (e.key === "PageUp") { e.preventDefault(); pageSuivante(-1); }
+    else if (e.key === "Escape") { e.preventDefault(); retour(); }
+  });
+  /* Si le focus a quitté le champ caché (clic ailleurs), Retour arrière, Suppr et Échap marchent quand même. */
+  document.addEventListener("keydown", function (e) {
+    if (e.target === clavier || e.ctrlKey || e.altKey || e.metaKey) return;
+    var t = e.target && e.target.tagName; if (t === "INPUT" || t === "TEXTAREA") return;
+    if (document.getElementById("intro-porte") || document.getElementById("intro")) return; /* pendant le démarrage, rien */
+    if (e.key === "Backspace") { e.preventDefault(); actionTouche("supprime"); }
+    else if (e.key === "Delete") { e.preventDefault(); actionTouche("efface"); }
     else if (e.key === "Escape") { e.preventDefault(); retour(); }
   });
   $("ecran").addEventListener("click", function (e) { if (!e.target.closest(".cl")) { try { clavier.focus({ preventScroll: true }); } catch (x) { /* ignoré */ } } });
@@ -851,6 +861,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
   /* Action commune à toutes les touches de fonction. */
   function actionTouche(act) {
     if ((act === "envoi" || act === "suite") && imgAnim && imgAnim.actif) { imgAnim.finir(); return; } /* 1er appui : l’image s’affiche en entier */
+    if (act === "envoi" && window.INTROS && INTROS.continuer && INTROS.continuer()) return; /* fin du démarrage */
     if (act === "secret") { toucheSecrete(); return; }
     if (act === "envoi") { if (!clavier.value && activerChoix()) return; valider(clavier.value); }
     else if (act === "haut") deplacer(-1);
@@ -891,7 +902,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
      « c:X » = taper le caractère X ; « a:nom » = fonction du Minitel. */
   var IMG_L = 1672, IMG_H = 941;
   var TOUCHES_PHOTO = [["1",  "c:1",  440, 627, 662, 60],["2",  "c:2",  513, 627, 662, 60],["3",  "c:3",  588, 627, 662, 60],["4",  "c:4",  661, 627, 662, 60],["5",  "c:5",  735, 627, 662, 60],["6",  "c:6",  808, 627, 662, 60],["7",  "c:7",  881, 627, 662, 60],["8",  "c:8",  954, 627, 662, 60],["9",  "c:9",  1027, 627, 662, 60],["0",  "c:0",  1102, 627, 662, 60],["EFF",  "a:efface",  1210, 628, 664, 80],["CORR",  "a:supprime",  1311, 628, 664, 90],["SOMMAIRE",  "a:sommaire",  371, 660, 700, 118],["A",  "c:A",  472, 662, 700, 64],["Z",  "c:Z",  547, 662, 700, 64],["E",  "c:E",  621, 662, 700, 64],["R",  "c:R",  695, 662, 700, 64],["T",  "c:T",  769, 662, 700, 64],["Y",  "c:Y",  843, 662, 700, 64],["U",  "c:U",  916, 662, 700, 64],["I",  "c:I",  989, 662, 700, 64],["O",  "c:O",  1062, 662, 700, 64],["P",  "c:P",  1134, 662, 700, 64],["SON",  "a:son",  362, 700, 742, 134],["Q",  "c:Q",  487, 700, 744, 64],["S",  "c:S",  565, 700, 744, 64],["D",  "c:D",  642, 700, 744, 64],["F",  "c:F",  719, 700, 744, 64],["G",  "c:G",  797, 700, 744, 64],["H",  "c:H",  873, 700, 744, 64],["J",  "c:J",  948, 700, 744, 64],["K",  "c:K",  1022, 700, 744, 64],["L",  "c:L",  1097, 700, 744, 64],["M",  "c:M",  1172, 700, 744, 64],["COULEUR",  "a:teinte",  352, 745, 788, 130],["W",  "c:W",  514, 744, 788, 66],["X",  "c:X",  594, 744, 788, 66],["C",  "c:C",  671, 744, 788, 66],["V",  "c:V",  751, 744, 788, 66],["B",  "c:B",  828, 744, 788, 66],["N",  "c:N",  906, 744, 788, 66],[";",  "c:;",  984, 744, 788, 66],[":",  "c::",  1062, 744, 788, 66],["!",  "c:!",  1142, 744, 788, 66],["drapeau",  "a:aide",  326, 795, 840, 104],["ACCUEIL",  "a:sommaire",  453, 795, 840, 116],["ESPACE",  "c: ",  835, 792, 838, 600],["RETOUR",  "a:retour",  1221, 795, 840, 126],["SUITE",  "a:suite",  1357, 795, 840, 118],["ENTREE",  "a:envoi",  1315, 670, 778, 160],["plaque",  "a:secret",  838, 868, 917, 290]];
-  var NOMS_ACTIONS = { son: "SON : activer ou couper", envoi: "ENVOI (grande touche ENTRÉE)", retour: "RETOUR", suite: "SUITE", sommaire: "SOMMAIRE", aide: "GUIDE (touche drapeau)", efface: "EFF : efface la saisie, puis revient en arrière", fleches: "FLÈCHES : choisir avec ↑ ↓", teinte: "COULEUR : ambre ou vert", supprime: "CORR : efface une lettre, puis revient en arrière", repete: "RÉPÉTITION : réaffiche la page" };
+  var NOMS_ACTIONS = { son: "SON : activer ou couper", envoi: "ENTREE (grande touche ENTRÉE)", retour: "RETOUR", suite: "SUITE", sommaire: "SOMMAIRE", aide: "GUIDE (touche drapeau)", efface: "EFF : efface la saisie, puis revient en arrière", fleches: "FLÈCHES : choisir avec ↑ ↓", teinte: "COULEUR : ambre ou vert", supprime: "CORR : efface une lettre, puis revient en arrière", repete: "RÉPÉTITION : réaffiche la page" };
   function construireTouchesPhoto() {
     var hote = $("touches-photo");
     TOUCHES_PHOTO.forEach(function (t) {
@@ -952,7 +963,19 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     ligneVisible(true);
     degauss(); ronfler();
   }
-  window.addEventListener("resize", function () { mesurer(); ajuster(); });
+  /* La photo se redimensionne avec une transition (zoom, plein écran, rotation) : on remesure à chaque changement réel de la zone de texte,
+     et pas seulement à l’événement « resize » qui arrive au milieu de la transition. */
+  var minRemesure = null;
+  function remesurer() {
+    mesurer(); ajuster();
+    clearTimeout(minRemesure);
+    minRemesure = setTimeout(function () { /* mosaïque et image dépendent de la taille : on les redessine une fois la taille stable */
+      if (vue && (vue.t === "mosaique" || vue.t === "image")) montrer(vue, true);
+    }, 350);
+  }
+  window.addEventListener("resize", remesurer);
+  document.addEventListener("fullscreenchange", function () { setTimeout(remesurer, 700); });
+  if (window.ResizeObserver) { try { new ResizeObserver(function () { ajuster(); }).observe($("zone")); } catch (e) { /* ignoré : resize suffit */ } }
   /* Écran allumé : intro animée (intros.js) puis console. */
   mesurer(); ajuster();
   var SANS_INTRO = false;

@@ -190,6 +190,7 @@
     ".i-term .gros{font-size:2.2em;letter-spacing:.08em;line-height:1.1;display:block}",
     ".i-term .cur{display:inline-block;width:.6em;height:1em;background:currentColor;vertical-align:-.12em;animation:iclig 1s steps(1) infinite}",
     ".i-term .inv{background:currentColor;color:#000;text-shadow:none;padding:0 .4em}",
+    ".i-minitel .i-term .inv{background:var(--txt,#d8e4d4);color:var(--fond,#000)}", /* la touche à presser doit être lisible (fond clair, lettres sombres) */
     ".i-minitel::after,.i-apple2::after,.i-c64::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}",
     ".i-c64{background:#7c70da;animation:ibord .35s steps(1) 6}",
     ".i-c64.fixe{animation:none;background:#7c70da}",
@@ -316,7 +317,7 @@
     apres(2400, function () { el.textContent += "\nConnexion en cours"; });
     apres(4200, function () { el.textContent += "\nÉchange des porteuses"; });
     apres(10500, function () { el.textContent += "\nLiaison établie"; });
-    apres(12500, function () { el.innerHTML = '<span class="gros">3615</span><span class="gros">CASIER</span>\n<span class="inv"> ENVOI </span> pour continuer'; });
+    apres(12500, function () { el.innerHTML = '<span class="gros">3615</span><span class="gros">CASIER</span>\n<span class="inv"> ENTREE </span> pour continuer'; r.dataset.pret = "1"; });
     return 17.6;
   };
   SCENES.c64 = function (r) {
@@ -404,10 +405,18 @@
       cible.appendChild(rac);
       porte.classList.add("fin"); setTimeout(function () { if (porte.parentNode) porte.parentNode.removeChild(porte); }, 480);
       var fini = false;
-      function terminer() { if (fini) return; fini = true; sortir(rac, suite); }
+      function terminer() { if (fini) return; fini = true; continuerIntro = null; sortir(rac, suite); }
+      /* Quand l’écran affiche « ENTREE pour continuer » (rac.dataset.pret), Entrée, Espace ou un toucher sur l’écran terminent l’intro. */
+      continuerIntro = function () { if (rac.dataset.pret !== "1") return false; terminer(); return true; };
+      document.addEventListener("keydown", function ct(e) {
+        if (fini) { document.removeEventListener("keydown", ct, true); return; }
+        if ((e.key === "Enter" || e.key === " ") && continuerIntro && continuerIntro()) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+      rac.addEventListener("click", function () { if (continuerIntro) continuerIntro(); });
       timers.push(setTimeout(terminer, (reduit ? 1.2 : duree) * 1000));
     });
   }
 
-  window.INTROS = { lancer: lancer, reinitialiser: function () { ecrire("on"); }, theme: Object.keys(SCENES) };
+  var continuerIntro = null; /* fonction de fin anticipée de l’intro en cours (ou null) */
+  window.INTROS = { continuer: function () { return continuerIntro ? continuerIntro() : false; }, lancer: lancer, reinitialiser: function () { ecrire("on"); }, theme: Object.keys(SCENES) };
 })();

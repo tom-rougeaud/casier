@@ -2,12 +2,13 @@
   Projet : Casier — liste des fiches publiées  ·  Généré le 2026-12-06 par scripts/generer-seo.js
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Haiku 5.5 (Anthropic)
+  Complété à la main le 11/12/2026 (Claude Sonnet 5.5) : ajout de « Fil d’Ariane », couverture NonoPix v6 et champ « j » (captures supplémentaires).
 */
 window.CASIER = {
   version: 3,
   date: "2026-12-06",
   base: "https://tom-rougeaud.github.io/",
-  items: [
+  items:[
  {
   "t": "MA SEANCE DE MATHS",
   "u": "https://tom-rougeaud.github.io/maseance/",
@@ -642,7 +643,25 @@ window.CASIER = {
    "Smartphone",
    "Tablette"
   ],
-  "i": "covers/cover-nonopix-v5.webp"
+  "i": "covers/cover-nonopix-v6.webp",
+  "j": [
+   "covers/capture-nonopix-v5-accueil.webp",
+   "covers/capture-nonopix-v5-jeu.webp",
+   "covers/capture-nonopix-v5-mobile.webp"
+  ]
+ },
+ {
+  "t": "Fil d’Ariane",
+  "u": "https://tom-rougeaud.github.io/sos/",
+  "x": "Fiche de contact d’urgence ouverte au scan d’une puce NFC, pour aider à joindre un parent si un enfant est perdu. Gratuit, sans compte, données chiffrées.",
+  "g": [
+   "Outil",
+   "En ligne",
+   "Smartphone",
+   "PC",
+   "Projet"
+  ],
+  "i": "covers/cover-fil-d-ariane-v1.webp"
  }
 ]
 };

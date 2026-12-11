@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#14171c">
 <title>Casier Minitel — Casier pédagogique</title>
 <!--
-  Projet : Casier — thème « Minitel »  ·  Version : 2.1.0  ·  Date : 11/12/2026
+  Projet : Casier — thème « Minitel »  ·  Version : 2.2.0  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Principe : une photo de Minitel (images/minitel-cadre.webp, fenêtre de l’écran détourée) est posée par-dessus un faux écran.
@@ -212,12 +212,20 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
   function famille(k) { return RESSOURCES.filter(function (r) { return r.k === k; }); }
 
   /* ===== SECTION : Teinte (ambre ↔ vert), mémorisée sur l’appareil uniquement ===== */
+  var imgAnim = null; /* image en cours d’affichage dans la galerie (voir « Galerie vidéotex ») */
   var teinteMem = "ambre"; /* repli en mémoire si le stockage est indisponible */
   function changerTeinte() {
     var h = document.documentElement, n = h.getAttribute("data-teinte") === "vert" ? "ambre" : "vert";
     h.setAttribute("data-teinte", n); teinteMem = n;
     try { localStorage.setItem("casier-minitel-v1-teinte", n); } catch (e) { /* stockage plein ou bloqué : on garde le choix en mémoire */ }
+    if (imgAnim) imgAnim.repeindre(); /* l’image affichée prend la nouvelle couleur */
   }
+
+  /* ===== SECTION : Galerie cachée (déblocage mémorisé sur l’appareil uniquement) ===== */
+  var CLE_GALERIE = "casier-minitel-v1-galerie", galerieMem = false; /* repli en mémoire si le stockage est indisponible */
+  try { if (localStorage.getItem(CLE_GALERIE) === "1") galerieMem = true; } catch (e) { /* stockage indisponible : la galerie se débloque pour la visite seulement */ }
+  function galerieDebloquee() { return galerieMem; }
+  function memoriserGalerie() { galerieMem = true; try { localStorage.setItem(CLE_GALERIE, "1"); } catch (e) { /* stockage plein ou bloqué : déblocage gardé en mémoire */ } }
 
   /* ===== SECTION : Poussière et rayures du verre (SVG dessiné avec un hasard fixe) ===== */
   /* Générateur pseudo-aléatoire à graine : l’appareil vieilli est toujours identique d’une visite à l’autre. */
@@ -430,6 +438,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     var o = [];
     ORDRE.forEach(function (k, i) { o.push(ligneMenu(i + 1, FAMILLES[k] + " (" + famille(k).length + ")")); });
     o.push(ligneMenu(5, "Rechercher")); o.push(ligneMenu(6, "À propos")); o.push(ligneMenu(7, "Autres thèmes")); o.push(ligneMenu(8, "Quitter (casier classique)"));
+    if (galerieDebloquee()) o.push(ligneMenu(9, "Galerie videotex"));
     return { titre: "SOMMAIRE", lignes: o };
   }
   function contenuListe(v) {
@@ -471,14 +480,131 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     "Licence CC BY-NC 4.0.", "",
     "Photo du Minitel : image créée avec une IA,", "fournie par Tom Rougeaud.",
     "Son de connexion : La Sonothèque.", "",
-    "Aucune donnée collectée ni envoyée : seuls", "la couleur et le son restent sur l’appareil."
+    "Aucune donnée collectée ni envoyée : seuls", "la couleur, le son et un déblocage restent", "sur l’appareil."
   ];
+
+
+  /* ===== SECTION : Galerie vidéotex (cachée : code « VIDEOTEX » ou 3 touchers sur la plaque 3615 CASIER) ===== */
+  /* Liste à plat de toutes les images : la couverture de chaque ressource, puis ses captures supplémentaires (champ « j »). */
+  var FLUX = [];
+  RESSOURCES.forEach(function (r) {
+    var toutes = (r.i ? [r.i] : []).concat(r.j || []);
+    toutes.forEach(function (src, k) { FLUX.push({ it: r, src: src, n: k + 1, tot: toutes.length }); });
+  });
+  /* Code secret trouvé : on mémorise, on prévient, puis on ouvre la galerie. */
+  function codeSecret() {
+    if (galerieDebloquee()) { ouvrirGalerie(); return; }
+    memoriserGalerie(); bip();
+    dire("CODE ACCEPTE.\nGALERIE VIDEOTEX DEBLOQUEE.");
+    setTimeout(ouvrirGalerie, reduit ? 300 : 2200);
+  }
+  /* Trois touchers rapprochés sur la plaque : même effet que le code (pour téléphone et tablette). */
+  var tapsPlaque = [];
+  function toucheSecrete() {
+    var t = Date.now(); tapsPlaque = tapsPlaque.filter(function (x) { return t - x < 2500; }); tapsPlaque.push(t);
+    if (tapsPlaque.length >= 3) { tapsPlaque = []; codeSecret(); }
+  }
+  function ouvrirGalerie() {
+    montrer({ t: "liste", k: "galerie", titre: "Galerie videotex", items: RESSOURCES.filter(function (r) { return !!r.i; }) });
+  }
+  function ouvrirImage(it) {
+    for (var i = 0; i < FLUX.length; i++) if (FLUX[i].it === it) { montrer({ t: "image", f: i }); return; }
+    erreur();
+  }
+  function changerImage(d) { montrer({ t: "image", f: (vue.f + d + FLUX.length) % FLUX.length }, true); }
+  function stopImage() { if (imgAnim) { imgAnim.stop(); imgAnim = null; } }
+  /* Couleurs de la teinte courante (lues dans les variables CSS) : fond de l’écran et blanc du phosphore. */
+  function couleurCss(nom) {
+    var h = getComputedStyle(document.documentElement).getPropertyValue(nom).trim(), m = /^#([0-9a-f]{6})$/i.exec(h);
+    return m ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4), 16)] : [200, 200, 200];
+  }
+  var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; /* trame 4 × 4 : donne le grain « mosaïque » des écrans d’époque */
+  var DUREE_IMAGE = 7000, BANDE = 3; /* ms au total ; lignes de points dessinées à chaque « salve » */
+
+  /* Affiche une image par bandes, de haut en bas, en 8 niveaux de luminosité (comme un Minitel monochrome). */
+  function montrerImage(v) {
+    var f = FLUX[v.f]; sauter(); effacerEcran();
+    var lh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lh")) || 28;
+    entete.textContent = net(" " + CONF.titreEntete + new Array(Math.max(1, COLS - CONF.titreEntete.length - 8)).join(" ") + "IMAGE ").slice(0, COLS);
+    reveler(entete, function () {});
+    pied.textContent = net(" SUITE = image suivante   RETOUR = liste").slice(0, COLS); pied.style.visibility = "";
+    var boite = document.createElement("div"); boite.className = "boite-img";
+    boite.style.cssText = "height:" + Math.max(60, sortie.clientHeight - lh) + "px;display:flex;align-items:center;justify-content:center;overflow:hidden";
+    var legende = f.it.t + (f.tot > 1 ? "  (vue " + f.n + "/" + f.tot + ")" : "");
+    var num = " " + (v.f + 1) + "/" + FLUX.length + "  ";
+    var cap = creerLigne({ t: (num + net(legende)).slice(0, COLS - 1), c: "tit" });
+    var etat = document.createElement("div"); etat.className = "l"; etat.textContent = "RECEPTION EN COURS..."; boite.appendChild(etat);
+    sortie.appendChild(boite); sortie.appendChild(cap); ligneVisible(true);
+    var a = { actif: false, stop: function () {}, finir: function () {}, repeindre: function () {} };
+    imgAnim = a;
+    var img = new Image(); img.alt = "";
+    img.onerror = function () { if (imgAnim === a) etat.textContent = "IMAGE INDISPONIBLE."; };
+    img.onload = function () {
+      if (imgAnim !== a) return;
+      try {
+        var Bh = boite.clientHeight, Bw = boite.clientWidth, ratio = img.naturalWidth / img.naturalHeight;
+        var gh = 90, gw = Math.round(gh * ratio), p = Bh / gh;
+        if (gw * p > Bw) { gw = Math.floor(Bw / p); gh = Math.round(gw / ratio); } /* image très large : on la cale sur la largeur */
+        gw = Math.max(8, gw); gh = Math.max(8, gh);
+        /* Réduction en deux temps (évite le crénelage), puis lecture des points. */
+        var c1 = document.createElement("canvas"); c1.width = gw * 4; c1.height = gh * 4; var x1 = c1.getContext("2d");
+        x1.imageSmoothingQuality = "high"; x1.drawImage(img, 0, 0, c1.width, c1.height);
+        var c2 = document.createElement("canvas"); c2.width = gw; c2.height = gh; var x2 = c2.getContext("2d");
+        x2.imageSmoothingQuality = "high"; x2.drawImage(c1, 0, 0, gw, gh);
+        var px = x2.getImageData(0, 0, gw, gh).data, lum = new Float32Array(gw * gh), k, mini = 255, maxi = 0, histo = new Array(256).fill(0);
+        for (k = 0; k < lum.length; k++) { var L = .299 * px[k * 4] + .587 * px[k * 4 + 1] + .114 * px[k * 4 + 2]; lum[k] = L; histo[Math.round(L)]++; }
+        /* Étirement du contraste (on ignore 2 % des points extrêmes) pour une image bien lisible. */
+        var cum = 0; for (k = 0; k < 256; k++) { cum += histo[k]; if (cum >= lum.length * .02) { mini = k; break; } }
+        cum = 0; for (k = 255; k >= 0; k--) { cum += histo[k]; if (cum >= lum.length * .02) { maxi = k; break; } }
+        if (maxi - mini < 20) { mini = 0; maxi = 255; }
+        var niv = new Uint8Array(gw * gh), x, y;
+        for (y = 0; y < gh; y++) for (x = 0; x < gw; x++) {
+          var u = (lum[y * gw + x] - mini) / (maxi - mini); u = Math.max(0, Math.min(1, u));
+          var q = u * 7 + (BAYER[(y & 3) * 4 + (x & 3)] / 16 - .47) * .9; niv[y * gw + x] = Math.max(0, Math.min(7, Math.round(q)));
+        }
+        var cv = document.createElement("canvas"); cv.width = gw; cv.height = gh;
+        cv.style.cssText = "width:" + (gw * p) + "px;height:" + (gh * p) + "px;image-rendering:pixelated;filter:drop-shadow(0 0 5px var(--lueur));opacity:.96";
+        cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Image : " + f.it.t);
+        boite.textContent = ""; boite.appendChild(cv);
+        var cx = cv.getContext("2d"), lignes = 0, tmr = null, fond = [0, 0, 0], clair = [0, 0, 0], pal = [], donnees = cx.createImageData(gw, gh);
+        function palette() {
+          fond = couleurCss("--fond"); clair = couleurCss("--clair"); pal = [];
+          for (var n = 0; n < 8; n++) { var t = Math.pow(n / 7, .85); pal.push([fond[0] + (clair[0] - fond[0]) * t, fond[1] + (clair[1] - fond[1]) * t, fond[2] + (clair[2] - fond[2]) * t]); }
+        }
+        function remplir() { /* convertit les niveaux en couleurs pour toutes les lignes (la tête de lecture sera ajoutée à part) */
+          palette();
+          for (var i = 0; i < niv.length; i++) { var c = pal[niv[i]]; donnees.data[i * 4] = c[0]; donnees.data[i * 4 + 1] = c[1]; donnees.data[i * 4 + 2] = c[2]; donnees.data[i * 4 + 3] = 255; }
+        }
+        function peindre() {
+          cx.clearRect(0, 0, gw, gh);
+          if (lignes > 0) cx.putImageData(donnees, 0, 0, 0, 0, gw, Math.min(lignes, gh));
+          if (a.actif && lignes < gh) { cx.fillStyle = "rgb(" + clair.map(Math.round).join(",") + ")"; cx.globalAlpha = .55; cx.fillRect(0, lignes, gw, 1); cx.globalAlpha = 1; } /* tête de lecture */
+        }
+        remplir();
+        a.stop = function () { a.actif = false; clearTimeout(tmr); };
+        a.finir = function () { a.stop(); lignes = gh; peindre(); };
+        a.repeindre = function () { remplir(); peindre(); };
+        if (reduit) { a.finir(); return; }
+        a.actif = true;
+        var pas = DUREE_IMAGE / (gh / BANDE);
+        (function salve() {
+          if (!a.actif) return;
+          lignes = Math.min(gh, lignes + BANDE); peindre();
+          if (sonPret()) note(AC.currentTime, "sine", 700 + Math.random() * 1300, 0, 0.05, 0.02); /* petit gazouillis de réception */
+          if (lignes >= gh) { a.actif = false; return; }
+          tmr = setTimeout(salve, pas);
+        })();
+      } catch (e) { /* lecture des points impossible (page ouverte sans serveur, par exemple) */ etat.textContent = "IMAGE INDISPONIBLE."; if (!etat.parentNode) { boite.textContent = ""; boite.appendChild(etat); } }
+    };
+    img.src = "../" + f.src;
+  }
 
   /* ===== SECTION : Navigation ===== */
   function montrer(v, sansPile) {
     tic();
     if (!sansPile && vue) pile.push(vue);
-    vue = v; v.p = v.p || 0; serie++; sel = fleches ? 0 : -1;
+    stopImage(); vue = v; v.p = v.p || 0; serie++; sel = fleches ? 0 : -1;
+    if (v.t === "image") { montrerImage(v); return; }
     var c = contenuPour(v);
     if (PAGE) {
       var lpp = ROWS - 4, np = Math.max(1, Math.ceil(c.lignes.length / lpp));
@@ -505,6 +631,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
   function sommaire() { pile = []; vue = null; montrer({ t: "menu" }); }
   function pageSuivante(d) {
     if (!vue || !PAGE) { if (!PAGE) ecrire([net("(TOUT EST AFFICHE : UTILISE LA MOLETTE)")]); return; }
+    if (vue.t === "image") { changerImage(d); return; }
     var p = vue.p + d, c = contenuPour(vue), np = Math.max(1, Math.ceil(c.lignes.length / (ROWS - 4)));
     if (p < 0 || p >= np) return;
     vue.p = p; montrer(vue, true);
@@ -531,9 +658,10 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
       else if (n === 6) montrer({ t: "texte", titre: "À PROPOS", lignes: TEXTE_APROPOS.map(function (l) { return " " + net(l); }) });
       else if (n === 7) window.location.href = "../themes/";
       else if (n === 8) window.location.href = "../";
+      else if (n === 9 && galerieDebloquee()) ouvrirGalerie();
       else erreur();
     } else if (vue.t === "liste") {
-      var it = vue.items[n - 1]; if (it) ouvrirFiche(it); else erreur();
+      var it = vue.items[n - 1]; if (!it) erreur(); else if (vue.k === "galerie") ouvrirImage(it); else ouvrirFiche(it);
     } else if (vue.t === "fiche") {
       if (n === 1) ouvrirRessource(vue.it); else if (n === 2) retour(); else if (n === 3) sommaire(); else erreur();
     } else erreur();
@@ -567,10 +695,11 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     if (/^(\+|suite|n|next)$/.test(m)) { pageSuivante(1); return; }
     if (/^(-|p|prec)$/.test(m)) { pageSuivante(-1); return; }
     if (/^(\?|h|help|aide|guide)$/.test(m)) { montrer({ t: "texte", titre: "AIDE", lignes: CONF.aide.map(function (l) { return " " + net(l); }) }); return; }
+    if (/^(videotex|galerie)$/.test(m)) { codeSecret(); return; }
     if (/^(liste|list|ll)$/.test(m)) { if (vue) montrer(vue, true); else sommaire(); return; }
     if (/^(quitter|exit|bye|quit)$/.test(m)) { window.location.href = "../"; return; }
     if (/^(themes?|autres themes)$/.test(m)) { window.location.href = "../themes/"; return; }
-    if (/^(o|ouvrir|run|open|go)$/.test(m)) { if (vue && vue.t === "fiche") ouvrirRessource(vue.it); else erreur(); return; }
+    if (/^(o|ouvrir|run|open|go)$/.test(m)) { if (vue && vue.t === "fiche") ouvrirRessource(vue.it); else if (vue && vue.t === "image") ouvrirRessource(FLUX[vue.f].it); else erreur(); return; }
     mm = /^(?:run|open|ouvrir|go)\s+(\d+)$/.exec(m);
     if (mm) { if (vue && vue.t === "liste" && vue.items[+mm[1] - 1]) ouvrirRessource(vue.items[+mm[1] - 1]); else erreur(); return; }
     mm = /^(?:load|charger|run|open|cat|catalog)\s*(.+)$/.exec(m);
@@ -596,7 +725,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     if (enCours && e.key !== "Tab") { sauter(); if (e.key === "Enter") e.preventDefault(); }
     if (e.key === "ArrowDown") { e.preventDefault(); deplacer(1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); deplacer(-1); }
-    else if (e.key === "Enter") { e.preventDefault(); if (!clavier.value && activerChoix()) return; valider(clavier.value); }
+    else if (e.key === "Enter") { e.preventDefault(); if (imgAnim && imgAnim.actif) { imgAnim.finir(); return; } if (!clavier.value && activerChoix()) return; valider(clavier.value); }
     else if (e.key === "Backspace" && !clavier.value && fleches) { e.preventDefault(); retour(); }
     else if (e.key === "PageDown") { e.preventDefault(); pageSuivante(1); }
     else if (e.key === "PageUp") { e.preventDefault(); pageSuivante(-1); }
@@ -607,6 +736,8 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
   /* ===== SECTION : Touches (photo cliquable, boutons de commande, barre tactile du téléphone) ===== */
   /* Action commune à toutes les touches de fonction. */
   function actionTouche(act) {
+    if ((act === "envoi" || act === "suite") && imgAnim && imgAnim.actif) { imgAnim.finir(); return; } /* 1er appui : l’image s’affiche en entier */
+    if (act === "secret") { toucheSecrete(); return; }
     if (act === "envoi") { if (!clavier.value && activerChoix()) return; valider(clavier.value); }
     else if (act === "haut") deplacer(-1);
     else if (act === "bas") deplacer(1);
@@ -651,7 +782,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
   /* Cartographie des touches de la photo : [libellé, action, centre x, haut y, bas y, largeur] en pixels de la photo (1672 × 941).
      « c:X » = taper le caractère X ; « a:nom » = fonction du Minitel. */
   var IMG_L = 1672, IMG_H = 941;
-  var TOUCHES_PHOTO = [["1", "c:1", 428, 639, 670, 62], ["2", "c:2", 495, 639, 670, 62], ["3", "c:3", 561, 639, 670, 62], ["4", "c:4", 625, 639, 670, 62], ["5", "c:5", 691, 639, 670, 62], ["6", "c:6", 757, 639, 670, 62], ["6bis", "c:-", 820, 639, 670, 62], ["7", "c:7", 886, 639, 670, 62], ["8", "c:8", 949, 639, 670, 62], ["9", "c:9", 1015, 639, 670, 62], ["0", "c:0", 1080, 639, 670, 62], ["EFF", "a:efface", 1180, 639, 670, 80], ["EPP", "a:aide", 1276, 639, 670, 76], ["icône", "a:fleches", 390, 670, 700, 62], ["A", "c:A", 452, 669, 700, 63], ["Z", "c:Z", 520, 669, 700, 63], ["E", "c:E", 589, 669, 700, 63], ["R", "c:R", 656, 669, 700, 63], ["T", "c:T", 722, 669, 700, 63], ["T2", "c:T", 789, 669, 700, 63], ["Y", "c:Y", 857, 669, 700, 63], ["J", "c:J", 921, 669, 700, 63], ["O", "c:O", 990, 669, 700, 63], ["P", "c:P", 1058, 669, 700, 63], ["vide", "a:supprime", 1112, 672, 700, 46], ["SOM", "a:sommaire", 387, 701, 732, 98], ["Q", "c:Q", 476, 701, 732, 65], ["S", "c:S", 545, 701, 732, 65], ["D", "c:D", 615, 701, 732, 65], ["F", "c:F", 685, 701, 732, 65], ["G", "c:G", 755, 701, 732, 65], ["H", "c:H", 825, 701, 732, 65], ["J2", "c:J", 895, 701, 732, 65], ["K", "c:K", 962, 701, 732, 65], ["L", "c:L", 1031, 701, 732, 65], ["M", "c:M", 1102, 701, 732, 65], ["SOM2", "a:repete", 372, 733, 768, 104], ["W", "c:W", 495, 733, 768, 65], ["X", "c:X", 572, 733, 768, 65], ["C", "c:C", 645, 733, 768, 65], ["V", "c:V", 719, 733, 768, 65], ["B", "c:B", 790, 733, 768, 65], ["N", "c:N", 860, 733, 768, 65], [",", "c:,", 932, 733, 768, 65], [";", "c:;", 1002, 733, 768, 65], [":", "c::", 1074, 733, 768, 65], ["!", "c:!", 1146, 733, 768, 65], ["drapeau", "a:teinte", 367, 770, 808, 96], ["ACCUEIL", "a:sommaire", 479, 770, 808, 108], ["ESPACE", "c: ", 832, 774, 808, 560], ["RETOUR", "a:retour", 1200, 770, 808, 118], ["SUITE", "a:suite", 1320, 770, 808, 98], ["ENTREE", "a:envoi", 1271, 674, 760, 155]];
+  var TOUCHES_PHOTO = [["1", "c:1", 428, 639, 670, 62], ["2", "c:2", 495, 639, 670, 62], ["3", "c:3", 561, 639, 670, 62], ["4", "c:4", 625, 639, 670, 62], ["5", "c:5", 691, 639, 670, 62], ["6", "c:6", 757, 639, 670, 62], ["6bis", "c:-", 820, 639, 670, 62], ["7", "c:7", 886, 639, 670, 62], ["8", "c:8", 949, 639, 670, 62], ["9", "c:9", 1015, 639, 670, 62], ["0", "c:0", 1080, 639, 670, 62], ["EFF", "a:efface", 1180, 639, 670, 80], ["EPP", "a:aide", 1276, 639, 670, 76], ["icône", "a:fleches", 390, 670, 700, 62], ["A", "c:A", 452, 669, 700, 63], ["Z", "c:Z", 520, 669, 700, 63], ["E", "c:E", 589, 669, 700, 63], ["R", "c:R", 656, 669, 700, 63], ["T", "c:T", 722, 669, 700, 63], ["T2", "c:T", 789, 669, 700, 63], ["Y", "c:Y", 857, 669, 700, 63], ["J", "c:J", 921, 669, 700, 63], ["O", "c:O", 990, 669, 700, 63], ["P", "c:P", 1058, 669, 700, 63], ["vide", "a:supprime", 1112, 672, 700, 46], ["SOM", "a:sommaire", 387, 701, 732, 98], ["Q", "c:Q", 476, 701, 732, 65], ["S", "c:S", 545, 701, 732, 65], ["D", "c:D", 615, 701, 732, 65], ["F", "c:F", 685, 701, 732, 65], ["G", "c:G", 755, 701, 732, 65], ["H", "c:H", 825, 701, 732, 65], ["J2", "c:J", 895, 701, 732, 65], ["K", "c:K", 962, 701, 732, 65], ["L", "c:L", 1031, 701, 732, 65], ["M", "c:M", 1102, 701, 732, 65], ["SOM2", "a:repete", 372, 733, 768, 104], ["W", "c:W", 495, 733, 768, 65], ["X", "c:X", 572, 733, 768, 65], ["C", "c:C", 645, 733, 768, 65], ["V", "c:V", 719, 733, 768, 65], ["B", "c:B", 790, 733, 768, 65], ["N", "c:N", 860, 733, 768, 65], [",", "c:,", 932, 733, 768, 65], [";", "c:;", 1002, 733, 768, 65], [":", "c::", 1074, 733, 768, 65], ["!", "c:!", 1146, 733, 768, 65], ["drapeau", "a:teinte", 367, 770, 808, 96], ["ACCUEIL", "a:sommaire", 479, 770, 808, 108], ["ESPACE", "c: ", 832, 774, 808, 560], ["RETOUR", "a:retour", 1200, 770, 808, 118], ["SUITE", "a:suite", 1320, 770, 808, 98], ["ENTREE", "a:envoi", 1271, 674, 760, 155], ["plaque", "a:secret", 835, 856, 907, 285]];
   var NOMS_ACTIONS = { envoi: "ENVOI (grande touche ENTRÉE)", retour: "RETOUR", suite: "SUITE", sommaire: "SOMMAIRE", aide: "GUIDE", efface: "CORRECTION : efface la saisie", fleches: "FLÈCHES : choisir avec ↑ ↓", teinte: "COULEUR : ambre ou vert", supprime: "Effacer un caractère", repete: "RÉPÉTITION : réaffiche la page" };
   function construireTouchesPhoto() {
     var hote = $("touches-photo");
@@ -662,7 +793,8 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
       b.style.width = (w / IMG_L * 100).toFixed(3) + "%"; b.style.height = ((y1 - y0) / IMG_H * 100).toFixed(3) + "%";
       var car = act.indexOf("c:") === 0, nom = car ? act.slice(2) : act.slice(2);
       var nomLisible = car ? (nom === " " ? "Espace" : "Touche " + nom) : (NOMS_ACTIONS[nom] || nom);
-      b.setAttribute("aria-label", nomLisible); b.title = nomLisible;
+      if (nom === "secret") { b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; b.style.cursor = "default"; b.style.background = "none"; b.style.boxShadow = "none"; }
+      else { b.setAttribute("aria-label", nomLisible); b.title = nomLisible; }
       if (car) b.tabIndex = -1; /* les lettres se tapent au clavier réel : on ne surcharge pas la tabulation */
       b.addEventListener("mousedown", function (e) { e.preventDefault(); });
       b.addEventListener("click", function () {

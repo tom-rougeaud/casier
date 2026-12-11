@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; manifest-src 'self'">
 <meta name="description" content="Casier pédagogique — version Minitel (photo d’un Minitel dont l’écran affiche le casier ; touches cliquables, son et texte d’époque).">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#14171c">
 <title>Casier Minitel — Casier pédagogique</title>
 <!--
-  Projet : Casier — thème « Minitel »  ·  Version : 2.4.0  ·  Date : 11/12/2026
+  Projet : Casier — thème « Minitel »  ·  Version : 2.5.0  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Principe : une photo de Minitel (images/minitel-cadre.webp, fenêtre de l’écran détourée) est posée par-dessus un faux écran.
@@ -108,6 +111,9 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
 }
 /* Écrans tactiles : pas de boutons flottants (les touches de la photo et les lignes du menu se touchent) */
 @media (pointer:coarse){#commandes,#touches{display:none}}
+/* Pastille « plein écran » : s’affiche tant que l’écran tactile n’est pas en plein écran ; n’intercepte aucun toucher */
+#plein{display:none;position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;padding:8px 16px;border-radius:20px;background:rgba(18,20,24,.78);color:#efe7d0;font:700 13px/1.2 Arial,Helvetica,sans-serif;pointer-events:none;white-space:nowrap}
+#plein.on{display:block}
 /* ===== SECTION : Démarrage dans l’écran (bouton marche + intro animée restent dans la fenêtre verte) ===== */
 #ecran #intro,#ecran #intro-porte{position:absolute;inset:0;z-index:3}
 #ecran #intro-porte{background:var(--fond)!important;padding:0}
@@ -152,6 +158,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     <button type="button" data-act="teinte" aria-label="Changer la couleur de l’écran : ambre ou vert">COULEUR</button>
   </div>
   <div id="touches" role="group" aria-label="Touches"></div>
+  <div id="plein" role="status">Touche l’écran pour le plein écran</div>
   <div id="tourne" role="status">
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5" fill="none" stroke="#efe7d0" stroke-width="3"/><circle cx="32" cy="49" r="2" fill="#efe7d0"/></svg>
     <div>Tourne ton téléphone<br>en mode paysage</div>
@@ -812,15 +819,29 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
   }
   construireTouchesPhoto();
 
-  /* Plein écran au premier geste (si l’intro est désactivée, elle ne le fait pas). */
-  function premierGeste() {
-    initSon();
-    document.removeEventListener("pointerdown", premierGeste, true); document.removeEventListener("keydown", premierGeste, true);
-    try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().then(verrouPaysage, function () {}); else verrouPaysage(); } catch (e) { /* ignoré */ }
+  /* ===== SECTION : Plein écran (téléphone et tablette) =====
+     Un site ne peut pas passer en plein écran sans geste de la personne : on le redemande donc à chaque toucher
+     tant qu’on n’y est pas, et une pastille le rappelle. iPhone (Safari) ne propose pas cette fonction aux pages web :
+     il faut alors installer la page sur l’écran d’accueil (le manifeste demande plein écran et paysage). */
+  function tactile() { try { return window.matchMedia("(pointer:coarse)").matches; } catch (e) { return false; } }
+  function enPleinEcran() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function pleinEcranPossible() { var e = document.documentElement; return !!(e.requestFullscreen || e.webkitRequestFullscreen); }
+  function demanderPleinEcran() {
+    var e = document.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen;
+    if (!f || enPleinEcran()) return;
+    try { var r = f.call(e); if (r && r.then) r.then(verrouPaysage, function () { /* refusé : on réessaiera au prochain toucher */ }); } catch (x) { /* ignoré */ }
   }
   /* Demande le mode paysage (accepté surtout sur Android, en plein écran ; ailleurs on affiche le message « Tourne ton téléphone »). */
-  function verrouPaysage() { try { if (window.matchMedia("(pointer:coarse)").matches && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {}); } catch (e) { /* ignoré */ } }
+  function verrouPaysage() { try { if (tactile() && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {}); } catch (e) { /* ignoré */ } }
+  function majPastillePlein() { var p = $("plein"); if (p) p.classList.toggle("on", tactile() && pleinEcranPossible() && !enPleinEcran()); }
+  function premierGeste() { initSon(); document.removeEventListener("pointerdown", premierGeste, true); document.removeEventListener("keydown", premierGeste, true); }
   document.addEventListener("pointerdown", premierGeste, true); document.addEventListener("keydown", premierGeste, true);
+  /* Sur écran tactile, chaque toucher (fin du geste) redemande le plein écran ; sur PC, seulement le tout premier. */
+  var pcDejaDemande = false;
+  function geste() { if (tactile()) demanderPleinEcran(); else if (!pcDejaDemande) { pcDejaDemande = true; demanderPleinEcran(); } }
+  document.addEventListener("pointerup", geste, true); document.addEventListener("click", geste, true);
+  document.addEventListener("fullscreenchange", majPastillePlein); document.addEventListener("webkitfullscreenchange", majPastillePlein);
+  window.addEventListener("resize", majPastillePlein); majPastillePlein();
 
   /* ===== SECTION : Démarrage ===== */
   function demarrer() {

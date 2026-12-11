@@ -97,6 +97,8 @@ function $(id) { return document.getElementById(id); }
 var xp = $("xp"), ecran = $("ecran"), osd = $("osd"), noir = $("noir"), led = $("led");
 var URL_XP = "../index.html";                 /* page affichée dans l’écran */
 var LARG = 1100, HAUT = 751;                  /* px : taille « logique » du bureau XP, ajustée à la fenêtre verte par un zoom */
+/* ?vue=themes : le bureau s’ouvre directement sur les thèmes, sans démarrage. */
+try { if (new URLSearchParams(window.location.search).get("vue") === "themes") xp.src = "../index.html?vue=themes"; } catch (e) { /* ancien navigateur : démarrage normal */ }
 var demarrageAuto = false, allume = true, volume = 0.7, lum = 1, effets = true;
 
 /* ===== SECTION : Ajustement de l’écran (zoom du bureau XP dans la fenêtre verte) ===== */

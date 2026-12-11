@@ -8,7 +8,7 @@
 <title>Casier XP — Casier Pédagogique Numérique</title>
 <meta name="description" content="Casier Pédagogique Numérique, version Windows XP : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
 <!--
-  Projet : Casier V4 « XP »  ·  Version : 2.2.1  ·  Date : 11/12/2026
+  Projet : Casier V4 « XP »  ·  Version : 2.3.0  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Habillage rétro (style bleu et vert du début des années 2000) du Casier Pédagogique Numérique.
@@ -901,6 +901,40 @@ function ouvrirGalerie() {
   });
 }
 
+/* ===== SECTION : Autres thèmes (choix des versions du casier, présentées à la façon de l’Explorateur XP) ===== */
+var THEMES_XP = [
+  ["Windows 98", "98", "../98/", "Bureau turquoise, fenêtres grises en relief, Démineur et Lecteur audio."],
+  ["Windows XP dans un vieux moniteur", "xp", "../xp/v2/", "Cette version : dossiers, icônes déplaçables, démineur, musique et sons."],
+  ["Macintosh années 2000", "macintosh", "../macintosh/", "Fenêtres arrondies, dock, poire multicolore et grand « hello »."],
+  ["Macintosh classique", "classique", "../macintosh/classique/", "Noir et blanc, fenêtres rayées, barre de menus blanche."],
+  ["Windows 3.1", "w31", "../w31/", "Fenêtres plates à cadre épais, Gestionnaire de programmes."],
+  ["Workbench", "amiga", "../amiga/", "Écran bleu, barre d’écran en haut, disquette à insérer."],
+  ["BeOS", "beos", "../beos/", "Fenêtres gris clair à onglet jaune, formes nettes."],
+  ["Minitel 3615 CASIER", "minitel", "../minitel/", "Écran 40 colonnes, menus numérotés, touches du Minitel."],
+  ["Terminal ambre", "apple2", "../apple2/", "Phosphore ambre, commandes CATALOG et RUN."],
+  ["Console C64", "c64", "../c64/", "Écran bleu, READY. et curseur clignotant."],
+  ["Horizon (moderne)", "horizon", "../horizon/", "Site vitrine animé, galerie horizontale."],
+  ["Atomique (années 50)", "atomique", "../atomique/", "Le futur vu depuis 1957, machines imaginaires."]
+];
+/* Fenêtre « Autres thèmes » : une vignette par version ; double-clic (ou Entrée) pour l’ouvrir. */
+function ouvrirThemes() {
+  ouvrirFenetre({
+    id: "themes", titre: "Autres thèmes du casier", icone: "dossier", l: 700, h: 470,
+    contenu: function (corps) {
+      var zone = el("div", "zone creux"), statut = el("div", "statut"), etat = el("span", "creux", "Choisis une version, puis double-clique.");
+      var gv = el("div", "vignettes");
+      THEMES_XP.forEach(function (t) {
+        var it = { t: t[0], i: "themes/" + t[1] + ".webp", k: "O" };
+        var b = creerVignette(gv, it, function () { aller(t[2]); });
+        b.addEventListener("click", function () { etat.textContent = t[3]; });
+        b.addEventListener("focus", function () { etat.textContent = t[3]; });
+      });
+      zone.appendChild(gv); statut.appendChild(etat);
+      corps.appendChild(zone); corps.appendChild(statut);
+    }
+  });
+}
+
 /* ===== SECTION : Recherche ===== */
 function ouvrirRecherche() {
   ouvrirFenetre({
@@ -1028,6 +1062,7 @@ function construireDemarrer() {
   entree(fly, "casier", "Mon Casier", function () { ouvrirDossier(null); });
   entree(fly, "galerie", "Galerie", ouvrirGalerie);
   entree(fly, "loupe", "Rechercher…", ouvrirRecherche);
+  entree(fly, "ordi", "Autres thèmes", ouvrirThemes);
   entree(fly, "demineur", "Démineur", ouvrirDemineur);
   entree(fly, "musique", "Lecteur audio", ouvrirLecteur);
   sous.appendChild(tous); sous.appendChild(fly); g.appendChild(sous);
@@ -1039,6 +1074,7 @@ function construireDemarrer() {
   entree(d, "reglages", "Affichage (fond d’écran)", ouvrirAffichage);
   entree(d, "aide", "À propos", ouvrirAPropos);
   d.appendChild(el("hr"));
+  entree(d, "ordi", "Autres thèmes", ouvrirThemes);
   entree(d, "ordi", "Casier classique", function () { aller("../"); });
   entree(d, "ordi", "Version Windows 98", function () { aller("../98/"); });
   entree(d, "ordi", "Version Macintosh", function () { aller("../macintosh/"); });
@@ -1478,7 +1514,11 @@ if (!RESSOURCES.length) boite("Casier XP", "La liste des ressources n’a pas pu
 majHorloge(); setInterval(majHorloge, 15000);
 demarrer();
 /* Intro animée du thème (intros.js) : porte « appuie pour allumer », puis jingle et logo. */
-if (window.INTROS) INTROS.lancer("xp", function () { introFinie = true; son("session"); });
+/* ?vue=themes : on ouvre directement la fenêtre des thèmes, sans intro ni écran de démarrage. */
+var VUE_THEMES = false;
+try { VUE_THEMES = new URLSearchParams(window.location.search).get("vue") === "themes"; } catch (e) { /* ancien navigateur : démarrage normal */ }
+if (VUE_THEMES) { introFinie = true; finDemarrage(); ouvrirThemes(); }
+else if (window.INTROS) INTROS.lancer("xp", function () { introFinie = true; son("session"); });
 else introFinie = true;
 })();
 </script>

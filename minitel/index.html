@@ -7,10 +7,10 @@
 <meta name="description" content="Casier pédagogique — version Minitel (écran de console d’époque, navigation par numéros et commandes).">
 <title>Casier Minitel — Casier pédagogique</title>
 <!--
-  Projet : Casier — thème « Minitel »  ·  Version : 1.1.0  ·  Date : 11/12/2026
+  Projet : Casier — thème « Minitel »  ·  Version : 1.2.0  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
-  Pleine page, teintes ambre / vert adoucies (bouton COULEUR).
+  Appareil Minitel en relief (skeuomorphisme) : coque, écran de verre bombé, clavier fonctionnel ; teintes ambre / vert adoucies.
   Principe : console de texte d’époque (40 colonnes) qui lit ../data-casier.js (même source que les autres thèmes).
   Aucun logo ni son d’une marque réelle : décor, icônes et jingles entièrement originaux.
   Aucune donnée personnelle, aucune clé, aucun appel réseau : tout est dans les fichiers du dossier.
@@ -44,22 +44,81 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .l.choisi{background:var(--txt);color:var(--fond);text-shadow:none;filter:none}
 #touches button[aria-pressed=true]{outline:3px solid currentColor;outline-offset:2px}
 
-/* ===== SECTION : Teintes adoucies (ambre par défaut, vert au choix) ===== */
+/* ===== SECTION : Teintes de l’écran (ambre par défaut, vert au choix) ===== */
 :root,:root[data-teinte=ambre]{--txt:#e3b872;--fond:#0c0905;--lueur:rgba(227,184,114,.35);--clair:#f6dcaa;--bord:#8f7340}
 :root[data-teinte=vert]{--txt:#a9d4a3;--fond:#060a07;--lueur:rgba(169,212,163,.32);--clair:#d3ecce;--bord:#5f8a5a}
 
-/* ===== SECTION : Pleine page (l’écran occupe toute la fenêtre, plus de boîtier) ===== */
-html,body{background:var(--fond)}
+/* ===== SECTION : Échelle de l’appareil (1 unité de dessin = --u pixels, tout suit la fenêtre) ===== */
+:root{--W:800;--H:990;--gw:532;--gh:467;--m:50;--t:36;--bt:49;--ls-em:.3;--barre:0px;
+  --u:min(calc(100vw / var(--W)), calc((100dvh - var(--barre)) / var(--H)), 1.7px)}
+/* Téléphone en portrait : on ne montre que la tête du Minitel, en grand, pour que le texte reste lisible */
+@media (max-width:700px) and (orientation:portrait){
+  :root{--W:760;--H:1030;--gw:640;--gh:858;--m:18;--t:18;--bt:52;--ls-em:0;--barre:165px}
+  #base,#aeration{display:none}
+  #poste #touches{display:flex}
+  #scene{align-items:center}
+  #minitel{margin-bottom:0}
+}
+/* Téléphone en paysage : tête seule, barre de touches fine */
+@media (max-height:560px) and (orientation:landscape){
+  :root{--W:720;--H:600;--t:10;--bt:30;--ls-em:0;--barre:62px}
+  #base,#aeration{display:none}
+  #poste #touches{display:flex}
+}
+
+/* ===== SECTION : Scène (mur + bureau) ===== */
+html,body{background:#1d222a}
 #poste{padding:0;gap:0;justify-content:flex-start;align-items:stretch}
-#boitier{flex:1 1 auto;min-height:0;width:100%;max-width:none;aspect-ratio:auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-#ecran{border-radius:0;background:var(--fond);box-shadow:none}
-#verre{color:var(--txt);background:var(--fond);text-shadow:0 0 5px var(--lueur)}
+#scene{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3b4452,#222831 75%)}
+#scene::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--u) * (150));background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 9px),linear-gradient(#6d543d,#3d2e22);box-shadow:inset 0 3px 0 rgba(255,255,255,.14),0 -12px 30px rgba(0,0,0,.35)}
+#minitel{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;margin-bottom:calc(var(--u) * (50))}
+#minitel::after{content:"";position:absolute;z-index:-1;left:4%;right:4%;bottom:calc(var(--u) * (-24));height:calc(var(--u) * (46));background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 70%)}
+
+/* ===== SECTION : Tête du Minitel (coque + cadre + écran de verre) ===== */
+#tete{position:relative;width:calc(var(--u) * (var(--gw) + 68 + 2 * var(--m)));height:calc(var(--u) * (var(--gh) + 68 + var(--t) + var(--bt)));border-radius:calc(var(--u) * (44)) calc(var(--u) * (44)) calc(var(--u) * (10)) calc(var(--u) * (10));
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(180deg,#e4dfd0 0%,#d3cebe 55%,#bdb7a5 100%);
+  box-shadow:inset 0 calc(var(--u) * (3)) 0 rgba(255,255,255,.75),inset 0 calc(var(--u) * (-12)) calc(var(--u) * (20)) rgba(0,0,0,.15),inset calc(var(--u) * (12)) 0 calc(var(--u) * (20)) rgba(255,255,255,.1),inset calc(var(--u) * (-12)) 0 calc(var(--u) * (20)) rgba(0,0,0,.08)}
+#aeration{position:absolute;top:calc(var(--u) * (12));right:calc(var(--u) * (70));width:calc(var(--u) * (110));height:calc(var(--u) * (14));border-radius:calc(var(--u) * (7));background:repeating-linear-gradient(90deg,#4a463c 0 calc(var(--u) * (4)),transparent calc(var(--u) * (4)) calc(var(--u) * (10)));box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+#cadre{position:absolute;left:calc(var(--u) * (var(--m)));top:calc(var(--u) * (var(--t)));width:calc(var(--u) * (var(--gw) + 68));height:calc(var(--u) * (var(--gh) + 68));padding:calc(var(--u) * (34));display:flex;border-radius:calc(var(--u) * (46));
+  background:linear-gradient(145deg,#1b1a17,#37342c 60%,#23211d);
+  box-shadow:inset 0 calc(var(--u) * (6)) calc(var(--u) * (16)) rgba(0,0,0,.9),0 calc(var(--u) * (2)) 0 rgba(255,255,255,.55),0 0 0 calc(var(--u) * (5)) rgba(0,0,0,.1)}
+#ecran{width:100%;height:100%;border-radius:calc(var(--u) * (62)) / calc(var(--u) * (54));background:var(--fond);box-shadow:inset 0 0 calc(var(--u) * (46)) rgba(0,0,0,.9),inset 0 0 calc(var(--u) * (6)) #000}
+#verre{letter-spacing:calc(var(--ls-em) * 1em);color:var(--txt);background:var(--fond);text-shadow:0 0 5px var(--lueur)}
 .inv{background:var(--txt);color:var(--fond);text-shadow:none}
 .tit{color:var(--clair)}
-#fx{background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.4))}
+#fx{background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45))}
+#reflet{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 62% 38% at 26% 10%,rgba(255,255,255,.14),transparent 70%),linear-gradient(118deg,rgba(255,255,255,.05) 0 26%,transparent 26.4%)}
 
-/* ===== SECTION : Barre de touches (tactile) ===== */
-#touches{background:var(--fond);border-top:1px solid var(--bord);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+/* ===== SECTION : Plaque sous l’écran (voyant, marque, bouton COULEUR) ===== */
+#plaque{position:absolute;left:calc(var(--u) * (var(--m) + 10));right:calc(var(--u) * (var(--m) + 10));bottom:calc(var(--u) * (5));height:calc(var(--u) * (var(--bt) - 8));display:flex;align-items:center;justify-content:space-between}
+#voyant{width:calc(var(--u) * (12));height:calc(var(--u) * (12));border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d3a0,#c0742f 55%,#6b3a17);box-shadow:0 0 calc(var(--u) * (7)) rgba(192,116,47,.55),inset 0 -1px 2px rgba(0,0,0,.4)}
+#marque{font:700 calc(var(--u) * (17))/1 Arial,Helvetica,sans-serif;letter-spacing:.35em;color:#a9a291;text-shadow:0 1px 0 rgba(255,255,255,.8),0 -1px 0 rgba(0,0,0,.22)}
+#bouton-couleur{display:flex;align-items:center;gap:calc(var(--u) * (6));height:calc(var(--u) * (28));padding:0 calc(var(--u) * (12));border:0;border-radius:calc(var(--u) * (14));cursor:pointer;background:linear-gradient(#cfc9b8,#b9b3a1);color:#5c5849;font:700 calc(var(--u) * (11))/1 Arial,Helvetica,sans-serif;letter-spacing:.12em;box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.75)}
+#bouton-couleur .pt{width:calc(var(--u) * (10));height:calc(var(--u) * (10));border-radius:50%;opacity:.3}
+#bouton-couleur .pt.a{background:#b98a3c}
+#bouton-couleur .pt.v{background:#5f8e5a}
+:root[data-teinte=ambre] #bouton-couleur .pt.a,:root[data-teinte=vert] #bouton-couleur .pt.v{opacity:1;box-shadow:0 0 calc(var(--u) * (5)) currentColor}
+
+/* ===== SECTION : Base du Minitel (clavier en relief) ===== */
+#base{position:relative;width:calc(var(--u) * (var(--gw) + 68 + 2 * var(--m) + 80));height:calc(var(--u) * (300));margin-top:calc(var(--u) * (-2));padding:calc(var(--u) * (26)) calc(var(--u) * (26)) calc(var(--u) * (30));border-radius:calc(var(--u) * (12)) calc(var(--u) * (12)) calc(var(--u) * (34)) calc(var(--u) * (34));
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(#cbc6b5,#aca694 85%,#908b7a);
+  box-shadow:inset 0 calc(var(--u) * (4)) 0 rgba(255,255,255,.55),inset 0 calc(var(--u) * (-14)) calc(var(--u) * (20)) rgba(0,0,0,.18),0 calc(var(--u) * (16)) calc(var(--u) * (26)) rgba(0,0,0,.45)}
+#base::before{content:"";position:absolute;left:calc(var(--u) * (40));right:calc(var(--u) * (40));top:calc(var(--u) * (-5));height:calc(var(--u) * (9));border-radius:calc(var(--u) * (4));background:linear-gradient(#6f6a5d,#d8d3c3)}
+#puits{height:100%;display:flex;flex-direction:column;gap:calc(var(--u) * (8));padding:calc(var(--u) * (12)) calc(var(--u) * (16)) calc(var(--u) * (14));border-radius:calc(var(--u) * (16));background:linear-gradient(#2d2a24,#3d3930);box-shadow:inset 0 calc(var(--u) * (6)) calc(var(--u) * (14)) rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.45)}
+#touches-fn{display:flex;gap:calc(var(--u) * (8));height:calc(var(--u) * (44));flex:none}
+#touches-lettres{display:flex;flex-direction:column;gap:calc(var(--u) * (8));flex:1;min-height:0}
+.rang{display:flex;gap:calc(var(--u) * (8));flex:1;min-height:0}
+.rang:nth-child(3){padding-left:calc(var(--u) * (18))}.rang:nth-child(4){padding-left:calc(var(--u) * (36))}
+.tk{flex:1 1 0;min-width:0;border:0;padding:0;border-radius:calc(var(--u) * (8));cursor:pointer;font:700 calc(var(--u) * (17))/1 Arial,Helvetica,sans-serif;color:#3a372e;background:linear-gradient(#f1ede0,#d6d0be);
+  box-shadow:0 calc(var(--u) * (4)) 0 #8b8576,0 calc(var(--u) * (6)) calc(var(--u) * (7)) rgba(0,0,0,.45),inset 0 calc(var(--u) * (2)) 0 rgba(255,255,255,.85);transition:transform .05s}
+.tk:active{transform:translateY(calc(var(--u) * (3)));box-shadow:0 calc(var(--u) * (1)) 0 #8b8576,0 calc(var(--u) * (2)) calc(var(--u) * (3)) rgba(0,0,0,.4),inset 0 calc(var(--u) * (2)) 0 rgba(255,255,255,.7)}
+.tk:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
+.tk.fn{font-size:calc(var(--u) * (11));letter-spacing:.02em;color:#efe9d6;background:linear-gradient(#807b6e,#5d594e);box-shadow:0 calc(var(--u) * (4)) 0 #35322b,0 calc(var(--u) * (6)) calc(var(--u) * (7)) rgba(0,0,0,.5),inset 0 calc(var(--u) * (2)) 0 rgba(255,255,255,.3)}
+.tk.fn.envoi{flex:1.5;color:#3a3322;background:linear-gradient(#dccca3,#bda977)}
+.tk.esp{flex:4}
+
+/* ===== SECTION : Barre de touches tactile (téléphone seulement, zones de 44 px) ===== */
+#touches{display:none;background:#1d222a;border-top:1px solid #3a4350;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 #touches button{background:transparent;color:var(--txt);border:1px solid var(--bord);border-radius:8px;padding:10px 12px;min-height:44px;font:bold 12px/1 "Courier New",monospace;letter-spacing:.08em}
 #touches button:active{background:var(--txt);color:var(--fond)}
 #touches button[data-act=envoi]{border-color:var(--txt)}
@@ -72,17 +131,36 @@ html,body{background:var(--fond)}
 </head>
 <body class="minitel">
 <main id="poste" aria-label="Casier Minitel">
-  <div id="boitier">
-    <div id="ecran">
-      <div id="verre">
-        <div id="entete" class="l inv"></div>
-        <div id="sortie" role="log" aria-live="polite" aria-label="Écran"></div>
-        <div id="ligne"><span id="invite"></span><span id="texte"></span><span id="bloc"></span>
-          <textarea id="clavier" rows="1" name="casier-commande" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Saisie : un numéro ou une commande"></textarea>
+  <div id="scene">
+    <div id="minitel">
+      <div id="tete">
+        <div id="aeration" aria-hidden="true"></div>
+        <div id="cadre">
+          <div id="ecran">
+            <div id="verre">
+              <div id="entete" class="l inv"></div>
+              <div id="sortie" role="log" aria-live="polite" aria-label="Écran"></div>
+              <div id="ligne"><span id="invite"></span><span id="texte"></span><span id="bloc"></span>
+                <textarea id="clavier" rows="1" name="casier-commande" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Saisie : un numéro ou une commande"></textarea>
+              </div>
+              <div id="pied" class="l inv"></div>
+            </div>
+            <div id="fx"></div>
+            <div id="reflet"></div>
+          </div>
         </div>
-        <div id="pied" class="l inv"></div>
+        <div id="plaque">
+          <span id="voyant" aria-hidden="true"></span>
+          <span id="marque" aria-hidden="true">CASIER</span>
+          <button id="bouton-couleur" type="button" data-act="teinte" aria-label="Changer la couleur de l’écran : ambre ou vert"><span class="pt a"></span><span class="pt v"></span>COULEUR</button>
+        </div>
       </div>
-      <div id="fx"></div>
+      <div id="base">
+        <div id="puits">
+          <div id="touches-fn" role="group" aria-label="Touches de fonction"></div>
+          <div id="touches-lettres" aria-hidden="true"></div>
+        </div>
+      </div>
     </div>
   </div>
   <div id="touches" role="group" aria-label="Touches"></div>
@@ -156,15 +234,15 @@ html,body{background:var(--fond)}
   var ratio = 0.6;
   function mesurer() {
     var s = document.createElement("span");
-    s.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font:100px " + getComputedStyle(document.body).fontFamily;
+    s.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font:100px " + getComputedStyle(document.body).fontFamily + ";letter-spacing:" + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ls-em")) || 0) + "em";
     s.textContent = new Array(41).join("M"); document.body.appendChild(s);
     ratio = s.getBoundingClientRect().width / 40 / 100 || 0.6; s.remove();
   }
   function ajuster() {
     var e = $("ecran").getBoundingClientRect();
-    var pad = CONF.marge || 0, w = Math.max(160, e.width - pad * 2), h = Math.max(120, e.height - pad * 2);
+    var pad = Math.round(Math.min(e.width, e.height) * 0.05), w = Math.max(160, e.width - pad * 2), h = Math.max(120, e.height - pad * 2);
     var fs = Math.floor(Math.min(w / (COLS * ratio), h / (ROWS * CONF.interligne)) * 10) / 10;
-    fs = Math.max(8, Math.min(fs, 64));
+    fs = Math.max(4, Math.min(fs, 64));
     var lh = Math.round(fs * CONF.interligne * 10) / 10, cw = fs * ratio;
     var st = document.documentElement.style;
     st.setProperty("--fs", fs + "px"); st.setProperty("--lh", lh + "px"); st.setProperty("--cw", cw + "px");
@@ -222,7 +300,7 @@ html,body{background:var(--fond)}
     var l = lignesCl(); if (l.length && sel >= l.length) sel = l.length - 1;
     Array.prototype.forEach.call(sortie.querySelectorAll(".l.choisi"), function (d) { d.classList.remove("choisi"); });
     if (fleches && sel >= 0 && l[sel]) { l[sel].classList.add("choisi"); if (defiler) try { l[sel].scrollIntoView({ block: "nearest" }); } catch (e) { /* ignoré */ } }
-    if (boutonFleches) boutonFleches.setAttribute("aria-pressed", fleches ? "true" : "false");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-act=fleches]"), function (b) { b.setAttribute("aria-pressed", fleches ? "true" : "false"); });
   }
   function basculer(v) { fleches = v === undefined ? !fleches : v; sel = fleches ? Math.max(sel, 0) : -1; marquer(); }
   function deplacer(d) {
@@ -424,26 +502,71 @@ html,body{background:var(--fond)}
   });
   $("ecran").addEventListener("click", function (e) { if (!e.target.closest(".cl")) { try { clavier.focus({ preventScroll: true }); } catch (x) { /* ignoré */ } } });
 
-  /* Touches à l’écran (pour le tactile) : Envoi, Retour, Sommaire, Suite, Correction, Aide. */
+  /* ===== SECTION : Touches (barre tactile + clavier dessiné du Minitel) ===== */
+  /* Action commune à toutes les touches de fonction. */
+  function actionTouche(act) {
+    if (act === "envoi") { if (!clavier.value && activerChoix()) return; valider(clavier.value); }
+    else if (act === "haut") deplacer(-1);
+    else if (act === "bas") deplacer(1);
+    else if (act === "fleches") basculer();
+    else if (act === "retour") retour();
+    else if (act === "sommaire") sommaire();
+    else if (act === "suite") pageSuivante(1);
+    else if (act === "prec") pageSuivante(-1);
+    else if (act === "efface") { clavier.value = ""; texte.textContent = ""; }
+    else if (act === "aide") valider("aide");
+    else if (act === "teinte") changerTeinte();
+  }
+  function rendreFocus() { try { clavier.focus({ preventScroll: true }); } catch (x) { /* ignoré */ } }
+  /* Sur écran tactile, on ne redonne pas le focus : sinon le clavier du téléphone s’ouvre à chaque touche. */
+  function toucheTactile() { try { return window.matchMedia("(pointer:coarse)").matches; } catch (e) { return false; } }
+
+  /* Barre tactile (téléphone) : boutons de 44 px. */
   CONF.touches.forEach(function (t) {
     var b = document.createElement("button"); b.type = "button"; b.textContent = t[0]; b.setAttribute("data-act", t[1]);
-    b.addEventListener("click", function () {
-      if (t[1] === "envoi") { if (!clavier.value && activerChoix()) return; valider(clavier.value); }
-      else if (t[1] === "haut") deplacer(-1);
-      else if (t[1] === "bas") deplacer(1);
-      else if (t[1] === "fleches") basculer();
-      else if (t[1] === "retour") retour();
-      else if (t[1] === "sommaire") sommaire();
-      else if (t[1] === "suite") pageSuivante(1);
-      else if (t[1] === "prec") pageSuivante(-1);
-      else if (t[1] === "efface") { clavier.value = ""; texte.textContent = ""; }
-      else if (t[1] === "aide") valider("aide");
-      else if (t[1] === "teinte") changerTeinte();
-      try { clavier.focus({ preventScroll: true }); } catch (x) { /* ignoré */ }
-    });
-    if (t[1] === "fleches") { boutonFleches = b; b.setAttribute("aria-pressed", "false"); }
+    b.addEventListener("click", function () { actionTouche(t[1]); rendreFocus(); });
+    if (t[1] === "fleches") b.setAttribute("aria-pressed", "false");
     $("touches").appendChild(b);
   });
+
+  /* Saisie d’un caractère depuis le clavier dessiné (même effet qu’une frappe au clavier réel). */
+  function saisir(c) {
+    if (enCours) sauter();
+    var max = COLS - invite.textContent.length - 1;
+    if (clavier.value.length >= max) return;
+    clavier.value += c; clavier.dispatchEvent(new Event("input"));
+  }
+  function effacerUn() { clavier.value = clavier.value.slice(0, -1); clavier.dispatchEvent(new Event("input")); }
+
+  /* Fabrique une touche en relief ; "mousedown" est bloqué pour ne pas faire perdre le focus à la saisie. */
+  function creerTouche(classe, libelle, action) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "tk " + classe; b.textContent = libelle;
+    b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    b.addEventListener("click", function () { action(b); if (!toucheTactile()) rendreFocus(); });
+    return b;
+  }
+  function construireClavier() {
+    var fn = $("touches-fn"), lt = $("touches-lettres");
+    [["GUIDE", "aide"], ["SOMMAIRE", "sommaire"], ["RETOUR", "retour"], ["SUITE", "suite"], ["CORRECTION", "efface"], ["FLÈCHES", "fleches"], ["ENVOI", "envoi"]].forEach(function (t) {
+      var b = creerTouche("fn" + (t[1] === "envoi" ? " envoi" : ""), t[0], function () { actionTouche(t[1]); });
+      b.setAttribute("data-act", t[1]); if (t[1] === "fleches") b.setAttribute("aria-pressed", "false");
+      fn.appendChild(b);
+    });
+    ["1234567890", "AZERTYUIOP", "QSDFGHJKLM", "WXCVBN"].forEach(function (rang, i) {
+      var r = document.createElement("div"); r.className = "rang";
+      rang.split("").forEach(function (c) { var b = creerTouche("", c, function () { saisir(c); }); b.tabIndex = -1; r.appendChild(b); });
+      if (i === 0) { var e = creerTouche("", "⌫", function () { effacerUn(); }); e.tabIndex = -1; r.appendChild(e); }
+      if (i === 3) {
+        var sp = creerTouche("esp", "ESPACE", function () { saisir(" "); }); sp.tabIndex = -1; sp.style.fontSize = "calc(var(--u) * 12)"; r.appendChild(sp);
+        var h = creerTouche("", "↑", function () { actionTouche("haut"); }); h.tabIndex = -1; r.appendChild(h);
+        var d = creerTouche("", "↓", function () { actionTouche("bas"); }); d.tabIndex = -1; r.appendChild(d);
+      }
+      lt.appendChild(r);
+    });
+    $("bouton-couleur").addEventListener("mousedown", function (e) { e.preventDefault(); });
+    $("bouton-couleur").addEventListener("click", function () { actionTouche("teinte"); if (!toucheTactile()) rendreFocus(); });
+  }
+  construireClavier();
 
   /* Plein écran au premier geste (si l’intro est désactivée, elle ne le fait pas). */
   function premierGeste() {
@@ -462,7 +585,7 @@ html,body{background:var(--fond)}
     else { ecrire(ban); var m = contenuMenu(); vue = { t: "menu", neuf: true, p: 0 }; ecrire(m.lignes.concat(CONF.apresVue ? CONF.apresVue(vue) : [])); }
     ligneVisible(true);
   }
-  window.addEventListener("resize", function () { ajuster(); });
+  window.addEventListener("resize", function () { mesurer(); ajuster(); });
   /* Écran allumé : intro animée (intros.js) puis console. */
   mesurer(); ajuster();
   if (window.INTROS) INTROS.lancer(CONF.cle, demarrer); else demarrer();

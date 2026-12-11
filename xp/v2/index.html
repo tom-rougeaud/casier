@@ -108,8 +108,8 @@ function $(id) { return document.getElementById(id); }
 var xp = $("xp"), ecran = $("ecran"), osd = $("osd"), noir = $("noir"), led = $("led");
 /* ===== SECTION : Écran bombé (déformation « barrique » comme sur un vrai tube) ===== */
 var K_BOMBE = 0.08; /* force de la courbure (0 = écran plat) */
-var BOMBE = true;
-try { if (/[?&]plat=1/.test(window.location.search) || window.matchMedia("(pointer:coarse)").matches) BOMBE = false; } catch (e) { /* ignoré : bombé par défaut */ }
+var BOMBE = false; /* texte plat par défaut : lisibilité optimale (demande de Tom) */
+try { if (/[?&]bombe=1/.test(window.location.search) && !window.matchMedia("(pointer:coarse)").matches) BOMBE = true; } catch (e) { /* ignoré : écran plat */ }
 /* Carte de déformation : rouge = décalage horizontal, vert = décalage vertical (128 = aucun), calculée à l’ouverture. */
 function creerCarteBombe() {
   var W = 1100, H = 751, SC = 100, cv = document.createElement("canvas"); cv.width = W; cv.height = H;

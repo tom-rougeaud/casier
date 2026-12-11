@@ -8,7 +8,7 @@
 <title>Casier XP — Casier Pédagogique Numérique</title>
 <meta name="description" content="Casier Pédagogique Numérique, version Windows XP : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
 <!--
-  Projet : Casier V4 « XP »  ·  Version : 2.6.5  ·  Date : 11/12/2026
+  Projet : Casier V4 « XP »  ·  Version : 2.6.6  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Habillage rétro (style bleu et vert du début des années 2000) du Casier Pédagogique Numérique.
@@ -250,7 +250,7 @@ table.det tr.sel td{background:#316ac5}
 .icone-son{width:24px;height:24px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:4px}
 .icone-son:hover,.icone-son:focus-visible,.icone-son.ouvert{background:rgba(255,255,255,.25);outline:none}
 .icone-son svg{width:18px;height:18px;display:block}
-#mixeur{position:fixed;z-index:100002;width:230px;padding:10px 12px 12px;background:#ece9d8;border:1px solid #0a3fb0;border-radius:6px;box-shadow:3px 3px 8px rgba(0,0,0,.45);color:#000;font:12px var(--police,Tahoma,Verdana,sans-serif)}
+#mixeur{position:fixed;z-index:100002;width:250px;padding:10px 12px 12px;background:#ece9d8;border:1px solid #0a3fb0;border-radius:6px;box-shadow:3px 3px 8px rgba(0,0,0,.45);color:#000;font:12px var(--police,Tahoma,Verdana,sans-serif)}
 #mixeur[hidden]{display:none}
 #mixeur h3{margin:0 0 8px;font-size:12px;font-weight:bold;color:#0a3fb0}
 #mixeur .ligne{margin:0 0 10px}
@@ -411,7 +411,7 @@ function son(nom) {
   if (!sonActif) return;
   try {
     var a = cacheSons[nom] || (cacheSons[nom] = new Audio("sons/" + nom + ".mp3"));
-    a.volume = volumeSon; a.currentTime = 0; var r = a.play(); if (r && r.catch) r.catch(function () { /* lecture refusée : on continue sans son */ });
+    a.volume = Math.min(1, volumeSon * (vols ? vols.i : 0.25)); a.currentTime = 0; var r = a.play(); /* vols.i = curseur « Sons internes du PC » */ if (r && r.catch) r.catch(function () { /* lecture refusée : on continue sans son */ });
   } catch (e) { /* audio indisponible */ }
 }
 function basculerSon() {
@@ -1579,10 +1579,10 @@ window.addEventListener("resize", function () { dessinerBureau(); });
 
 
 /* ===== SECTION : Volume (icône près de l’heure : clics de souris et ambiance du PC) ===== */
-var CLE_VOL = "casierxp_v2_volumes_c"; /* clé changée : les nouveaux réglages par défaut remplacent les anciens */           /* clé de stockage : appli + version du schéma */
+var CLE_VOL = "casierxp_v2_volumes_d"; /* clé changée : les nouveaux réglages par défaut remplacent les anciens */           /* clé de stockage : appli + version du schéma */
 var AMB_MAX = 0.60;                            /* niveau maximal de l’ambiance (le curseur à 100 %) */
-var vols = { s: 0.2, a: 0.5 };                 /* s = clics de souris, a = ambiance du PC (0 à 1) */
-(function () { try { var v = JSON.parse(lire(CLE_VOL) || "null"); if (v && v.s >= 0 && v.s <= 1 && v.a >= 0 && v.a <= 1) vols = { s: v.s, a: v.a }; } catch (e) { /* valeurs par défaut */ } })();
+var vols = { s: 0.2, i: 0.25, a: 0.5 };        /* s = clics de souris, i = sons internes du PC (notifications, démarrage…), a = son externe du PC (ambiance) ; 0 à 1 */
+(function () { try { var v = JSON.parse(lire(CLE_VOL) || "null"); if (v && v.s >= 0 && v.s <= 1 && v.a >= 0 && v.a <= 1 && v.i >= 0 && v.i <= 1) vols = { s: v.s, i: v.i, a: v.a }; } catch (e) { /* valeurs par défaut */ } })();
 amb.vol = AMB_MAX * vols.a;
 function sauverVols() { ecrire(CLE_VOL, JSON.stringify(vols)); }
 /* Curseur maison (une barre + une poignée) : fonctionne à la souris, au doigt et au clavier, même dans l’écran bombé. */
@@ -1616,9 +1616,11 @@ function construireMixeur() {
   mixeur.appendChild(el("h3", "", "Volume"));
   var l1 = el("div", "ligne"), lab1 = el("label", "", ""); lab1.appendChild(el("span", "", "Clics de souris")); var p1 = el("span", "", Math.round(vols.s * 100) + " %"); lab1.appendChild(p1);
   l1.appendChild(lab1); l1.appendChild(creerCurseur("Volume des clics de souris", vols.s, function (v) { vols.s = v; p1.textContent = Math.round(v * 100) + " %"; sauverVols(); }, function () { clicSouris(false); setTimeout(function () { clicSouris(true); }, 90); }));
-  var l2 = el("div", "ligne"), lab2 = el("label", "", ""); lab2.appendChild(el("span", "", "Ambiance du PC")); var p2 = el("span", "", Math.round(vols.a * 100) + " %"); lab2.appendChild(p2);
-  l2.appendChild(lab2); l2.appendChild(creerCurseur("Volume de l’ambiance du PC", vols.a, function (v) { vols.a = v; amb.vol = AMB_MAX * v; p2.textContent = Math.round(v * 100) + " %"; sauverVols(); }));
-  mixeur.appendChild(l1); mixeur.appendChild(l2);
+  var li = el("div", "ligne"), labi = el("label", "", ""); labi.appendChild(el("span", "", "Sons internes du PC")); var pi = el("span", "", Math.round(vols.i * 100) + " %"); labi.appendChild(pi);
+  li.appendChild(labi); li.appendChild(creerCurseur("Volume des sons internes du PC (notifications)", vols.i, function (v) { vols.i = v; pi.textContent = Math.round(v * 100) + " %"; sauverVols(); }, function () { son("info"); }));
+  var l2 = el("div", "ligne"), lab2 = el("label", "", ""); lab2.appendChild(el("span", "", "Son externe du PC")); var p2 = el("span", "", Math.round(vols.a * 100) + " %"); lab2.appendChild(p2);
+  l2.appendChild(lab2); l2.appendChild(creerCurseur("Volume du son externe du PC (ambiance)", vols.a, function (v) { vols.a = v; amb.vol = AMB_MAX * v; p2.textContent = Math.round(v * 100) + " %"; sauverVols(); }));
+  mixeur.appendChild(l1); mixeur.appendChild(li); mixeur.appendChild(l2);
   var cp = bouton("relief btn", sonActif ? "Couper tous les sons" : "Remettre le son", function () { basculerSon(); construireMixeur(); }); mixeur.appendChild(cp);
 }
 function fermerMixeur() { mixeur.hidden = true; btnVol.classList.remove("ouvert"); btnVol.setAttribute("aria-expanded", "false"); }

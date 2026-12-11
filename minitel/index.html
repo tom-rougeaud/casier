@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#14171c">
 <title>Casier Minitel — Casier pédagogique</title>
 <!--
-  Projet : Casier — thème « Minitel »  ·  Version : 3.0.0  ·  Date : 11/12/2026
+  Projet : Casier — thème « Minitel »  ·  Version : 3.0.1  ·  Date : 11/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Principe : une photo de Minitel (images/minitel-cadre.webp, fenêtre de l’écran détourée) est posée par-dessus un faux écran.
@@ -172,7 +172,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
 (function () {
   "use strict";
   /* ===== SECTION : Réglages du thème (remplis par le générateur) ===== */
-  var CONF = {"cle": "minitel", "nom": "Minitel", "mode": "page", "rows": 14, "interligne": 1.34, "vitesse": 16, "maj": false, "sansAccent": false, "sepNum": " . ", "invite": "Choix : ", "titreEntete": "3615 CASIER", "ouverture": "Ouverture dans un nouvel onglet…", "questionRecherche": "Mot à chercher, puis ENVOI :", "erreur": "Choix non valable. Tapez ? pour le guide.", "aucun": "Aucun résultat.", "introuvable": "Rien sous ce nom.", "efface": false, "marge": 6, "banniere": [], "aide": ["Tapez un numéro, puis la grande touche ENVOI.", "", "SOMMAIRE et ACCUEIL : retour au sommaire", "RÉPÉTITION (2e touche SOM) : réaffiche la page", "RETOUR : page précédente   SUITE : page suivante", "CORRECTION (EFF) : efface ce que vous tapez", "Touche vide (à droite de P) : efface 1 lettre", "GUIDE (EPP) : cette aide", "COULEUR (drapeau) : ambre ou vert", "FLÈCHES (touche icône) : choisir avec HAUT et BAS", "6 BIS (entre 6 et 7) : son. Mot libre = recherche.", "On peut aussi toucher une ligne du menu."], "touches": [["GUIDE", "aide"], ["COULEUR", "teinte"], ["SON", "son"], ["SOMMAIRE", "sommaire"], ["RETOUR", "retour"], ["SUITE", "suite"], ["CORRECTION", "efface"], ["↑", "haut"], ["↓", "bas"], ["FLÈCHES", "fleches"], ["ENVOI", "envoi"]], "pied": function (p, n) { return "Choix + ENVOI" + (n > 1 ? "   SUITE " + p + "/" + n : "") + "   ? = guide"; }};
+  var CONF = {"cle": "minitel", "nom": "Minitel", "mode": "page", "rows": 14, "interligne": 1.34, "vitesse": 16, "maj": false, "sansAccent": false, "sepNum": " . ", "invite": "Choix : ", "titreEntete": "3615 CASIER", "ouverture": "Ouverture dans un nouvel onglet…", "questionRecherche": "Mot à chercher, puis ENVOI :", "erreur": "Choix non valable. Tapez ? pour le guide.", "aucun": "Aucun résultat.", "introuvable": "Rien sous ce nom.", "efface": false, "marge": 6, "banniere": [], "aide": ["Tapez un numéro, puis la grande touche ENVOI.", "", "SOMMAIRE et ACCUEIL : retour au sommaire", "RÉPÉTITION (2e touche SOM) : réaffiche la page", "RETOUR : page précédente   SUITE : page suivante", "RETOUR (EFF) : efface la saisie, puis revient", "RETOUR (touche vide, à droite de P) : 1 lettre, puis revient", "GUIDE (EPP) : cette aide", "COULEUR (drapeau) : ambre ou vert", "FLÈCHES (touche icône) : choisir avec HAUT et BAS", "6 BIS (entre 6 et 7) : son. Mot libre = recherche.", "On peut aussi toucher une ligne du menu."], "touches": [["GUIDE", "aide"], ["COULEUR", "teinte"], ["SON", "son"], ["SOMMAIRE", "sommaire"], ["RETOUR", "retour"], ["SUITE", "suite"], ["CORRECTION", "efface"], ["↑", "haut"], ["↓", "bas"], ["FLÈCHES", "fleches"], ["ENVOI", "envoi"]], "pied": function (p, n) { return "Choix + ENVOI" + (n > 1 ? "   SUITE " + p + "/" + n : "") + "   ? = guide"; }};
   var DONNEES = window.CASIER || { base: "", items: [] };
   var RESSOURCES = DONNEES.items || [];
   /* Classement par famille d’après les étiquettes (les fiches n’ont pas de champ « k ») :
@@ -858,8 +858,8 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
     else if (act === "sommaire") sommaire();
     else if (act === "suite") pageSuivante(1);
     else if (act === "prec") pageSuivante(-1);
-    else if (act === "efface") { clavier.value = ""; texte.textContent = ""; }
-    else if (act === "supprime") effacerUn();
+    else if (act === "efface") { if (clavier.value) { clavier.value = ""; texte.textContent = ""; } else retour(); } /* EFF = RETOUR (efface d’abord la saisie) */
+    else if (act === "supprime") { if (clavier.value) effacerUn(); else retour(); } /* touche vide = RETOUR (efface d’abord une lettre) */
     else if (act === "aide") valider("aide");
     else if (act === "repete") { if (vue) montrer(vue, true); else sommaire(); }
     else if (act === "teinte") changerTeinte();
@@ -889,7 +889,7 @@ button:focus-visible{outline:3px solid #f6dcaa;outline-offset:2px}
      « c:X » = taper le caractère X ; « a:nom » = fonction du Minitel. */
   var IMG_L = 1672, IMG_H = 941;
   var TOUCHES_PHOTO = [["1", "c:1", 428, 639, 670, 62], ["2", "c:2", 495, 639, 670, 62], ["3", "c:3", 561, 639, 670, 62], ["4", "c:4", 625, 639, 670, 62], ["5", "c:5", 691, 639, 670, 62], ["6", "c:6", 757, 639, 670, 62], ["6bis", "a:son", 820, 639, 670, 62], ["7", "c:7", 886, 639, 670, 62], ["8", "c:8", 949, 639, 670, 62], ["9", "c:9", 1015, 639, 670, 62], ["0", "c:0", 1080, 639, 670, 62], ["EFF", "a:efface", 1180, 639, 670, 80], ["EPP", "a:aide", 1276, 639, 670, 76], ["icône", "a:fleches", 390, 670, 700, 62], ["A", "c:A", 452, 669, 700, 63], ["Z", "c:Z", 520, 669, 700, 63], ["E", "c:E", 589, 669, 700, 63], ["R", "c:R", 656, 669, 700, 63], ["T", "c:T", 722, 669, 700, 63], ["T2", "c:T", 789, 669, 700, 63], ["Y", "c:Y", 857, 669, 700, 63], ["J", "c:J", 921, 669, 700, 63], ["O", "c:O", 990, 669, 700, 63], ["P", "c:P", 1058, 669, 700, 63], ["vide", "a:supprime", 1112, 672, 700, 46], ["SOM", "a:sommaire", 387, 701, 732, 98], ["Q", "c:Q", 476, 701, 732, 65], ["S", "c:S", 545, 701, 732, 65], ["D", "c:D", 615, 701, 732, 65], ["F", "c:F", 685, 701, 732, 65], ["G", "c:G", 755, 701, 732, 65], ["H", "c:H", 825, 701, 732, 65], ["J2", "c:J", 895, 701, 732, 65], ["K", "c:K", 962, 701, 732, 65], ["L", "c:L", 1031, 701, 732, 65], ["M", "c:M", 1102, 701, 732, 65], ["SOM2", "a:repete", 372, 733, 768, 104], ["W", "c:W", 495, 733, 768, 65], ["X", "c:X", 572, 733, 768, 65], ["C", "c:C", 645, 733, 768, 65], ["V", "c:V", 719, 733, 768, 65], ["B", "c:B", 790, 733, 768, 65], ["N", "c:N", 860, 733, 768, 65], [",", "c:,", 932, 733, 768, 65], [";", "c:;", 1002, 733, 768, 65], [":", "c::", 1074, 733, 768, 65], ["!", "c:!", 1146, 733, 768, 65], ["drapeau", "a:teinte", 367, 770, 808, 96], ["ACCUEIL", "a:sommaire", 479, 770, 808, 108], ["ESPACE", "c: ", 832, 774, 808, 560], ["RETOUR", "a:retour", 1200, 770, 808, 118], ["SUITE", "a:suite", 1320, 770, 808, 98], ["ENTREE", "a:envoi", 1271, 674, 760, 155], ["plaque", "a:secret", 835, 856, 907, 285]];
-  var NOMS_ACTIONS = { son: "SON : activer ou couper (touche 6 bis)", envoi: "ENVOI (grande touche ENTRÉE)", retour: "RETOUR", suite: "SUITE", sommaire: "SOMMAIRE", aide: "GUIDE", efface: "CORRECTION : efface la saisie", fleches: "FLÈCHES : choisir avec ↑ ↓", teinte: "COULEUR : ambre ou vert", supprime: "Effacer un caractère", repete: "RÉPÉTITION : réaffiche la page" };
+  var NOMS_ACTIONS = { son: "SON : activer ou couper (touche 6 bis)", envoi: "ENVOI (grande touche ENTRÉE)", retour: "RETOUR", suite: "SUITE", sommaire: "SOMMAIRE", aide: "GUIDE", efface: "RETOUR (EFF) : efface la saisie, puis revient en arrière", fleches: "FLÈCHES : choisir avec ↑ ↓", teinte: "COULEUR : ambre ou vert", supprime: "RETOUR (⌫) : efface une lettre, puis revient en arrière", repete: "RÉPÉTITION : réaffiche la page" };
   function construireTouchesPhoto() {
     var hote = $("touches-photo");
     TOUCHES_PHOTO.forEach(function (t) {

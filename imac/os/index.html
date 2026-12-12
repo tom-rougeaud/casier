@@ -321,7 +321,7 @@ body.tiger :focus-visible{outline:3px solid rgba(80,150,255,.65);outline-offset:
 body.tiger #barre{top:0;bottom:auto;height:22px;padding:0;gap:0;align-items:stretch;background:linear-gradient(#fbfbfb,#e9e9e9 50%,#dcdcdc);border-bottom:1px solid #8e8e8e;box-shadow:0 1px 3px rgba(0,0,0,.25);z-index:100000}
 body.tiger #barre .btn-demarrer{height:21px;width:34px;padding:0;justify-content:center;border-radius:0;background:none;box-shadow:none;color:#000}
 body.tiger #barre .btn-demarrer.appuye{background:var(--bleusel)}
-body.tiger #barre .btn-demarrer.appuye svg{filter:brightness(2.2)}
+body.tiger #barre .btn-demarrer.appuye svg,body.os9 #barre .btn-demarrer.appuye svg{filter:invert(1)}
 body.tiger .sep{display:none}
 body.tiger #menus-globaux{display:flex;align-items:stretch}
 body.tiger #menus-globaux .barre-menu{background:none;border:0;padding:0}
@@ -426,6 +426,8 @@ body.tiger #arret{background:#000}
 @media (prefers-reduced-motion:reduce){.roue{animation:none}}
 
 body.os9 #menus-globaux .mb:first-child{display:none}
+body #barre{padding-left:20px;padding-right:20px}
+body.tiger #barre .btn-demarrer{width:38px}
 </style>
 </head>
 <body>
@@ -445,7 +447,7 @@ body.os9 #menus-globaux .mb:first-child{display:none}
 <div id="intro"><button id="intro-marche" type="button" aria-label="Allumer l’iMac" title="Allumer"><svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true"><path d="M16 5v10M9.5 9a9.5 9.5 0 1 0 13 0" fill="none" stroke="#cfd8e6" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
 <!-- Démarrage : 1) écran gris avec le petit Mac souriant, 2) fenêtre « Bienvenue » avec barre de progression -->
 <div id="demarrage" role="status" tabindex="0" hidden>
-  <div class="ph-tiger"><svg viewBox="0 0 32 32" width="72" height="72" aria-hidden="true"><path d="M16 8c-3 0-5 3-5 6 0 2-2 4-3 7-2 5 2 9 8 9s10-4 8-9c-1-3-3-5-3-7 0-3-2-6-5-6z" fill="#555"/><path d="M16 8c0-3 1-5 3-6" stroke="#555" stroke-width="1.8" fill="none"/><path d="M17 5c2-3 6-3 7-2-1 2-4 4-7 2z" fill="#555"/></svg><div class="roue"></div></div>
+  <div class="ph-tiger"><img src="tiger/pomme.png" width="72" height="72" alt="" style="opacity:.8"><div class="roue"></div></div>
   <div class="ph-mac">
     <svg viewBox="0 0 64 72" width="64" height="72" aria-hidden="true"><rect x="8" y="2" width="48" height="52" rx="6" fill="#e6e6e6" stroke="#000" stroke-width="2.5"/><rect x="14" y="8" width="36" height="32" rx="3" fill="#bfd3c4" stroke="#000" stroke-width="2.5"/><path d="M23 18v6M41 18v6M32 22v8h-3" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M22 33q10 8 20 0" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="22" y="46" width="20" height="3" fill="#000"/><rect x="4" y="56" width="56" height="12" rx="3" fill="#cfcfcf" stroke="#000" stroke-width="2.5"/></svg>
   </div>
@@ -562,13 +564,14 @@ var ICONES = {
   info: '<circle cx="16" cy="16" r="13" fill="#1a3a8a" stroke="#000"/><text x="16" y="23" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff" font-family="Arial">i</text>',
   alerte: '<path d="M16 3l14 25H2z" fill="#e8c020" stroke="#000"/><text x="16" y="25" text-anchor="middle" font-size="18" font-weight="bold" fill="#000" font-family="Arial">!</text>',
   question: '<circle cx="16" cy="16" r="13" fill="#c0c0c0" stroke="#000"/><text x="16" y="23" text-anchor="middle" font-size="20" font-weight="bold" fill="#000080" font-family="Arial">?</text>',
-  poire: '<defs><clipPath id="cp"><path d="M16 8c-3 0-5 3-5 6 0 2-2 4-3 7-2 5 2 9 8 9s10-4 8-9c-1-3-3-5-3-7 0-3-2-6-5-6z"/></clipPath></defs><g clip-path="url(#cp)"><rect x="0" y="6" width="32" height="4.5" fill="#6cb33f"/><rect x="0" y="10.5" width="32" height="4.5" fill="#f5c400"/><rect x="0" y="15" width="32" height="4.5" fill="#f58a1f"/><rect x="0" y="19.5" width="32" height="4.5" fill="#e03c31"/><rect x="0" y="24" width="32" height="3.5" fill="#8f4fa0"/><rect x="0" y="27.5" width="32" height="4" fill="#2d8fd5"/></g><path d="M16 8c0-3 1-5 3-6" stroke="#333" stroke-width="1.6" fill="none"/><path d="M17 5c2-3 6-3 7-2-1 2-4 4-7 2z" fill="#4f9a2f"/>',
+  poire: '<image href="tiger/pomme.png" width="32" height="32"/>',
   petit: '<image href="icones/30.png" width="32" height="32" style="image-rendering:pixelated"/>',
 };
 /* Code SVG d’une icône à la taille voulue (contenu statique, jamais de texte saisi). */
 /* Mode d’affichage : « tiger » (macOS X 10.4, par défaut) ou « os9 » (Mac OS 9 Platinum). */
 var CLE_MODE = "casierimac_v1_mode";
 var MODE = lire(CLE_MODE) === "os9" ? "os9" : "tiger";
+try { var po = new URLSearchParams(window.location.search).get("os"); if (po === "9") MODE = "os9"; else if (po === "x") MODE = "tiger"; } catch (e) { /* adresse illisible : mode mémorisé */ }
 document.body.className = MODE;
 var ICONES_T = {
   casier: '<image href="tiger/finder.png" width="32" height="32"/>',
@@ -591,7 +594,8 @@ var ICONES_T = {
   question: '<defs><linearGradient id="tgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8d0fa"/><stop offset=".5" stop-color="#4a8fe2"/><stop offset=".52" stop-color="#2468c8"/><stop offset="1" stop-color="#6aaaf0"/></linearGradient></defs><circle cx="16" cy="16" r="13" fill="url(#tgb)" stroke="#1f4f96"/><ellipse cx="16" cy="9" rx="9" ry="5" fill="#fff" opacity=".35"/><text x="16" y="23" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff" font-family="Arial,sans-serif">?</text>',
   alerte: '<defs><linearGradient id="tgj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#f6c630"/><stop offset=".52" stop-color="#e0a000"/><stop offset="1" stop-color="#ffe27a"/></linearGradient></defs><path d="M16 3l14 25H2z" fill="url(#tgj)" stroke="#8a6200" stroke-linejoin="round"/><text x="16" y="25" text-anchor="middle" font-size="17" font-weight="bold" fill="#3a2a00" font-family="Arial,sans-serif">!</text>',
   marche: '<defs><linearGradient id="tgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb0a4"/><stop offset=".5" stop-color="#e8493c"/><stop offset=".52" stop-color="#d03226"/><stop offset="1" stop-color="#ff8a7a"/></linearGradient></defs><circle cx="16" cy="16" r="13" fill="url(#tgr)" stroke="#a02820"/><path d="M16 7v9M10.5 10.5a8 8 0 1 0 11 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
-  poire_t: '<path d="M16 8c-3 0-5 3-5 6 0 2-2 4-3 7-2 5 2 9 8 9s10-4 8-9c-1-3-3-5-3-7 0-3-2-6-5-6z" fill="#2a2a2a"/><path d="M16 8c0-3 1-5 3-6" stroke="#2a2a2a" stroke-width="1.8" fill="none"/><path d="M17 5c2-3 6-3 7-2-1 2-4 4-7 2z" fill="#2a2a2a"/>'
+  poire_t: '<image href="tiger/pomme.png" width="32" height="32"/>',
+  poire_x: '<path d="M16 8c-3 0-5 3-5 6 0 2-2 4-3 7-2 5 2 9 8 9s10-4 8-9c-1-3-3-5-3-7 0-3-2-6-5-6z" fill="#2a2a2a"/><path d="M16 8c0-3 1-5 3-6" stroke="#2a2a2a" stroke-width="1.8" fill="none"/><path d="M17 5c2-3 6-3 7-2-1 2-4 4-7 2z" fill="#2a2a2a"/>'
 };
 function svg(nom, t) {
   var d = (MODE === "tiger" && ICONES_T[nom]) || ICONES[nom] || "";

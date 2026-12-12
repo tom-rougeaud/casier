@@ -447,6 +447,15 @@ body.os9 #attente::before{content:"";position:absolute;left:7px;top:3px;width:2p
 body.os9 #attente::after{content:"";position:absolute;left:7px;top:6px;width:6px;height:2px;background:#000}
 @keyframes balle{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#attente{animation:none!important}}
+
+/* Icônes plus petites (demande de Tom) : bureau, fenêtres et Dock */
+body.tiger .ico svg:not([width="16"]):not([width="18"]){width:40px;height:40px}
+body.os9 .ico svg:not([width="16"]):not([width="18"]){width:36px;height:36px}
+body.tiger .dk,body.tiger #dock .tache{width:40px;height:40px}
+body.tiger .dk svg,body.tiger #dock .tache svg{width:36px;height:36px}
+body.tiger #dock{padding:4px 10px 5px}
+body.tiger #bureau{bottom:60px}
+body.tiger #icones{bottom:4px}
 </style>
 </head>
 <body>
@@ -591,7 +600,7 @@ var ICONES = {
 var CLE_MODE = "casierimac_v1_mode";
 var MODE = lire(CLE_MODE) === "os9" ? "os9" : "tiger";
 try { var po = new URLSearchParams(window.location.search).get("os"); if (po === "9") MODE = "os9"; else if (po === "x") MODE = "tiger"; } catch (e) { /* adresse illisible : mode mémorisé */ }
-document.body.className = MODE; HAUTEUR_BARRE = MODE === "tiger" ? 94 : 21;
+document.body.className = MODE; HAUTEUR_BARRE = MODE === "tiger" ? 82 : 21;
 var ICONES_T = {
   casier: '<image href="tiger/finder.png" width="32" height="32"/>',
   ordi: '<image href="tiger/disque.png" width="32" height="32"/>',
@@ -1913,7 +1922,7 @@ function construireDock() {
 /* Change de système : ferme les fenêtres (leurs icônes changent), range la liste des tâches, redessine. */
 function appliquerMode(m) {
   fenetres.slice().forEach(fermer);
-  MODE = m; ecrire(CLE_MODE, m); document.body.className = m; HAUTEUR_BARRE = m === "tiger" ? 94 : 21;
+  MODE = m; ecrire(CLE_MODE, m); document.body.className = m; HAUTEUR_BARRE = m === "tiger" ? 82 : 21;
   (m === "tiger" ? dockEl : barreEl).appendChild(barreTaches); fermerTaches();
   majIconesBarre(); construireDock(); rafraichirTout();
 }

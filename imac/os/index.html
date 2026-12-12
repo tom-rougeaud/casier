@@ -8,7 +8,7 @@
 <title>Casier iMac — Casier Pédagogique Numérique</title>
 <meta name="description" content="Casier Pédagogique Numérique, version iMac G3 : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
 <!--
-  Projet : Casier iMac (bureau « Platinum »)  ·  Version : 1.0.0  ·  Date : 12/12/2026
+  Projet : Casier iMac (bureau « Platinum »)  ·  Version : 1.1.0  ·  Date : 12/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Habillage rétro (gris platine, barre de menus en haut, menu « poire ») du Casier Pédagogique Numérique.
@@ -197,125 +197,235 @@ table.det td svg{vertical-align:middle;margin-right:5px}
 .curseur b{position:absolute;top:2px;width:12px;height:18px;margin-left:-6px;border:1px solid #0a3fb0;border-radius:3px;background:linear-gradient(#fff,#cfd8ef)}
 .curseur:focus-visible b{outline:2px solid #f90}
 #mixeur .btn{width:100%}
-/* ===== SECTION : Thème Mac OS 9 « Platinum » (iMac G3) ===== */
+/* ===== SECTION : Thème Mac OS 9 « Platinum » (mode Mac OS 9) ===== */
 :root{--pl:#dddddd;--pl2:#f2f2f2;--hilite:#4d4d99;--police:Charcoal,Chicago,Geneva,"Lucida Grande","Trebuchet MS",Verdana,sans-serif}
-html,body{font:12px var(--police);background:#d0dcf7 url(fond.webp) center/cover no-repeat}
-/* Reliefs platine : bords blancs en haut à gauche, gris en bas à droite */
-.relief{background:var(--pl);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8a8a8a}
-.creux{background:#fff;border:1px solid #6e6e6e;box-shadow:inset 1px 1px 0 #9a9a9a}
-.appuye{background:#b9b9b9;box-shadow:inset 1px 1px 0 #6e6e6e,inset -1px -1px 0 #f0f0f0}
-/* Boutons : rectangle arrondi à reflet, liseré noir */
-.btn{min-width:68px;min-height:22px;padding:2px 14px;border:1px solid #000;border-radius:6px;background:linear-gradient(#fdfdfd,#ececec 48%,#cfcfcf 52%,#dedede);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8c8c8c}
-.btn:is(:hover,.surv){box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8c8c8c}
-.btn:active{padding:2px 14px;background:linear-gradient(#a9a9a9,#c4c4c4);box-shadow:inset 1px 1px 0 #6a6a6a}
-.boutons .btn:first-child{box-shadow:0 0 0 1px #fff,0 0 0 3px #000,inset 1px 1px 0 #fff,inset -1px -1px 0 #8c8c8c}
-:focus-visible{outline:2px solid #4d4d99;outline-offset:-3px}
-/* Barre de menus (en haut, comme sur tous les Mac) */
-#barre{top:0;bottom:auto;height:21px;padding:0;gap:0;align-items:stretch;background:linear-gradient(#fdfdfd,#e6e6e6 55%,#d2d2d2);border-bottom:1px solid #000;box-shadow:0 1px 0 rgba(0,0,0,.25)}
-#barre .btn-demarrer{height:20px;padding:0 12px;border-radius:0;color:#000;font:normal 12px var(--police);background:none;box-shadow:none;gap:0}
-#barre .btn-demarrer.appuye{background:var(--hilite);color:#fff}
-#barre .btn-demarrer svg{display:block}
-#barre .btn-demarrer.appuye svg path{fill:#fff}
-.sep{display:none}
-#menus-globaux{display:flex;align-items:stretch}
-#menus-globaux .barre-menu{background:none;border:0;padding:0}
-#menus-globaux .menu-btn{min-height:20px;padding:0 10px;font:bold 12px var(--police)}
-#menus-globaux .menu-btn.ouvert,.menu-btn:is(:hover,.surv){background:var(--hilite);color:#fff}
-#menus-globaux .liste-menu{top:20px}
-#zone-notif{height:20px;padding:0 8px;gap:8px;display:flex;align-items:center;background:none;box-shadow:none;color:#000;margin-left:auto}
-#zone-notif .icone-son{width:20px;height:20px}
-.icone-son svg path{fill:#000;stroke:#000}
-#btn-app{display:flex;align-items:center;gap:6px;height:20px;padding:0 10px;border:0;border-left:1px solid #9a9a9a;background:none;font:bold 12px var(--police)}
-#btn-app.appuye{background:var(--hilite);color:#fff}
-#taches{position:fixed;top:21px;right:0;display:none;flex-direction:column;min-width:210px;padding:2px 0;background:#e8e8e8;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.4);z-index:100001;overflow:visible}
-#taches.ouvert{display:flex}
-#taches:empty::before{content:"Aucune fenêtre ouverte";padding:4px 14px;color:#777}
-.tache{width:auto;max-width:none;height:20px;border-radius:0;background:none;box-shadow:none;padding:0 14px;gap:6px}
-.tache:is(:hover,.surv){background:var(--hilite);color:#fff}
-.tache.appuye{font-weight:bold;background:none}
-/* Menus déroulants et menu « poire » */
-.liste-menu{padding:2px 0;background:#e8e8e8;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.4);min-width:200px}
-.liste-menu button,.mdem button{padding:2px 22px 2px 16px;min-height:18px}
-.liste-menu button:is(:hover,.surv){background:var(--hilite);color:#fff}
-.liste-menu hr{margin:2px 0;border:0;border-top:1px solid #999}
-#menu-demarrer{display:block;top:21px;bottom:auto;left:0;width:250px;padding:2px 0;background:#e8e8e8;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.4)}
-.xp-tete{display:none}
-.xp-cols{display:block}
-.xp-g,.xp-d{display:block;padding:0;background:none;border:0}
-.xp-g button,.xp-d button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;background:none;border:0;padding:2px 12px;font:12px var(--police);color:#000;min-height:22px}
-.xp-g button:is(:hover,.surv),.xp-d button:is(:hover,.surv),.xp-g .sous:focus-within>button{background:var(--hilite);color:#fff}
-.xp-g hr,.xp-d hr{margin:2px 0;border:0;border-top:1px solid #999}
-.xp-g .sous{position:relative}
-.xp-g .flyout{left:100%;top:-3px;bottom:auto;background:#e8e8e8;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.4);padding:2px 0}
-.xp-g .sous:is(:hover,.surv)>.flyout,.xp-g .sous:focus-within>.flyout{display:block}
-.xp-g .fleche{margin-left:auto}
-.xp-pied{display:block;height:auto;padding:0;background:none;border-top:1px solid #999}
-.xp-pied button{display:flex;width:100%;align-items:center;gap:8px;background:none;border:0;color:#000;padding:2px 12px;min-height:22px;border-radius:0}
-.xp-pied button:is(:hover,.surv){background:var(--hilite);color:#fff}
-/* Bureau : icônes alignées à droite, noms en noir */
-#bureau{top:21px;bottom:0}
-#bureau>.ico{color:#000;text-shadow:none}
-.ico{font-size:11px}
-.ico.sel svg,.vig.sel svg{filter:brightness(.7) contrast(1.1)}
-.ico.sel .lib,.vig.sel .lib{background:var(--hilite);color:#fff;outline:0}
-/* Fenêtres : cadre platine, barre de titre rayée, case de fermeture à gauche, zoom et enroulement à droite */
-.fenetre,.fenetre.relief{padding:0;background:var(--pl);border:1px solid #000;border-radius:0;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8a8a8a,2px 3px 0 rgba(0,0,0,.35)}
-.fenetre.max{left:0!important;top:21px!important;width:100%!important;height:calc(100% - 21px)!important}
-.titre{height:19px;margin:3px 4px 0;padding:0 3px;gap:5px;color:#000;font:bold 12px var(--police);text-shadow:none;border-radius:0;
+body.os9{font:12px var(--police);background:#d0dcf7 url(fond.webp) center/cover no-repeat}
+body.os9 .relief{background:var(--pl);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8a8a8a}
+body.os9 .creux{background:#fff;border:1px solid #6e6e6e;box-shadow:inset 1px 1px 0 #9a9a9a}
+body.os9 .appuye{background:#b9b9b9;box-shadow:inset 1px 1px 0 #6e6e6e,inset -1px -1px 0 #f0f0f0}
+body.os9 .btn{min-width:68px;min-height:22px;padding:2px 14px;border:1px solid #000;border-radius:6px;background:linear-gradient(#fdfdfd,#ececec 48%,#cfcfcf 52%,#dedede);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8c8c8c}
+body.os9 .btn:is(:hover,.surv){box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8c8c8c}
+body.os9 .btn:active{padding:2px 14px;background:linear-gradient(#a9a9a9,#c4c4c4);box-shadow:inset 1px 1px 0 #6a6a6a}
+body.os9 .boutons .btn:first-child{box-shadow:0 0 0 1px #fff,0 0 0 3px #000,inset 1px 1px 0 #fff,inset -1px -1px 0 #8c8c8c}
+body.os9 :focus-visible{outline:2px solid #4d4d99;outline-offset:-3px}
+body.os9 #barre{top:0;bottom:auto;height:21px;padding:0;gap:0;align-items:stretch;background:linear-gradient(#fdfdfd,#e6e6e6 55%,#d2d2d2);border-bottom:1px solid #000;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+body.os9 #barre .btn-demarrer{height:20px;padding:0 12px;border-radius:0;color:#000;font:normal 12px var(--police);background:none;box-shadow:none;gap:0}
+body.os9 #barre .btn-demarrer.appuye{background:var(--hilite);color:#fff}
+body.os9 #barre .btn-demarrer svg{display:block}
+body.os9 #barre .btn-demarrer.appuye svg path{fill:#fff}
+body.os9 .sep{display:none}
+body.os9 #menus-globaux{display:flex;align-items:stretch}
+body.os9 #menus-globaux .barre-menu{background:none;border:0;padding:0}
+body.os9 #menus-globaux .menu-btn{min-height:20px;padding:0 10px;font:bold 12px var(--police)}
+body.os9 #menus-globaux .menu-btn.ouvert,body.os9 .menu-btn:is(:hover,.surv){background:var(--hilite);color:#fff}
+body.os9 #menus-globaux .liste-menu{top:20px}
+body.os9 #zone-notif{height:20px;padding:0 8px;gap:8px;display:flex;align-items:center;background:none;box-shadow:none;color:#000;margin-left:auto}
+body.os9 #zone-notif .icone-son{width:20px;height:20px}
+body.os9 .icone-son svg path{fill:#000;stroke:#000}
+body.os9 #btn-app{display:flex;align-items:center;gap:6px;height:20px;padding:0 10px;border:0;border-left:1px solid #9a9a9a;background:none;font:bold 12px var(--police)}
+body.os9 #btn-app.appuye{background:var(--hilite);color:#fff}
+body.os9 #taches{position:fixed;top:21px;right:0;display:none;flex-direction:column;min-width:210px;padding:2px 0;background:#e8e8e8;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.4);z-index:100001;overflow:visible}
+body.os9 #taches.ouvert{display:flex}
+body.os9 #taches:empty::before{content:"Aucune fenêtre ouverte";padding:4px 14px;color:#777}
+body.os9 .tache{width:auto;max-width:none;height:20px;border-radius:0;background:none;box-shadow:none;padding:0 14px;gap:6px}
+body.os9 .tache:is(:hover,.surv){background:var(--hilite);color:#fff}
+body.os9 .tache.appuye{font-weight:bold;background:none}
+body.os9 .liste-menu{padding:2px 0;background:#e8e8e8;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.4);min-width:200px}
+body.os9 .liste-menu button,body.os9 .mdem button{padding:2px 22px 2px 16px;min-height:18px}
+body.os9 .liste-menu button:is(:hover,.surv){background:var(--hilite);color:#fff}
+body.os9 .liste-menu hr{margin:2px 0;border:0;border-top:1px solid #999}
+body.os9 #menu-demarrer{display:block;top:21px;bottom:auto;left:0;width:250px;padding:2px 0;background:#e8e8e8;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.4)}
+body.os9 .xp-tete{display:none}
+body.os9 .xp-cols{display:block}
+body.os9 .xp-g,body.os9 .xp-d{display:block;padding:0;background:none;border:0}
+body.os9 .xp-g button,body.os9 .xp-d button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;background:none;border:0;padding:2px 12px;font:12px var(--police);color:#000;min-height:22px}
+body.os9 .xp-g button:is(:hover,.surv),body.os9 .xp-d button:is(:hover,.surv),body.os9 .xp-g .sous:focus-within>button{background:var(--hilite);color:#fff}
+body.os9 .xp-g hr,body.os9 .xp-d hr{margin:2px 0;border:0;border-top:1px solid #999}
+body.os9 .xp-g .sous{position:relative}
+body.os9 .xp-g .flyout{left:100%;top:-3px;bottom:auto;background:#e8e8e8;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.4);padding:2px 0}
+body.os9 .xp-g .sous:is(:hover,.surv)>.flyout,body.os9 .xp-g .sous:focus-within>.flyout{display:block}
+body.os9 .xp-g .fleche{margin-left:auto}
+body.os9 .xp-pied{display:block;height:auto;padding:0;background:none;border-top:1px solid #999}
+body.os9 .xp-pied button{display:flex;width:100%;align-items:center;gap:8px;background:none;border:0;color:#000;padding:2px 12px;min-height:22px;border-radius:0}
+body.os9 .xp-pied button:is(:hover,.surv){background:var(--hilite);color:#fff}
+body.os9 #bureau{top:21px;bottom:0}
+body.os9 #bureau>.ico{color:#000;text-shadow:none}
+body.os9 .ico{font-size:11px}
+body.os9 .ico.sel svg,body.os9 .vig.sel svg{filter:brightness(.7) contrast(1.1)}
+body.os9 .ico.sel .lib,body.os9 .vig.sel .lib{background:var(--hilite);color:#fff;outline:0}
+body.os9 .fenetre,body.os9 .fenetre.relief{padding:0;background:var(--pl);border:1px solid #000;border-radius:0;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8a8a8a,2px 3px 0 rgba(0,0,0,.35)}
+body.os9 .fenetre.max{left:0!important;top:21px!important;width:100%!important;height:calc(100% - 21px)!important}
+body.os9 .titre{height:19px;margin:3px 4px 0;padding:0 3px;gap:5px;color:#000;font:bold 12px var(--police);text-shadow:none;border-radius:0;
   background:repeating-linear-gradient(#fff 0 1px,#a5a5a5 1px 2px);border-bottom:1px solid #6e6e6e}
-.fenetre.inactive .titre{background:var(--pl);border-bottom-color:#b0b0b0;color:#7a7a7a}
-.fenetre.inactive .titre .bt{visibility:hidden}
-.titre .txt{order:1;flex:0 1 auto;margin-right:auto;padding:0 8px;background:var(--pl);text-align:center}
-.titre>span:first-child{order:0;margin-left:auto}
-.titre .bt{position:relative;width:13px;height:13px;margin:0;padding:0;border:1px solid #000;border-radius:0;font-size:0;color:transparent;background:linear-gradient(135deg,#fff,#b9b9b9);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #7a7a7a;align-self:center}
-.titre .bt.fermer{order:-1;margin:0}
-.titre .bt.fermer:active::before{content:"";position:absolute;inset:2px;background:linear-gradient(45deg,transparent 45%,#000 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#000 45% 55%,transparent 55%)}
-.titre .bt[aria-label="Réduire"]{order:3}
-.titre .bt:not(.fermer):not([aria-label="Réduire"]){order:2}
-.titre .bt[aria-label="Réduire"]::before{content:"";position:absolute;left:2px;right:2px;top:5px;height:1px;background:#000}
-.titre .bt:not(.fermer):not([aria-label="Réduire"])::before{content:"";position:absolute;left:2px;top:2px;width:5px;height:5px;border:1px solid #000;background:#eee}
-.corps{margin:0 4px 4px;margin-top:3px;background:#fff;border:1px solid #6e6e6e;box-shadow:inset 1px 1px 0 #9a9a9a}
-.fenetre:has(.boite) .corps{background:var(--pl);border-color:transparent;box-shadow:none}
-.boite{padding:12px}
-.poignee{right:1px;bottom:1px;width:15px;height:15px;background:linear-gradient(135deg,transparent 0 55%,#777 55% 60%,transparent 60% 70%,#777 70% 75%,transparent 75% 85%,#777 85% 90%,transparent 90%)}
-.barre-menu{background:var(--pl2);border-bottom:1px solid #9a9a9a;padding:0}
-.menu-btn{padding:2px 9px;min-height:19px}
-.adresse,.statut{background:var(--pl2)}
-.adresse .champ{border:1px solid #6e6e6e;background:#fff}
-.onglet{border:1px solid #6e6e6e;border-radius:3px 3px 0 0;background:#d6d6d6;box-shadow:none}
-.onglet[aria-selected=true]{background:#fff;border-bottom-color:#fff}
-.panneau{background:#fff;border:1px solid #6e6e6e;box-shadow:none}
-table.det tr.sel td{background:var(--hilite);color:#fff}
-.puce{border-radius:9px;background:#fff;border:1px solid #6e6e6e}
-.vue-liste .ico svg{width:16px;height:16px}
-/* Barres de défilement platine */
-::-webkit-scrollbar{width:16px;height:16px;background:#e4e4e4}
-::-webkit-scrollbar-track{background:repeating-conic-gradient(#d8d8d8 0 25%,#f2f2f2 0 50%) 0 0/2px 2px;border:1px solid #888}
-::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#fff,#cfcfcf);border:1px solid #000;box-shadow:inset 1px 1px 0 #fff}
-::-webkit-scrollbar-button{background:linear-gradient(#fff,#cfcfcf);border:1px solid #000;width:16px;height:16px}
-/* Volume : curseurs platine */
-#mixeur{background:var(--pl);border:1px solid #000;border-radius:0;box-shadow:2px 3px 0 rgba(0,0,0,.4);top:auto}
-#mixeur h3{color:#000}
-.curseur::before{border:1px solid #000;background:#fff;border-radius:0}
-.curseur i{background:var(--hilite);border-radius:0}
-.curseur b{border:1px solid #000;border-radius:0;background:linear-gradient(#fff,#bcbcbc)}
-/* Écrans de démarrage et d’arrêt */
+body.os9 .fenetre.inactive .titre{background:var(--pl);border-bottom-color:#b0b0b0;color:#7a7a7a}
+body.os9 .fenetre.inactive .titre .bt{visibility:hidden}
+body.os9 .titre .txt{order:1;flex:0 1 auto;margin-right:auto;padding:0 8px;background:var(--pl);text-align:center}
+body.os9 .titre>span:first-child{order:0;margin-left:auto}
+body.os9 .titre .bt{position:relative;width:13px;height:13px;margin:0;padding:0;border:1px solid #000;border-radius:0;font-size:0;color:transparent;background:linear-gradient(135deg,#fff,#b9b9b9);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #7a7a7a;align-self:center}
+body.os9 .titre .bt.fermer{order:-1;margin:0}
+body.os9 .titre .bt.fermer:active::before{content:"";position:absolute;inset:2px;background:linear-gradient(45deg,transparent 45%,#000 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#000 45% 55%,transparent 55%)}
+body.os9 .titre .bt[aria-label="Réduire"]{order:3}
+body.os9 .titre .bt:not(.fermer):not([aria-label="Réduire"]){order:2}
+body.os9 .titre .bt[aria-label="Réduire"]::before{content:"";position:absolute;left:2px;right:2px;top:5px;height:1px;background:#000}
+body.os9 .titre .bt:not(.fermer):not([aria-label="Réduire"])::before{content:"";position:absolute;left:2px;top:2px;width:5px;height:5px;border:1px solid #000;background:#eee}
+body.os9 .corps{margin:0 4px 4px;margin-top:3px;background:#fff;border:1px solid #6e6e6e;box-shadow:inset 1px 1px 0 #9a9a9a}
+body.os9 .fenetre:has(.boite) .corps{background:var(--pl);border-color:transparent;box-shadow:none}
+body.os9 .boite{padding:12px}
+body.os9 .poignee{right:1px;bottom:1px;width:15px;height:15px;background:linear-gradient(135deg,transparent 0 55%,#777 55% 60%,transparent 60% 70%,#777 70% 75%,transparent 75% 85%,#777 85% 90%,transparent 90%)}
+body.os9 .barre-menu{background:var(--pl2);border-bottom:1px solid #9a9a9a;padding:0}
+body.os9 .menu-btn{padding:2px 9px;min-height:19px}
+body.os9 .adresse,body.os9 .statut{background:var(--pl2)}
+body.os9 .adresse .champ{border:1px solid #6e6e6e;background:#fff}
+body.os9 .onglet{border:1px solid #6e6e6e;border-radius:3px 3px 0 0;background:#d6d6d6;box-shadow:none}
+body.os9 .onglet[aria-selected=true]{background:#fff;border-bottom-color:#fff}
+body.os9 .panneau{background:#fff;border:1px solid #6e6e6e;box-shadow:none}
+body.os9 table.det tr.sel td{background:var(--hilite);color:#fff}
+body.os9 .puce{border-radius:9px;background:#fff;border:1px solid #6e6e6e}
+body.os9 .vue-liste .ico svg{width:16px;height:16px}
+body.os9 ::-webkit-scrollbar{width:16px;height:16px;background:#e4e4e4}
+body.os9 ::-webkit-scrollbar-track{background:repeating-conic-gradient(#d8d8d8 0 25%,#f2f2f2 0 50%) 0 0/2px 2px;border:1px solid #888}
+body.os9 ::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#fff,#cfcfcf);border:1px solid #000;box-shadow:inset 1px 1px 0 #fff}
+body.os9 ::-webkit-scrollbar-button{background:linear-gradient(#fff,#cfcfcf);border:1px solid #000;width:16px;height:16px}
+body.os9 #mixeur{background:var(--pl);border:1px solid #000;border-radius:0;box-shadow:2px 3px 0 rgba(0,0,0,.4);top:auto}
+body.os9 #mixeur h3{color:#000}
+body.os9 .curseur::before{border:1px solid #000;background:#fff;border-radius:0}
+body.os9 .curseur i{background:var(--hilite);border-radius:0}
+body.os9 .curseur b{border:1px solid #000;border-radius:0;background:linear-gradient(#fff,#bcbcbc)}
 #intro{position:fixed;inset:0;z-index:300000;background:#000;display:flex;align-items:center;justify-content:center}
 #intro-marche{width:92px;height:92px;border-radius:50%;border:3px solid #cfd8e6;background:transparent;color:#cfd8e6;cursor:pointer;display:flex;align-items:center;justify-content:center;animation:ipulse 2.4s ease-in-out infinite}
 #intro-marche:focus-visible{outline:3px solid #cfd8e6;outline-offset:4px}
 @keyframes ipulse{0%,100%{opacity:.55}50%{opacity:1}}
-#demarrage{background:#c4c4c4;color:#000;font:12px var(--police);gap:18px}
-#demarrage .ph-mac,#demarrage .ph-bienvenue{display:none}
-#demarrage.ph1 .ph-mac{display:flex;flex-direction:column;align-items:center;gap:14px}
-#demarrage.ph2 .ph-bienvenue{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(80%,420px);padding:16px 22px;background:var(--pl);border:1px solid #000;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8a8a8a,2px 3px 0 rgba(0,0,0,.35)}
-#demarrage .dem-titre{font:bold 16px var(--police)}
-.prog{width:100%;height:14px;background:#fff;border:1px solid #000;padding:1px}
-.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#4d4d99 0 8px,transparent 8px 10px)}
-#dem-ext{display:flex;gap:8px;justify-content:center;min-height:30px}
+body.os9 #demarrage{background:#c4c4c4;color:#000;font:12px var(--police);gap:18px}
+body.os9 #demarrage .ph-mac,body.os9 #demarrage .ph-bienvenue{display:none}
+body.os9 #demarrage.ph1 .ph-mac{display:flex;flex-direction:column;align-items:center;gap:14px}
+body.os9 #demarrage.ph2 .ph-bienvenue{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(80%,420px);padding:16px 22px;background:var(--pl);border:1px solid #000;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8a8a8a,2px 3px 0 rgba(0,0,0,.35)}
+body.os9 #demarrage .dem-titre{font:bold 16px var(--police)}
+body.os9 .prog{width:100%;height:14px;background:#fff;border:1px solid #000;padding:1px}
+body.os9 .prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#4d4d99 0 8px,transparent 8px 10px)}
+body.os9 #dem-ext{display:flex;gap:8px;justify-content:center;min-height:30px}
 #arret{background:#000;color:#000}
 #arret>div{font:12px var(--police);color:#9a9a9a}
 #arret small{display:block;margin-top:8px;color:#6a6a6a}
+/* ===== SECTION : Thème macOS X 10.4 « Tiger » (Aqua) — mode par défaut ===== */
+body.tiger{--police:"Lucida Grande","Lucida Sans Unicode",Geneva,Verdana,sans-serif;--bleusel:#3875d7;font:12px var(--police);
+  background:radial-gradient(ellipse 70% 50% at 25% 20%,rgba(255,255,255,.55),transparent 70%),radial-gradient(ellipse 60% 40% at 80% 85%,rgba(120,170,255,.55),transparent 70%),linear-gradient(160deg,#8fb6ee,#4f86d9 55%,#2f64bd)}
+body.tiger .relief{background:#ececec;box-shadow:none}
+body.tiger .creux{background:#fff;border:1px solid #9a9a9a;box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+body.tiger .appuye{background:#c8d6ee;box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
+/* Boutons Aqua : gélule brillante ; le premier bouton d’une boîte est le bouton bleu « par défaut » */
+body.tiger .btn{min-width:72px;min-height:22px;padding:2px 14px;border:1px solid #7f7f7f;border-radius:12px;color:#000;background:linear-gradient(#fdfdfd,#e8e8e8 50%,#d4d4d4 52%,#ececec);box-shadow:0 1px 1px rgba(0,0,0,.25),inset 0 1px 0 #fff}
+body.tiger .btn:active{background:linear-gradient(#9a9a9a,#c2c2c2);padding:2px 14px;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+body.tiger .boutons .btn:first-child{border-color:#2f5fa5;background:linear-gradient(#d6e9fc,#8dbcf2 48%,#4f95e6 52%,#8fc2f6);box-shadow:0 1px 2px rgba(0,40,120,.4),inset 0 1px 0 rgba(255,255,255,.8)}
+body.tiger :focus-visible{outline:3px solid rgba(80,150,255,.65);outline-offset:0}
+/* Barre de menus */
+body.tiger #barre{top:0;bottom:auto;height:22px;padding:0;gap:0;align-items:stretch;background:linear-gradient(#fbfbfb,#e9e9e9 50%,#dcdcdc);border-bottom:1px solid #8e8e8e;box-shadow:0 1px 3px rgba(0,0,0,.25);z-index:100000}
+body.tiger #barre .btn-demarrer{height:21px;width:34px;padding:0;justify-content:center;border-radius:0;background:none;box-shadow:none;color:#000}
+body.tiger #barre .btn-demarrer.appuye{background:var(--bleusel)}
+body.tiger #barre .btn-demarrer.appuye svg{filter:brightness(2.2)}
+body.tiger .sep{display:none}
+body.tiger #menus-globaux{display:flex;align-items:stretch}
+body.tiger #menus-globaux .barre-menu{background:none;border:0;padding:0}
+body.tiger #menus-globaux .menu-btn{min-height:21px;padding:0 10px;font:13px var(--police);color:#000;border-radius:0}
+body.tiger #menus-globaux .menu-btn:first-child{font-weight:bold}
+body.tiger .menu-btn:is(:hover,.ouvert,.surv){background:var(--bleusel);color:#fff}
+body.tiger #menus-globaux .liste-menu{top:21px}
+body.tiger .liste-menu,body.tiger #menu-demarrer,body.tiger .ctx,body.tiger .xp-g .flyout{background:rgba(246,246,246,.97);border:1px solid #a0a0a0;border-top:0;border-radius:0 0 6px 6px;box-shadow:0 5px 14px rgba(0,0,0,.4);padding:4px 0;min-width:190px}
+body.tiger .xp-g .flyout{border-top:1px solid #a0a0a0;border-radius:6px}
+body.tiger .liste-menu button,body.tiger .ctx button,body.tiger .xp-g button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;background:none;border:0;padding:2px 22px 2px 16px;min-height:19px;font:13px var(--police);color:#000}
+body.tiger .liste-menu button:is(:hover,.surv),body.tiger .ctx button:is(:hover,.surv),body.tiger .ctx button:focus,body.tiger .xp-g button:is(:hover,.surv),body.tiger .xp-g .sous:focus-within>button{background:linear-gradient(#5a98f0,#2e6fd6);color:#fff}
+body.tiger .liste-menu hr,body.tiger .ctx hr,body.tiger .xp-g hr{margin:4px 0;border:0;border-top:1px solid #d0d0d0}
+body.tiger #menu-demarrer{display:block;position:fixed;top:22px;bottom:auto;left:0;width:260px}
+body.tiger .xp-g .sous{position:relative}
+body.tiger .xp-g .flyout{left:100%;top:-5px;bottom:auto}
+body.tiger .xp-g .sous:is(:hover,.surv)>.flyout,body.tiger .xp-g .sous:focus-within>.flyout{display:block}
+body.tiger .xp-g .fleche{margin-left:auto}
+body.tiger #zone-notif{height:21px;padding:0 10px;gap:8px;display:flex;align-items:center;background:none;border:0;box-shadow:none;color:#000;margin-left:auto}
+body.tiger #zone-notif .icone-son{width:22px;height:20px}
+body.tiger #zone-notif #horloge{font-size:13px}
+body.tiger .icone-son:hover,body.tiger .icone-son.ouvert{background:rgba(0,0,0,.12)}
+body.tiger .icone-son svg path{fill:#222;stroke:#222}
+body.tiger #btn-app{display:none}
+/* Bureau, icônes à droite */
+body.tiger #bureau{top:22px;bottom:0}
+body.tiger #icones{bottom:78px}
+body.tiger #icones>.ico,body.tiger #bureau>.ico{color:#000;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+body.tiger .ico{font-size:11px}
+body.tiger .ico.sel .lib,body.tiger .vig.sel .lib{background:var(--bleusel);color:#fff;outline:0;border-radius:9px;text-shadow:none;padding:1px 7px}
+body.tiger .ico svg{filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+body.tiger .ico svg[width="16"],body.tiger .tache svg{filter:none}
+/* Fenêtres Aqua : barre de titre rayée, trois boutons colorés à gauche */
+body.tiger .fenetre,body.tiger .fenetre.relief{padding:0;background:#fff;border:1px solid #7d7d7d;border-radius:6px 6px 3px 3px;box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.15)}
+body.tiger .fenetre.max{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0}
+body.tiger .titre{height:22px;margin:0;padding:0 8px;gap:7px;color:#222;font:bold 13px var(--police);text-shadow:0 1px 0 rgba(255,255,255,.8);border-radius:5px 5px 0 0;
+  background:repeating-linear-gradient(#f4f4f4 0 1px,#e3e3e3 1px 2px);border-bottom:1px solid #a8a8a8;box-shadow:inset 0 1px 0 #fff}
+body.tiger .fenetre.inactive .titre{color:#8a8a8a;background:repeating-linear-gradient(#f6f6f6 0 1px,#ececec 1px 2px)}
+body.tiger .titre>span:first-child{order:3}
+body.tiger .titre .txt{order:4;flex:1;text-align:center;margin-right:44px}
+body.tiger .titre .bt{position:relative;width:13px;height:13px;margin:0;padding:0;border-radius:50%;font-size:0;color:transparent;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 1px 0 rgba(255,255,255,.5);align-self:center;text-shadow:none}
+body.tiger .titre .bt.fermer{order:0;border:1px solid #b2342b;background:radial-gradient(circle at 50% 25%,#ffb3a8,#e8493c 65%,#d03226)}
+body.tiger .titre .bt[aria-label="Réduire"]{order:1;border:1px solid #b17f12;background:radial-gradient(circle at 50% 25%,#ffe7a0,#f4b92f 65%,#dd9c0c)}
+body.tiger .titre .bt:not(.fermer):not([aria-label="Réduire"]){order:2;border:1px solid #2b8a28;background:radial-gradient(circle at 50% 25%,#bff0a8,#52c344 65%,#2f9d2a)}
+body.tiger .fenetre.inactive .titre .bt{background:#d2d2d2;border-color:#aaa}
+body.tiger .titre:hover .bt::before{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold 10px/1 var(--police);color:rgba(60,0,0,.75)}
+body.tiger .titre:hover .bt.fermer::before{content:"×"}
+body.tiger .titre:hover .bt[aria-label="Réduire"]::before{content:"–"}
+body.tiger .titre:hover .bt:not(.fermer):not([aria-label="Réduire"])::before{content:"+"}
+body.tiger .corps{margin:0;background:#fff;border:0}
+body.tiger .fenetre:has(.boite) .corps{background:#ececec}
+body.tiger .fenetre:has(.boite){background:#ececec}
+body.tiger .boite{padding:16px}
+body.tiger .poignee{right:2px;bottom:2px;width:14px;height:14px;background:linear-gradient(135deg,transparent 0 50%,#888 50% 56%,transparent 56% 68%,#888 68% 74%,transparent 74% 86%,#888 86% 92%,transparent 92%)}
+body.tiger .barre-menu{background:linear-gradient(#f7f7f7,#e6e6e6);border-bottom:1px solid #b5b5b5;padding:0}
+body.tiger .menu-btn{padding:2px 9px;min-height:19px}
+body.tiger .adresse,body.tiger .statut,body.tiger .outils{background:linear-gradient(#f2f2f2,#e2e2e2)}
+body.tiger .adresse .champ{border:1px solid #9a9a9a;border-radius:3px;background:#fff}
+body.tiger .statut{border-top:1px solid #b5b5b5}
+body.tiger .onglet{border:1px solid #9a9a9a;border-radius:4px 4px 0 0;background:linear-gradient(#f6f6f6,#dcdcdc);box-shadow:none}
+body.tiger .onglet[aria-selected=true]{background:#fff;border-bottom-color:#fff}
+body.tiger .panneau{background:#fff;border:1px solid #9a9a9a;border-radius:0 4px 4px 4px;box-shadow:none}
+body.tiger table.det tr.sel td{background:var(--bleusel);color:#fff}
+body.tiger .puce{border-radius:10px;background:linear-gradient(#fff,#e6e6e6);border:1px solid #a8a8a8}
+body.tiger .vue-liste .ico svg{width:18px;height:18px}
+body.tiger .arbre{background:#dfe5ee}
+body.tiger .arbre button.sel{background:var(--bleusel);color:#fff;border-radius:3px}
+body.tiger .cible{outline-color:var(--bleusel)}
+body.tiger ::-webkit-scrollbar{width:15px;height:15px;background:#f0f0f0}
+body.tiger ::-webkit-scrollbar-track{background:linear-gradient(90deg,#e4e8ee,#f8f8f8);border-left:1px solid #cfcfcf}
+body.tiger ::-webkit-scrollbar-thumb{border-radius:8px;border:1px solid #6d8ab8;background:linear-gradient(90deg,#c4d8f4,#8fb3e6 50%,#a9c6ee)}
+body.tiger ::-webkit-scrollbar-button{display:none}
+/* Mélangeur de volume */
+body.tiger #mixeur{background:rgba(240,240,240,.97);border:1px solid #8a8a8a;border-radius:0 0 8px 8px;box-shadow:0 6px 16px rgba(0,0,0,.4);top:auto}
+body.tiger #mixeur h3{color:#222}
+body.tiger .curseur::before{border:1px solid #8a8a8a;background:#fff;border-radius:3px}
+body.tiger .curseur i{background:linear-gradient(#8fbcf5,#3d83e0);border-radius:3px}
+body.tiger .curseur b{border:1px solid #707070;border-radius:50%;width:16px;height:16px;margin-left:-8px;top:3px;background:radial-gradient(circle at 40% 30%,#fff,#c6c6c6)}
+/* Le Dock : fixes (raccourcis) + fenêtres ouvertes */
+#dock{display:none}
+body.tiger #dock{display:flex;align-items:flex-end;gap:4px;position:fixed;left:50%;bottom:4px;transform:translateX(-50%);max-width:98vw;padding:5px 12px 6px;border-radius:12px 12px 4px 4px;z-index:99990;
+  background:linear-gradient(rgba(255,255,255,.55),rgba(220,230,245,.45));border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+body.tiger #dock-fixe,body.tiger #dock #taches{display:flex;align-items:flex-end;gap:4px;position:static;padding:0;background:none;border:0;box-shadow:none;min-width:0;flex-direction:row}
+body.tiger #dock #taches:empty::before{content:none}
+body.tiger .dock-sep{width:1px;align-self:stretch;margin:4px 3px;background:rgba(0,0,0,.28)}
+body.tiger #dock #taches:empty+*{display:none}
+body.tiger .dk,body.tiger #dock .tache{position:relative;width:52px;height:52px;max-width:none;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;transition:transform .12s;transform-origin:50% 100%}
+body.tiger .dk svg,body.tiger #dock .tache svg{width:48px;height:48px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+body.tiger #dock .tache span{display:none}
+body.tiger .dk:hover,body.tiger #dock .tache:hover{transform:scale(1.55) translateY(-2px);z-index:3}
+body.tiger #dock .tache.appuye::after{content:"";position:absolute;bottom:-5px;left:50%;margin-left:-2px;width:4px;height:4px;border-radius:50%;background:#222}
+body.tiger #dock .tache:not(.appuye)::after{content:"";position:absolute;bottom:-5px;left:50%;margin-left:-2px;width:4px;height:4px;border-radius:50%;background:#222}
+body.tiger .dk::before,body.tiger #dock .tache::before{content:attr(data-nom);position:absolute;bottom:100%;left:50%;transform:translateX(-50%) scale(.65);margin-bottom:10px;padding:2px 9px;border-radius:9px;background:rgba(40,40,40,.85);color:#fff;font:12px var(--police);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .1s}
+body.tiger .dk:hover::before,body.tiger #dock .tache:hover::before{opacity:1}
+/* Démarrage Tiger : écran gris, poire grise, roue qui tourne */
+body.tiger .ph-mac,body.tiger .ph-bienvenue{display:none}
+.ph-tiger{display:none}
+body.tiger #demarrage .ph-tiger{display:flex;flex-direction:column;align-items:center;gap:34px}
+body.tiger #demarrage{background:#c9c9c9}
+.roue{width:26px;height:26px;border-radius:50%;border:3px solid #8a8a8a;border-top-color:#444;animation:roue .9s linear infinite}
+@keyframes roue{to{transform:rotate(360deg)}}
+body.tiger #arret{background:#000}
+@media (prefers-reduced-motion:reduce){.roue{animation:none}}
 
+body.os9 #menus-globaux .mb:first-child{display:none}
 </style>
 </head>
 <body>
@@ -327,6 +437,7 @@ table.det tr.sel td{background:var(--hilite);color:#fff}
   <button id="btn-app" type="button" aria-haspopup="true" aria-expanded="false" title="Fenêtres ouvertes"><span id="ico-app"></span><span>Casier</span><span aria-hidden="true">▾</span></button>
   <div id="taches"></div>
 </div>
+<div id="dock" aria-label="Dock"><div id="dock-fixe"></div><span class="dock-sep"></span></div>
 <div id="menu-demarrer" hidden></div>
 <div id="mixeur" role="dialog" aria-label="Volume" hidden></div>
 
@@ -334,6 +445,7 @@ table.det tr.sel td{background:var(--hilite);color:#fff}
 <div id="intro"><button id="intro-marche" type="button" aria-label="Allumer l’iMac" title="Allumer"><svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true"><path d="M16 5v10M9.5 9a9.5 9.5 0 1 0 13 0" fill="none" stroke="#cfd8e6" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
 <!-- Démarrage : 1) écran gris avec le petit Mac souriant, 2) fenêtre « Bienvenue » avec barre de progression -->
 <div id="demarrage" role="status" tabindex="0" hidden>
+  <div class="ph-tiger"><svg viewBox="0 0 32 32" width="72" height="72" aria-hidden="true"><path d="M16 8c-3 0-5 3-5 6 0 2-2 4-3 7-2 5 2 9 8 9s10-4 8-9c-1-3-3-5-3-7 0-3-2-6-5-6z" fill="#555"/><path d="M16 8c0-3 1-5 3-6" stroke="#555" stroke-width="1.8" fill="none"/><path d="M17 5c2-3 6-3 7-2-1 2-4 4-7 2z" fill="#555"/></svg><div class="roue"></div></div>
   <div class="ph-mac">
     <svg viewBox="0 0 64 72" width="64" height="72" aria-hidden="true"><rect x="8" y="2" width="48" height="52" rx="6" fill="#e6e6e6" stroke="#000" stroke-width="2.5"/><rect x="14" y="8" width="36" height="32" rx="3" fill="#bfd3c4" stroke="#000" stroke-width="2.5"/><path d="M23 18v6M41 18v6M32 22v8h-3" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M22 33q10 8 20 0" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="22" y="46" width="20" height="3" fill="#000"/><rect x="4" y="56" width="56" height="12" rx="3" fill="#cfcfcf" stroke="#000" stroke-width="2.5"/></svg>
   </div>
@@ -454,7 +566,38 @@ var ICONES = {
   petit: '<image href="icones/30.png" width="32" height="32" style="image-rendering:pixelated"/>',
 };
 /* Code SVG d’une icône à la taille voulue (contenu statique, jamais de texte saisi). */
+/* Mode d’affichage : « tiger » (macOS X 10.4, par défaut) ou « os9 » (Mac OS 9 Platinum). */
+var CLE_MODE = "casierimac_v1_mode";
+var MODE = lire(CLE_MODE) === "os9" ? "os9" : "tiger";
+document.body.className = MODE;
+var ICONES_T = {
+  casier: '<image href="tiger/finder.png" width="32" height="32"/>',
+  ordi: '<image href="tiger/disque.png" width="32" height="32"/>',
+  dossier: '<image href="tiger/folder.png" width="32" height="32"/>',
+  corbeille: '<image href="tiger/trash.png" width="32" height="32"/>',
+  outil: '<image href="tiger/automator.png" width="32" height="32"/>',
+  livre: '<image href="tiger/textedit.png" width="32" height="32"/>',
+  galerie: '<image href="tiger/preview.png" width="32" height="32"/>',
+  reglages: '<image href="tiger/prefs.png" width="32" height="32"/>',
+  musique: '<image href="tiger/itunes.png" width="32" height="32"/>',
+  petit: '<image href="tiger/folder.png" width="32" height="32"/>',
+  jeu: '<defs><linearGradient id="tgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8d0fa"/><stop offset=".5" stop-color="#4a8fe2"/><stop offset=".52" stop-color="#2468c8"/><stop offset="1" stop-color="#6aaaf0"/></linearGradient></defs><rect x="2" y="8" width="28" height="17" rx="8" fill="url(#tgb)" stroke="#1f4f96"/><path d="M9 12v8M5 16h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="22" cy="14" r="2.3" fill="#fff"/><circle cx="25.5" cy="18" r="2.3" fill="#fff"/><ellipse cx="16" cy="11" rx="11" ry="3" fill="#fff" opacity=".35"/>',
+  liste: '<defs><linearGradient id="tgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".5" stop-color="#bdbdbd"/><stop offset=".52" stop-color="#9a9a9a"/><stop offset="1" stop-color="#d8d8d8"/></linearGradient></defs><rect x="5" y="4" width="22" height="26" rx="3" fill="url(#tgg)" stroke="#6a6a6a"/><rect x="8" y="8" width="16" height="19" fill="#fff" stroke="#9a9a9a"/><rect x="11" y="2" width="10" height="5" rx="2" fill="#c8c8c8" stroke="#6a6a6a"/><path d="M10 13l2 2 3-4M10 20l2 2 3-4M18 13h4M18 20h4" stroke="#2fa02a" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  duel: '<defs><linearGradient id="tgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8d0fa"/><stop offset=".5" stop-color="#4a8fe2"/><stop offset=".52" stop-color="#2468c8"/><stop offset="1" stop-color="#6aaaf0"/></linearGradient></defs><defs><linearGradient id="tgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb0a4"/><stop offset=".5" stop-color="#e8493c"/><stop offset=".52" stop-color="#d03226"/><stop offset="1" stop-color="#ff8a7a"/></linearGradient></defs><circle cx="11" cy="16" r="9" fill="url(#tgb)" stroke="#1f4f96"/><circle cx="21" cy="16" r="9" fill="url(#tgr)" stroke="#a02820" opacity=".92"/><text x="16" y="20" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff" font-family="Arial,sans-serif">VS</text>',
+  demineur: '<defs><linearGradient id="tgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".5" stop-color="#bdbdbd"/><stop offset=".52" stop-color="#9a9a9a"/><stop offset="1" stop-color="#d8d8d8"/></linearGradient></defs><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l3.5 3.5M22.5 22.5L26 26M26 6l-3.5 3.5M9.5 22.5L6 26" stroke="#444" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="9" fill="url(#tgg)" stroke="#333"/><circle cx="13" cy="13" r="3" fill="#fff" opacity=".7"/><circle cx="19" cy="19" r="2" fill="#e8493c"/>',
+  loupe: '<defs><linearGradient id="tgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8d0fa"/><stop offset=".5" stop-color="#4a8fe2"/><stop offset=".52" stop-color="#2468c8"/><stop offset="1" stop-color="#6aaaf0"/></linearGradient></defs><path d="M19 19l9 9" stroke="#4a4a4a" stroke-width="4.5" stroke-linecap="round"/><circle cx="13" cy="13" r="9" fill="#e6f2ff" stroke="#8a8a8a" stroke-width="2.5"/><circle cx="13" cy="13" r="7" fill="url(#tgb)" opacity=".55"/><ellipse cx="11" cy="9" rx="5" ry="2.6" fill="#fff" opacity=".7"/>',
+  info: '<defs><linearGradient id="tgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8d0fa"/><stop offset=".5" stop-color="#4a8fe2"/><stop offset=".52" stop-color="#2468c8"/><stop offset="1" stop-color="#6aaaf0"/></linearGradient></defs><circle cx="16" cy="16" r="13" fill="url(#tgb)" stroke="#1f4f96"/><ellipse cx="16" cy="9" rx="9" ry="5" fill="#fff" opacity=".35"/><text x="16" y="23" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff" font-family="Georgia,serif">i</text>',
+  aide: '<defs><linearGradient id="tgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8d0fa"/><stop offset=".5" stop-color="#4a8fe2"/><stop offset=".52" stop-color="#2468c8"/><stop offset="1" stop-color="#6aaaf0"/></linearGradient></defs><circle cx="16" cy="16" r="13" fill="url(#tgb)" stroke="#1f4f96"/><ellipse cx="16" cy="9" rx="9" ry="5" fill="#fff" opacity=".35"/><text x="16" y="23" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff" font-family="Arial,sans-serif">?</text>',
+  question: '<defs><linearGradient id="tgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8d0fa"/><stop offset=".5" stop-color="#4a8fe2"/><stop offset=".52" stop-color="#2468c8"/><stop offset="1" stop-color="#6aaaf0"/></linearGradient></defs><circle cx="16" cy="16" r="13" fill="url(#tgb)" stroke="#1f4f96"/><ellipse cx="16" cy="9" rx="9" ry="5" fill="#fff" opacity=".35"/><text x="16" y="23" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff" font-family="Arial,sans-serif">?</text>',
+  alerte: '<defs><linearGradient id="tgj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#f6c630"/><stop offset=".52" stop-color="#e0a000"/><stop offset="1" stop-color="#ffe27a"/></linearGradient></defs><path d="M16 3l14 25H2z" fill="url(#tgj)" stroke="#8a6200" stroke-linejoin="round"/><text x="16" y="25" text-anchor="middle" font-size="17" font-weight="bold" fill="#3a2a00" font-family="Arial,sans-serif">!</text>',
+  marche: '<defs><linearGradient id="tgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb0a4"/><stop offset=".5" stop-color="#e8493c"/><stop offset=".52" stop-color="#d03226"/><stop offset="1" stop-color="#ff8a7a"/></linearGradient></defs><circle cx="16" cy="16" r="13" fill="url(#tgr)" stroke="#a02820"/><path d="M16 7v9M10.5 10.5a8 8 0 1 0 11 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+  poire_t: '<path d="M16 8c-3 0-5 3-5 6 0 2-2 4-3 7-2 5 2 9 8 9s10-4 8-9c-1-3-3-5-3-7 0-3-2-6-5-6z" fill="#2a2a2a"/><path d="M16 8c0-3 1-5 3-6" stroke="#2a2a2a" stroke-width="1.8" fill="none"/><path d="M17 5c2-3 6-3 7-2-1 2-4 4-7 2z" fill="#2a2a2a"/>'
+};
 function svg(nom, t) {
+  var d = (MODE === "tiger" && ICONES_T[nom]) || ICONES[nom] || "";
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="' + t + '" height="' + t + '" aria-hidden="true">' + d + "</svg>";
+}
+function svgAncien(nom, t) {
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="' + t + '" height="' + t + '" aria-hidden="true">' + (ICONES[nom] || "") + "</svg>";
 }
 /* Petit élément portant une icône. */
@@ -733,7 +876,7 @@ function ouvrirFenetre(o) {
   f.corps = el("div", "corps"); f.el.appendChild(f.corps);
   if (o.redim !== false && !o.boite) { var p = el("div", "poignee"); f.el.appendChild(p); brancherRedim(f, p); }
   f.tache = bouton("relief tache", "", function () { if (f.min) restaurer(f); else if (actif === f) reduire(f); else activer(f); });
-  f.tache.appendChild(iconeEl(o.icone || "petit", 16)); f.tache.appendChild(el("span", "", o.titre));
+  f.tache.appendChild(iconeEl(o.icone || "petit", 16)); f.tache.setAttribute("data-nom", o.titre); f.tache.appendChild(el("span", "", o.titre));
   barreTaches.appendChild(f.tache);
   f.el.addEventListener("pointerdown", function () { if (actif !== f) activer(f); }, true);
   bureau.appendChild(f.el); fenetres.push(f); disque(3);
@@ -1044,7 +1187,7 @@ function ouvrirGalerie() {
 /* ===== SECTION : Autres thèmes (choix des versions du casier, présentées à la façon de l’Explorateur XP) ===== */
 var THEMES_XP = [
   ["Windows 98", "98", "../../98/", "Bureau turquoise, fenêtres grises en relief, Démineur et Lecteur audio."],
-  ["iMac G3 (Mac OS 9)", "imac", "../", "Écran de verre bleu, fenêtres Platinum, menu poire et son de démarrage."],
+  ["iMac G3 (macOS X / Mac OS 9)", "imac", "../", "Écran de verre bleu, fenêtres Platinum, menu poire et son de démarrage."],
   ["Windows XP dans un vieux moniteur", "xp", "../../xp/v2/", "Cette version : dossiers, icônes déplaçables, démineur, musique et sons."],
   ["Macintosh années 2000", "macintosh", "../../macintosh/", "Fenêtres arrondies, dock, poire multicolore et grand « hello »."],
   ["Macintosh classique", "classique", "../../macintosh/classique/", "Noir et blanc, fenêtres rayées, barre de menus blanche."],
@@ -1162,11 +1305,11 @@ function ouvrirAPropos() {
     contenu: function (corps, f) {
       var z = el("div", "panneau"); z.style.margin = "4px 6px 0";
       [
-        "Casier iMac — version 1.0.0, V4 du Casier Pédagogique Numérique (bureau Platinum).",
+        "Casier iMac — version 1.1.0, V4 du Casier Pédagogique Numérique (macOS X 10.4 ou Mac OS 9, au choix dans Affichage).",
         "Auteur : Tom Rougeaud. Réalisé avec l’aide de l’IA : " + NOM_MODELE + ". Licence : CC BY-NC 4.0.",
         "Photo des fiches publiées au " + dateFr(DONNEES.date) + " (" + RESSOURCES.length + " ressources). La liste est lue dans le fichier data-casier.js : elle ne se met pas à jour toute seule.",
         "Les aperçus sont des compositions faites à partir de captures des applis (dossier apercus/) ; les fiches sans aperçu ont une icône.",
-        "Fond d’écran : motif bleu-gris d’origine. Tu peux le remplacer par une image de ton ordinateur : menu poire → Affichage.",
+        "Fond d’écran : bleu Aqua (macOS X) ou motif Mac OS 9 selon le système choisi dans Affichage ; remplaçable par une image de ton ordinateur.",
         "Hommage nostalgique aux interfaces du début des années 2000 : l’ambiance est reprise, mais pas le drapeau, les sons ni la célèbre image de fond. Dessins et textes originaux, sans lien avec un éditeur de logiciels.",
         "Confidentialité : aucune donnée ne quitte ton ordinateur et aucun traceur n’est utilisé. Seul le score du Duel est gardé dans ce navigateur ; l’image de fond que tu choisis n’est pas enregistrée. Ouvrir une ressource lance simplement le site de la ressource dans un nouvel onglet."
       ].forEach(function (t) { z.appendChild(el("p", "", t)); });
@@ -1216,6 +1359,7 @@ function construireDemarrer() {
     ligne(f, "Version Windows 98", function () { aller("../../98/"); }); ligne(f, "Version Macintosh", function () { aller("../../macintosh/"); });
   });
   liste.appendChild(el("hr"));
+  ligne(liste, "Système : macOS X 10.4 / Mac OS 9", basculerMode);
   ligne(liste, "Plein écran", basculerPlein);
   var eSon = ligne(liste, "Son : " + (sonActif ? "activé" : "coupé"), function () { basculerSon(); eSon.textContent = "Son : " + (sonActif ? "activé" : "coupé"); });
   liste.appendChild(el("hr"));
@@ -1224,6 +1368,7 @@ function construireDemarrer() {
   /* Barre de menus du haut : Fichier, Présentation, Spécial, Aide (mêmes fonctions que le menu poire). */
   var mg = document.getElementById("menus-globaux");
   mg.appendChild(barreMenu([
+    { t: "Casier", items: [{ t: "À propos du Casier…", f: ouvrirAPropos }, { t: "Affichage (fond d’écran)", f: ouvrirAffichage }, "-", { t: "Éteindre…", f: boiteArret }] },
     { t: "Fichier", items: [{ t: "Nouveau dossier", f: function () { nouveauDossier("bureau"); } }, { t: "Mon Casier", f: function () { ouvrirDossier(null); } }, { t: "Galerie", f: ouvrirGalerie }, { t: "Rechercher…", f: ouvrirRecherche }, "-", { t: "Fermer la fenêtre", f: function () { if (actif) fermer(actif); } }] },
     { t: "Présentation", items: [{ t: "Affichage (fond d’écran)", f: ouvrirAffichage }, { t: "Plein écran", f: basculerPlein }] },
     { t: "Spécial", items: [{ t: "Démineur", f: ouvrirDemineur }, { t: "Lecteur audio", f: ouvrirLecteur }, { t: "Duel", f: ouvrirDuel }, "-", { t: "Éteindre…", f: boiteArret }] },
@@ -1240,15 +1385,23 @@ function appliquerFond(url) {
 /* Fenêtre « Propriétés d’affichage ». */
 function ouvrirAffichage() {
   ouvrirFenetre({
-    id: "affichage", titre: "Propriétés d’affichage", icone: "reglages", l: 440, h: 360, redim: false,
+    id: "affichage", titre: "Réglages d’affichage", icone: "reglages", l: 440, h: 420, redim: false,
     contenu: function (corps, f) {
       var cadre = el("div", "panneau"); cadre.style.margin = "8px";
+      var sys = el("div"); sys.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px";
+      sys.appendChild(el("b", "", "Système :"));
+      [["tiger", "macOS X 10.4 Tiger"], ["os9", "Mac OS 9"]].forEach(function (s) {
+        var bt = bouton("relief btn", s[1], function () { if (MODE !== s[0]) { appliquerMode(s[0]); ouvrirAffichage(); } });
+        if (MODE === s[0]) { bt.style.fontWeight = "bold"; bt.setAttribute("aria-pressed", "true"); } else bt.setAttribute("aria-pressed", "false");
+        sys.appendChild(bt);
+      });
+      cadre.appendChild(sys);
       cadre.appendChild(el("p", "", "Choisis une image de ton ordinateur pour le fond d’écran. Elle reste dans ton navigateur : elle n’est ni envoyée ni publiée, et elle disparaît quand tu fermes la page."));
       var apercu = el("div", "creux"); apercu.style.cssText = "height:150px;background:#14274a center/cover no-repeat";
-      var nom = el("p", "", "Fond actuel : motif bleu-gris (original)");
+      var nom = el("p", "", "Fond actuel : " + (MODE === "tiger" ? "bleu Aqua" : "motif bleu-gris") + " (original)");
       var champ = el("input"); champ.type = "file"; champ.accept = "image/*"; champ.hidden = true;
       /* Montre le fond courant dans l’aperçu. */
-      function montrer() { apercu.style.backgroundImage = fondPerso ? 'url("' + fondPerso + '")' : 'url("fond.webp")'; }
+      function montrer() { apercu.style.backgroundImage = fondPerso ? 'url("' + fondPerso + '")' : (MODE === "tiger" ? "linear-gradient(160deg,#8fb6ee,#4f86d9 55%,#2f64bd)" : 'url("fond.webp")'); }
       champ.addEventListener("change", function () {
         var fichier = champ.files && champ.files[0]; if (!fichier) return;
         if (!/^image\//.test(fichier.type)) { boite("Affichage", "Ce fichier n’est pas une image.", "alerte"); return; }
@@ -1260,7 +1413,7 @@ function ouvrirAffichage() {
       var bas = el("div", "boutons");
       bas.appendChild(bouton("relief btn", "Choisir une image…", function () { champ.click(); }));
       bas.appendChild(bouton("relief btn", "Fond d’origine", function () {
-        if (fondPerso) URL.revokeObjectURL(fondPerso); fondPerso = null; appliquerFond(null); montrer(); nom.textContent = "Fond actuel : motif bleu-gris (original)";
+        if (fondPerso) URL.revokeObjectURL(fondPerso); fondPerso = null; appliquerFond(null); montrer(); nom.textContent = "Fond actuel : " + (MODE === "tiger" ? "bleu Aqua" : "motif bleu-gris") + " (original)";
       }));
       bas.appendChild(bouton("relief btn", "Fermer", function () { fermer(f); }));
       cadre.appendChild(apercu); cadre.appendChild(nom); cadre.appendChild(champ); corps.appendChild(cadre); corps.appendChild(bas); montrer();
@@ -1283,7 +1436,7 @@ function demarrer(redemarrage) {
   ecranArret.hidden = true; ecranDem.hidden = false; ecranDem.className = "ph1";
   pcEteint = false; enDemarrage = true; arreterAmbiance(); son("demarrage"); /* le son de l’iMac dure 4 s */
   var barre = document.getElementById("prog-barre"), ext = document.getElementById("dem-ext"), pas = 0;
-  var PH1 = 32, PH2 = 40; /* dixièmes de seconde : Mac souriant, puis barre de progression */
+  var PH1 = MODE === "tiger" ? 62 : 32, PH2 = MODE === "tiger" ? 0 : 40; /* dixièmes de seconde : Mac souriant, puis barre de progression */
   var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   barre.style.width = "0"; ext.textContent = "";
   clearInterval(minuteurDem);
@@ -1717,8 +1870,35 @@ btnVol.addEventListener("click", function () {
 document.addEventListener("pointerdown", function (e) { if (!mixeur.hidden && !mixeur.contains(e.target) && !btnVol.contains(e.target)) fermerMixeur(); }, true);
 document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !mixeur.hidden) { fermerMixeur(); btnVol.focus(); } });
 
+/* ===== SECTION : Mode d’affichage (Tiger / Mac OS 9) et Dock ===== */
+var dockEl = document.getElementById("dock"), barreEl = document.getElementById("barre");
+/* Icône de la barre de menus : poire grise (Tiger) ou poire multicolore (Mac OS 9). */
+function majIconesBarre() {
+  document.getElementById("ico-demarrer").innerHTML = svg(MODE === "tiger" ? "poire_t" : "poire", MODE === "tiger" ? 16 : 18);
+  document.getElementById("ico-app").innerHTML = svg("casier", 16);
+}
+/* Dock (Tiger) : raccourcis fixes ; les fenêtres ouvertes viennent après le séparateur. */
+function construireDock() {
+  var fixe = document.getElementById("dock-fixe"); fixe.textContent = "";
+  [["casier", "Mon Casier", function () { ouvrirDossier(null); }], ["jeu", "Jeux", function () { ouvrirDossier("J"); }], ["outil", "Outils", function () { ouvrirDossier("O"); }],
+   ["livre", "Cours et manuels", function () { ouvrirDossier("C"); }], ["liste", "Évaluations", function () { ouvrirDossier("E"); }], ["galerie", "Galerie", ouvrirGalerie],
+   ["loupe", "Rechercher", ouvrirRecherche], ["reglages", "Affichage", ouvrirAffichage]].forEach(function (d) {
+    var b = el("button", "dk"); b.type = "button"; b.setAttribute("data-nom", d[1]); b.setAttribute("aria-label", d[1]); b.appendChild(iconeEl(d[0], 48));
+    b.addEventListener("click", function () { fermerMenus(); d[2](); }); fixe.appendChild(b);
+  });
+}
+/* Change de système : ferme les fenêtres (leurs icônes changent), range la liste des tâches, redessine. */
+function appliquerMode(m) {
+  fenetres.slice().forEach(fermer);
+  MODE = m; ecrire(CLE_MODE, m); document.body.className = m;
+  (m === "tiger" ? dockEl : barreEl).appendChild(barreTaches); fermerTaches();
+  majIconesBarre(); construireDock(); rafraichirTout();
+}
+function basculerMode() { appliquerMode(MODE === "tiger" ? "os9" : "tiger"); }
+construireDock(); (MODE === "tiger" ? dockEl : barreEl).appendChild(barreTaches);
+
 /* ===== SECTION : Démarrage de l’appli ===== */
-document.getElementById("ico-demarrer").innerHTML = svg("poire", 18); document.getElementById("ico-app").innerHTML = svg("casier", 16);
+majIconesBarre(); document.getElementById("ico-app").innerHTML = svg("casier", 16);
 construireDemarrer();
 if (DANS_CADRE) document.documentElement.classList.add("cadre"); /* page affichée dans le moniteur */
 /* ===== SECTION : Écran bombé : les clics sont recalculés pour tomber sur ce qu’on voit ===== */

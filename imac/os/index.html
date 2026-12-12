@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Aucune ressource distante : seules les couvertures du dossier covers/ et le fichier data-casier.js sont lus (même site) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self';">
+<title>Casier iMac — Casier Pédagogique Numérique</title>
+<meta name="description" content="Casier Pédagogique Numérique, version iMac G3 : ressources de maths pour le CAP, le Bac Pro et la 3e Prépa-Métiers, de Tom Rougeaud.">
+<!--
+  Projet : Casier iMac (bureau « Platinum »)  ·  Version : 1.0.0  ·  Date : 12/12/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Habillage rétro (gris platine, barre de menus en haut, menu « poire ») du Casier Pédagogique Numérique.
+  Dessins et textes originaux ; aucun lien avec un éditeur de logiciels. Le son de démarrage est le fichier fourni par Tom.
+-->
+<style>
+/* ===== SECTION : Variables et base ===== */
+:root{--gris:#c0c0c0;--bureau:#008080;--marine:#000080;--bleu:#1084d0;
+  --police:Tahoma,"MS Sans Serif","Segoe UI",Arial,sans-serif;}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bureau);
+  font:12px var(--police);color:#000;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:default}
+a{color:#000080}
+[hidden]{display:none!important}
+
+/* ===== SECTION : Reliefs ===== */
+.relief{background:var(--gris);border:0;
+  box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+.creux{background:#fff;border:0;
+  box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
+.appuye{background:repeating-conic-gradient(#c0c0c0 0 25%,#fff 0 50%) 0 0/2px 2px;
+  box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px #808080}
+.btn{min-width:80px;min-height:26px;padding:4px 12px;text-align:center}
+.btn:active{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px #808080;padding:5px 11px 3px 13px}
+:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+
+/* ===== SECTION : Bureau et icônes ===== */
+#bureau{position:absolute;left:0;top:0;right:0;bottom:30px;padding:8px;display:flex;flex-direction:column;
+  flex-wrap:wrap;align-content:flex-start;gap:8px;overflow:hidden}
+.ico{width:130px;min-height:98px;padding:3px;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;line-height:1.2}
+.ico .lib{padding:1px 3px;word-break:break-word}
+.ico.sel .lib{background:var(--marine);color:#fff;outline:1px dotted #ff0}
+#bureau>.ico{color:#fff;text-shadow:1px 1px #000}
+.ico svg{display:block}
+
+/* ===== SECTION : Fenêtres ===== */
+.fenetre{position:absolute;padding:3px;display:flex;flex-direction:column;min-width:160px}
+.fenetre.max{left:0!important;top:0!important;width:100%!important;height:100%!important}
+.titre{display:flex;align-items:center;gap:4px;height:22px;padding:2px 2px 2px 3px;color:#fff;font-weight:bold;
+  background:linear-gradient(90deg,var(--marine),var(--bleu));white-space:nowrap;touch-action:none}
+.fenetre.inactive .titre{background:linear-gradient(90deg,#808080,#b8b8b8);color:#d8d8d8}
+.titre .txt{flex:1;overflow:hidden;text-overflow:ellipsis}
+.titre .bt{width:20px;height:18px;padding:0;margin-left:1px;line-height:12px;font-size:12px;font-weight:bold;color:#000}
+.titre .bt.fermer{margin-left:3px}
+.corps{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:3px;position:relative}
+.poignee{position:absolute;right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize;touch-action:none;
+  background:linear-gradient(135deg,transparent 0 50%,#808080 50% 58%,transparent 58% 70%,#808080 70% 78%,transparent 78%)}
+.fenetre.max .poignee{display:none}
+
+/* ===== SECTION : Menus et barres ===== */
+.barre-menu{display:flex;padding:1px 0 2px}
+.barre-menu .mb{position:relative}
+.menu-btn{background:none;border:0;padding:3px 9px;min-height:22px}
+.menu-btn.ouvert{background:var(--marine);color:#fff}
+.liste-menu{position:absolute;left:0;top:100%;min-width:190px;padding:2px;z-index:99999}
+.liste-menu button,.mdem button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;background:none;border:0;padding:5px 18px 5px 8px}
+.liste-menu button:is(:hover,.surv),.mdem button:is(:hover,.surv),.mdem .sous:focus-within>button{background:var(--marine);color:#fff}
+.liste-menu hr,.mdem hr{margin:3px 1px;border:0;border-top:1px solid #808080;border-bottom:1px solid #fff}
+.adresse{display:flex;align-items:center;gap:6px;padding:3px 4px}
+.adresse .champ{flex:1;padding:3px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.statut{display:flex;gap:2px;margin-top:3px}
+.statut span{flex:1;padding:3px 6px}
+
+/* ===== SECTION : Barre des tâches et menu Démarrer ===== */
+#barre{position:fixed;left:0;right:0;bottom:0;height:30px;display:flex;align-items:center;gap:3px;padding:2px 3px;z-index:100000}
+.btn-demarrer{height:24px;display:flex;align-items:center;gap:4px;padding:0 6px;font-weight:bold}
+.btn-demarrer.appuye{padding:1px 5px 0 7px}
+.sep{width:2px;height:22px;box-shadow:inset 1px 0 #808080,inset -1px 0 #fff}
+#taches{flex:1;display:flex;gap:3px;overflow:hidden}
+.tache{width:160px;max-width:25%;height:24px;display:flex;align-items:center;gap:4px;padding:0 5px;overflow:hidden;white-space:nowrap}
+.tache span{overflow:hidden;text-overflow:ellipsis}
+.tache.appuye{font-weight:bold}
+#zone-notif{height:24px;padding:0 10px;display:flex;align-items:center}
+#menu-demarrer{position:fixed;left:2px;bottom:30px;display:flex;padding:3px;z-index:100001;min-width:220px}
+.mdem{flex:1;position:relative}
+.bandeau{width:24px;margin-right:3px;background:linear-gradient(0deg,var(--marine),var(--bleu));color:#fff;
+  writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;padding:8px 3px;font-size:19px;font-weight:bold}
+.mdem button{padding:8px 26px 8px 6px;font-size:13px}
+.mdem .sous{position:relative}
+.flyout{display:none;position:absolute;left:100%;top:-3px;min-width:200px;padding:2px;z-index:100002}
+.mdem .sous:is(:hover,.surv)>.flyout,.mdem .sous:focus-within>.flyout{display:block}
+.mdem .fleche{margin-left:auto}
+
+/* ===== SECTION : Écrans spéciaux (démarrage, arrêt, écran bleu) ===== */
+#demarrage,#arret,#bleu{position:fixed;inset:0;z-index:200000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:20px}
+#demarrage{background:#101018;color:#e8e8e8;font-size:17px}
+#arret{background:#000;color:#d98c1f;font-size:17px}
+#bleu{background:#0000aa;color:#fff;font:15px "Courier New",monospace;text-align:left;align-items:flex-start;justify-content:flex-start;gap:12px}
+#bleu h2{align-self:center;margin:30px auto 10px;background:#aaa;color:#0000aa;padding:2px 10px;font-size:15px}
+#bleu p{margin:0;max-width:640px;line-height:1.4}
+.prog{width:240px;height:18px;padding:2px}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--marine) 0 8px,transparent 8px 10px)}
+
+/* ===== SECTION : Contenus ===== */
+.zone{flex:1;overflow:auto;margin:0 1px;padding:6px;background:#fff}
+.vue-icones{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px}
+.vue-liste{display:flex;flex-direction:column;gap:1px}
+.vue-liste .ico{width:100%;flex-direction:row;justify-content:flex-start;text-align:left;min-height:22px;padding:1px 3px}
+table.det{border-collapse:collapse;width:100%}
+table.det th{text-align:left;padding:0}
+table.det th button{width:100%;text-align:left;padding:3px 6px}
+table.det td{padding:2px 6px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+table.det tr.sel td{background:var(--marine);color:#fff}
+table.det td svg{vertical-align:middle;margin-right:5px}
+.onglets{display:flex;padding:0 6px;margin-top:4px}
+.onglet{padding:3px 12px;margin-right:-1px;background:var(--gris);border:0;
+  box-shadow:inset 1px 1px #fff,inset -1px 0 #0a0a0a,inset -2px 0 #808080,inset 2px 2px #dfdfdf}
+.onglet[aria-selected=true]{padding-top:5px;margin-top:-2px;position:relative;z-index:2}
+.panneau{margin:-1px 6px 0;padding:12px;flex:1;overflow:auto;box-shadow:inset 1px 1px #fff,inset -1px -1px #0a0a0a,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+.fiche-tete{display:flex;gap:12px;align-items:center;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #808080;box-shadow:0 1px #fff;font-weight:bold;font-size:13px}
+.panneau p{margin:0 0 8px;line-height:1.4;user-select:text;-webkit-user-select:text}
+.panneau dl{margin:0;display:grid;grid-template-columns:90px 1fr;gap:4px 8px}
+.panneau dd{margin:0}
+.apercu{width:100%;display:block;border:1px solid #000}
+.vignettes{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.vig{background:none;border:0;padding:5px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;line-height:1.2}
+.vig .im{width:100%;aspect-ratio:16/9;background:#c0c0c0;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff}
+.vig .im img{width:100%;height:100%;object-fit:cover;display:block}
+.vig .lib{padding:1px 4px}
+.vig.sel .lib{background:var(--marine);color:#fff;outline:1px dotted #ff0}
+.scene{flex:1;display:flex;align-items:center;justify-content:center;background:#000;min-height:0;margin:0 3px}
+.scene img{max-width:100%;max-height:100%;object-fit:contain}
+.legende{padding:4px 8px;font-weight:bold;text-align:center}
+.boutons{display:flex;gap:8px;justify-content:center;padding:8px 10px 10px;flex-wrap:wrap}
+.boite{display:flex;gap:14px;padding:14px 14px 6px;align-items:flex-start;min-width:280px}
+.boite p{margin:4px 0 0;line-height:1.4;max-width:320px}
+.recherche{display:flex;gap:6px;padding:8px;align-items:center}
+.recherche input{flex:1;min-height:26px;padding:2px 6px;font:inherit;user-select:text;-webkit-user-select:text;outline:0}
+.duel{padding:14px;text-align:center}
+.duel p{margin:0 0 10px;line-height:1.4}
+.barre-duel{height:18px;margin:4px 0 8px;display:flex}
+.barre-duel i{display:block;height:100%}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== SECTION : Contenus communs ===== */
+.puces{display:flex;flex-wrap:wrap;gap:4px;margin:6px 6px 2px}
+.puce{padding:1px 9px;border-radius:10px;background:#fff;border:1px solid #808080;font-size:11px}
+.desc h4{margin:10px 0 4px;font-size:12px}.desc h4:first-child{margin-top:0}
+.desc ul{margin:0 0 8px;padding-left:18px}.desc li{line-height:1.4;user-select:text;-webkit-user-select:text}
+
+/* ===== SECTION : Fichiers du bureau (v2) : icônes libres, dossiers, menus contextuels ===== */
+#bureau{display:block;padding:0}
+#icones{position:absolute;inset:0;z-index:1}
+#icones .ico{position:absolute;width:92px;min-height:0;margin:0;touch-action:none}
+#icones>.ico{color:#fff;text-shadow:1px 1px #000}
+.ico.deplace,.vig.deplace{opacity:.4}
+.cible{outline:2px dotted #0a56e0;outline-offset:-2px}
+.rac{position:relative;display:inline-flex}
+.rac::after{content:"↗";position:absolute;left:0;bottom:0;width:14px;height:14px;background:#fff;color:#0a56e0;font:bold 11px/13px var(--police);text-align:center;border:1px solid #0a56e0;border-radius:2px;text-shadow:none}
+.ctx{position:fixed;z-index:100000;min-width:200px;padding:2px;display:flex;flex-direction:column;border:1px solid #7f9db9;box-shadow:3px 3px 6px rgba(0,0,0,.4)}
+.ctx button{text-align:left;padding:5px 24px 5px 26px;background:none;border:0;white-space:nowrap}
+.ctx button:is(:hover,.surv),.ctx button:focus{background:#316ac5;color:#fff}
+.ctx hr{border:0;border-top:1px solid #aca899;margin:2px 4px}
+.perso{flex:1;display:flex;min-height:0;margin:0 1px}
+.arbre{width:170px;flex:none;overflow:auto;padding:4px;border-right:1px solid #7f9db9}
+.arbre button{display:flex;align-items:center;gap:4px;width:100%;text-align:left;padding:2px 4px;background:none;border:0;white-space:nowrap}
+.arbre button.sel{background:#316ac5;color:#fff}
+.perso .zone{flex:1;margin:0}
+.outils{display:flex;gap:6px;padding:3px 6px;align-items:center}
+@media (max-width:520px){.arbre{width:110px}}
+
+/* ===== SECTION : Écran bombé (le moniteur courbe l’image ; marges réduites, la courbure fait le reste) ===== */
+.bombe #icones{left:22px;top:18px;right:22px;bottom:6px}
+.bombe #barre{height:40px;align-items:center;padding:0;background:linear-gradient(#245edb,#3f8cf3 12%,#245edb 30%,#245edb 80%,#1941a5)}
+.bombe #taches{margin-top:0}.bombe #zone-notif{margin-top:0}
+.bombe #bureau{bottom:40px}
+.bombe #menu-demarrer{bottom:40px;left:0}
+.bombe .fenetre.max{left:0!important;top:0!important;width:100%!important;height:100%!important}
+#capteur{position:fixed;inset:0;z-index:2147483647;background:transparent;touch-action:none;display:none}
+.bombe #capteur{display:block}
+
+/* ===== SECTION : Icône de son et mélangeur de volume (à côté de l’heure) ===== */
+#zone-notif{gap:8px}
+.icone-son{width:24px;height:24px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:4px}
+.icone-son:hover,.icone-son:focus-visible,.icone-son.ouvert{background:rgba(255,255,255,.25);outline:none}
+.icone-son svg{width:18px;height:18px;display:block}
+#mixeur{position:fixed;z-index:100002;width:250px;padding:10px 12px 12px;background:#ece9d8;border:1px solid #0a3fb0;border-radius:6px;box-shadow:3px 3px 8px rgba(0,0,0,.45);color:#000;font:12px var(--police,Tahoma,Verdana,sans-serif)}
+#mixeur[hidden]{display:none}
+#mixeur h3{margin:0 0 8px;font-size:12px;font-weight:bold;color:#0a3fb0}
+#mixeur .ligne{margin:0 0 10px}
+#mixeur .ligne label{display:flex;justify-content:space-between;margin-bottom:5px}
+.curseur{position:relative;height:22px;cursor:pointer;touch-action:none}
+.curseur::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border:1px solid #7f9db9;background:#fff;border-radius:2px}
+.curseur i{position:absolute;left:0;top:9px;height:4px;background:#3a7bd5;border-radius:2px}
+.curseur b{position:absolute;top:2px;width:12px;height:18px;margin-left:-6px;border:1px solid #0a3fb0;border-radius:3px;background:linear-gradient(#fff,#cfd8ef)}
+.curseur:focus-visible b{outline:2px solid #f90}
+#mixeur .btn{width:100%}
+/* ===== SECTION : Thème Mac OS 9 « Platinum » (iMac G3) ===== */
+:root{--pl:#dddddd;--pl2:#f2f2f2;--hilite:#4d4d99;--police:Charcoal,Chicago,Geneva,"Lucida Grande","Trebuchet MS",Verdana,sans-serif}
+html,body{font:12px var(--police);background:#d0dcf7 url(fond.webp) center/cover no-repeat}
+/* Reliefs platine : bords blancs en haut à gauche, gris en bas à droite */
+.relief{background:var(--pl);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8a8a8a}
+.creux{background:#fff;border:1px solid #6e6e6e;box-shadow:inset 1px 1px 0 #9a9a9a}
+.appuye{background:#b9b9b9;box-shadow:inset 1px 1px 0 #6e6e6e,inset -1px -1px 0 #f0f0f0}
+/* Boutons : rectangle arrondi à reflet, liseré noir */
+.btn{min-width:68px;min-height:22px;padding:2px 14px;border:1px solid #000;border-radius:6px;background:linear-gradient(#fdfdfd,#ececec 48%,#cfcfcf 52%,#dedede);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8c8c8c}
+.btn:is(:hover,.surv){box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8c8c8c}
+.btn:active{padding:2px 14px;background:linear-gradient(#a9a9a9,#c4c4c4);box-shadow:inset 1px 1px 0 #6a6a6a}
+.boutons .btn:first-child{box-shadow:0 0 0 1px #fff,0 0 0 3px #000,inset 1px 1px 0 #fff,inset -1px -1px 0 #8c8c8c}
+:focus-visible{outline:2px solid #4d4d99;outline-offset:-3px}
+/* Barre de menus (en haut, comme sur tous les Mac) */
+#barre{top:0;bottom:auto;height:21px;padding:0;gap:0;align-items:stretch;background:linear-gradient(#fdfdfd,#e6e6e6 55%,#d2d2d2);border-bottom:1px solid #000;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+#barre .btn-demarrer{height:20px;padding:0 12px;border-radius:0;color:#000;font:normal 12px var(--police);background:none;box-shadow:none;gap:0}
+#barre .btn-demarrer.appuye{background:var(--hilite);color:#fff}
+#barre .btn-demarrer svg{display:block}
+#barre .btn-demarrer.appuye svg path{fill:#fff}
+.sep{display:none}
+#menus-globaux{display:flex;align-items:stretch}
+#menus-globaux .barre-menu{background:none;border:0;padding:0}
+#menus-globaux .menu-btn{min-height:20px;padding:0 10px;font:bold 12px var(--police)}
+#menus-globaux .menu-btn.ouvert,.menu-btn:is(:hover,.surv){background:var(--hilite);color:#fff}
+#menus-globaux .liste-menu{top:20px}
+#zone-notif{height:20px;padding:0 8px;gap:8px;display:flex;align-items:center;background:none;box-shadow:none;color:#000;margin-left:auto}
+#zone-notif .icone-son{width:20px;height:20px}
+.icone-son svg path{fill:#000;stroke:#000}
+#btn-app{display:flex;align-items:center;gap:6px;height:20px;padding:0 10px;border:0;border-left:1px solid #9a9a9a;background:none;font:bold 12px var(--police)}
+#btn-app.appuye{background:var(--hilite);color:#fff}
+#taches{position:fixed;top:21px;right:0;display:none;flex-direction:column;min-width:210px;padding:2px 0;background:#e8e8e8;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.4);z-index:100001;overflow:visible}
+#taches.ouvert{display:flex}
+#taches:empty::before{content:"Aucune fenêtre ouverte";padding:4px 14px;color:#777}
+.tache{width:auto;max-width:none;height:20px;border-radius:0;background:none;box-shadow:none;padding:0 14px;gap:6px}
+.tache:is(:hover,.surv){background:var(--hilite);color:#fff}
+.tache.appuye{font-weight:bold;background:none}
+/* Menus déroulants et menu « poire » */
+.liste-menu{padding:2px 0;background:#e8e8e8;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.4);min-width:200px}
+.liste-menu button,.mdem button{padding:2px 22px 2px 16px;min-height:18px}
+.liste-menu button:is(:hover,.surv){background:var(--hilite);color:#fff}
+.liste-menu hr{margin:2px 0;border:0;border-top:1px solid #999}
+#menu-demarrer{display:block;top:21px;bottom:auto;left:0;width:250px;padding:2px 0;background:#e8e8e8;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.xp-tete{display:none}
+.xp-cols{display:block}
+.xp-g,.xp-d{display:block;padding:0;background:none;border:0}
+.xp-g button,.xp-d button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;background:none;border:0;padding:2px 12px;font:12px var(--police);color:#000;min-height:22px}
+.xp-g button:is(:hover,.surv),.xp-d button:is(:hover,.surv),.xp-g .sous:focus-within>button{background:var(--hilite);color:#fff}
+.xp-g hr,.xp-d hr{margin:2px 0;border:0;border-top:1px solid #999}
+.xp-g .sous{position:relative}
+.xp-g .flyout{left:100%;top:-3px;bottom:auto;background:#e8e8e8;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.4);padding:2px 0}
+.xp-g .sous:is(:hover,.surv)>.flyout,.xp-g .sous:focus-within>.flyout{display:block}
+.xp-g .fleche{margin-left:auto}
+.xp-pied{display:block;height:auto;padding:0;background:none;border-top:1px solid #999}
+.xp-pied button{display:flex;width:100%;align-items:center;gap:8px;background:none;border:0;color:#000;padding:2px 12px;min-height:22px;border-radius:0}
+.xp-pied button:is(:hover,.surv){background:var(--hilite);color:#fff}
+/* Bureau : icônes alignées à droite, noms en noir */
+#bureau{top:21px;bottom:0}
+#bureau>.ico{color:#000;text-shadow:none}
+.ico{font-size:11px}
+.ico.sel svg,.vig.sel svg{filter:brightness(.7) contrast(1.1)}
+.ico.sel .lib,.vig.sel .lib{background:var(--hilite);color:#fff;outline:0}
+/* Fenêtres : cadre platine, barre de titre rayée, case de fermeture à gauche, zoom et enroulement à droite */
+.fenetre,.fenetre.relief{padding:0;background:var(--pl);border:1px solid #000;border-radius:0;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8a8a8a,2px 3px 0 rgba(0,0,0,.35)}
+.fenetre.max{left:0!important;top:21px!important;width:100%!important;height:calc(100% - 21px)!important}
+.titre{height:19px;margin:3px 4px 0;padding:0 3px;gap:5px;color:#000;font:bold 12px var(--police);text-shadow:none;border-radius:0;
+  background:repeating-linear-gradient(#fff 0 1px,#a5a5a5 1px 2px);border-bottom:1px solid #6e6e6e}
+.fenetre.inactive .titre{background:var(--pl);border-bottom-color:#b0b0b0;color:#7a7a7a}
+.fenetre.inactive .titre .bt{visibility:hidden}
+.titre .txt{order:1;flex:0 1 auto;margin-right:auto;padding:0 8px;background:var(--pl);text-align:center}
+.titre>span:first-child{order:0;margin-left:auto}
+.titre .bt{position:relative;width:13px;height:13px;margin:0;padding:0;border:1px solid #000;border-radius:0;font-size:0;color:transparent;background:linear-gradient(135deg,#fff,#b9b9b9);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #7a7a7a;align-self:center}
+.titre .bt.fermer{order:-1;margin:0}
+.titre .bt.fermer:active::before{content:"";position:absolute;inset:2px;background:linear-gradient(45deg,transparent 45%,#000 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#000 45% 55%,transparent 55%)}
+.titre .bt[aria-label="Réduire"]{order:3}
+.titre .bt:not(.fermer):not([aria-label="Réduire"]){order:2}
+.titre .bt[aria-label="Réduire"]::before{content:"";position:absolute;left:2px;right:2px;top:5px;height:1px;background:#000}
+.titre .bt:not(.fermer):not([aria-label="Réduire"])::before{content:"";position:absolute;left:2px;top:2px;width:5px;height:5px;border:1px solid #000;background:#eee}
+.corps{margin:0 4px 4px;margin-top:3px;background:#fff;border:1px solid #6e6e6e;box-shadow:inset 1px 1px 0 #9a9a9a}
+.fenetre:has(.boite) .corps{background:var(--pl);border-color:transparent;box-shadow:none}
+.boite{padding:12px}
+.poignee{right:1px;bottom:1px;width:15px;height:15px;background:linear-gradient(135deg,transparent 0 55%,#777 55% 60%,transparent 60% 70%,#777 70% 75%,transparent 75% 85%,#777 85% 90%,transparent 90%)}
+.barre-menu{background:var(--pl2);border-bottom:1px solid #9a9a9a;padding:0}
+.menu-btn{padding:2px 9px;min-height:19px}
+.adresse,.statut{background:var(--pl2)}
+.adresse .champ{border:1px solid #6e6e6e;background:#fff}
+.onglet{border:1px solid #6e6e6e;border-radius:3px 3px 0 0;background:#d6d6d6;box-shadow:none}
+.onglet[aria-selected=true]{background:#fff;border-bottom-color:#fff}
+.panneau{background:#fff;border:1px solid #6e6e6e;box-shadow:none}
+table.det tr.sel td{background:var(--hilite);color:#fff}
+.puce{border-radius:9px;background:#fff;border:1px solid #6e6e6e}
+.vue-liste .ico svg{width:16px;height:16px}
+/* Barres de défilement platine */
+::-webkit-scrollbar{width:16px;height:16px;background:#e4e4e4}
+::-webkit-scrollbar-track{background:repeating-conic-gradient(#d8d8d8 0 25%,#f2f2f2 0 50%) 0 0/2px 2px;border:1px solid #888}
+::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#fff,#cfcfcf);border:1px solid #000;box-shadow:inset 1px 1px 0 #fff}
+::-webkit-scrollbar-button{background:linear-gradient(#fff,#cfcfcf);border:1px solid #000;width:16px;height:16px}
+/* Volume : curseurs platine */
+#mixeur{background:var(--pl);border:1px solid #000;border-radius:0;box-shadow:2px 3px 0 rgba(0,0,0,.4);top:auto}
+#mixeur h3{color:#000}
+.curseur::before{border:1px solid #000;background:#fff;border-radius:0}
+.curseur i{background:var(--hilite);border-radius:0}
+.curseur b{border:1px solid #000;border-radius:0;background:linear-gradient(#fff,#bcbcbc)}
+/* Écrans de démarrage et d’arrêt */
+#intro{position:fixed;inset:0;z-index:300000;background:#000;display:flex;align-items:center;justify-content:center}
+#intro-marche{width:92px;height:92px;border-radius:50%;border:3px solid #cfd8e6;background:transparent;color:#cfd8e6;cursor:pointer;display:flex;align-items:center;justify-content:center;animation:ipulse 2.4s ease-in-out infinite}
+#intro-marche:focus-visible{outline:3px solid #cfd8e6;outline-offset:4px}
+@keyframes ipulse{0%,100%{opacity:.55}50%{opacity:1}}
+#demarrage{background:#c4c4c4;color:#000;font:12px var(--police);gap:18px}
+#demarrage .ph-mac,#demarrage .ph-bienvenue{display:none}
+#demarrage.ph1 .ph-mac{display:flex;flex-direction:column;align-items:center;gap:14px}
+#demarrage.ph2 .ph-bienvenue{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(80%,420px);padding:16px 22px;background:var(--pl);border:1px solid #000;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #8a8a8a,2px 3px 0 rgba(0,0,0,.35)}
+#demarrage .dem-titre{font:bold 16px var(--police)}
+.prog{width:100%;height:14px;background:#fff;border:1px solid #000;padding:1px}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#4d4d99 0 8px,transparent 8px 10px)}
+#dem-ext{display:flex;gap:8px;justify-content:center;min-height:30px}
+#arret{background:#000;color:#000}
+#arret>div{font:12px var(--police);color:#9a9a9a}
+#arret small{display:block;margin-top:8px;color:#6a6a6a}
+
+</style>
+</head>
+<body>
+<div id="bureau" aria-label="Bureau"></div>
+<div id="barre" class="relief">
+  <button id="btn-demarrer" class="btn-demarrer" aria-haspopup="true" aria-expanded="false" aria-label="Menu poire" title="Menu poire"><span id="ico-demarrer"></span></button>
+  <div id="menus-globaux"></div>
+  <div id="zone-notif"><button id="btn-volume" type="button" class="icone-son" aria-label="Volume" aria-haspopup="true" aria-expanded="false" title="Volume"></button><span id="horloge"></span></div>
+  <button id="btn-app" type="button" aria-haspopup="true" aria-expanded="false" title="Fenêtres ouvertes"><span id="ico-app"></span><span>Casier</span><span aria-hidden="true">▾</span></button>
+  <div id="taches"></div>
+</div>
+<div id="menu-demarrer" hidden></div>
+<div id="mixeur" role="dialog" aria-label="Volume" hidden></div>
+
+<!-- Écran noir d’avant l’allumage : un seul bouton rond, comme le bouton marche de l’iMac -->
+<div id="intro"><button id="intro-marche" type="button" aria-label="Allumer l’iMac" title="Allumer"><svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true"><path d="M16 5v10M9.5 9a9.5 9.5 0 1 0 13 0" fill="none" stroke="#cfd8e6" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+<!-- Démarrage : 1) écran gris avec le petit Mac souriant, 2) fenêtre « Bienvenue » avec barre de progression -->
+<div id="demarrage" role="status" tabindex="0" hidden>
+  <div class="ph-mac">
+    <svg viewBox="0 0 64 72" width="64" height="72" aria-hidden="true"><rect x="8" y="2" width="48" height="52" rx="6" fill="#e6e6e6" stroke="#000" stroke-width="2.5"/><rect x="14" y="8" width="36" height="32" rx="3" fill="#bfd3c4" stroke="#000" stroke-width="2.5"/><path d="M23 18v6M41 18v6M32 22v8h-3" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M22 33q10 8 20 0" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="22" y="46" width="20" height="3" fill="#000"/><rect x="4" y="56" width="56" height="12" rx="3" fill="#cfcfcf" stroke="#000" stroke-width="2.5"/></svg>
+  </div>
+  <div class="ph-bienvenue">
+    <div class="dem-titre">Bienvenue dans le Casier</div>
+    <div class="prog creux"><i id="prog-barre"></i></div>
+    <div id="dem-ext" aria-hidden="true"></div>
+    <div id="dem-etat">Démarrage en cours…</div>
+  </div>
+</div>
+<div id="arret" hidden tabindex="0" role="status">
+  <div>L’iMac est éteint.</div>
+  <small>(clique ou appuie sur Entrée pour rallumer)</small>
+</div>
+<div id="bleu" hidden tabindex="0" role="alert">
+  <h2>WINDOWS</h2>
+  <p>Une exception fatale 0E s’est produite à 0028:C0011E36 dans VXD WINXP(01).</p>
+  <p>Le vainqueur du duel est : <b>MACINTOSH</b>. Windows XP s’incline.</p>
+  <p>* Appuie sur Entrée pour aller voir le vainqueur.<br>* Appuie sur Échap pour rester ici et faire comme si de rien n’était.</p>
+</div>
+
+<script src="../../data-casier.js"></script>
+<script src="../../logiciels.js"></script>
+<script>
+(function () {
+"use strict";
+
+/* ===== SECTION : Constantes ===== */
+var CLE_DUEL = "casierimac_v1_duel";                 /* clé de stockage : appli + version du schéma */
+var HAUTEUR_BARRE = (function () { try { return window.parent !== window ? 21 : 21; } catch (e) { return 70; } })();                            /* px : hauteur de la barre des tâches */
+var NOM_MODELE = "Claude Sonnet 5.5 (Anthropic)";  /* modèle d’IA affiché dans « À propos » */
+var DONNEES = window.CASIER || { base: "", items: [] };
+var RESSOURCES = DONNEES.items || [];
+var FAMILLES = {                                   /* familles de ressources = dossiers du casier */
+  J: { nom: "Jeux", icone: "jeu" },
+  O: { nom: "Outils", icone: "outil" },
+  C: { nom: "Cours et manuels", icone: "livre" },
+  E: { nom: "Évaluations", icone: "liste" }
+};
+var ORDRE_FAMILLES = ["J", "O", "C", "E"];
+/* Les données du casier n’ont ni famille ni aperçu : on les déduit des mots-clés et de l’adresse. */
+var APERCUS_XP = "3eme QCM adaptallo automatismes ball cap casier ccf-maths chrono equations fabrique-maths flashmaths fls fls2 fls3 fuite-abel jeu-erreur-maths lecture loremaster mangamaster maseance maths-snake mcv-1ere mcv-2de mcv-terminale mcv mlds monnaie-xp numerique oral-dnb pad pourcent progression pronote shooter-xy tradmaths zipgrade".split(" ");
+var ALIAS_APERCUS = { terminale: "mcv-terminale", "1ere": "mcv-1ere", "2de": "mcv-2de", "le-numerique-en-francais_eleve.pdf": "numerique" };
+RESSOURCES.forEach(function (it) {
+  var g = it.g || [];
+  if (!it.k) it.k = g.indexOf("Jeu") >= 0 ? "J" : g.indexOf("Évaluation") >= 0 ? "E" : (g.indexOf("Cours") >= 0 || g.indexOf("Révisions") >= 0) ? "C" : "O";
+  var slug = String(it.u || "").replace(/\/$/, "").split("/").pop(); slug = ALIAS_APERCUS[slug] || slug;
+  if (!it.a && APERCUS_XP.indexOf(slug) >= 0) it.a = slug;
+});
+
+/* ===== SECTION : Stockage protégé (repli en mémoire) ===== */
+var memoire = {};
+/* Lit une valeur : localStorage d’abord, sinon la copie en mémoire. */
+function lire(cle) {
+  try { var v = localStorage.getItem(cle); return v === null ? (memoire[cle] || null) : v; }
+  catch (e) { return memoire[cle] || null; }
+}
+/* Écrit une valeur ; false si le navigateur refuse (navigation privée, quota). */
+function ecrire(cle, valeur) {
+  memoire[cle] = valeur;
+  try { localStorage.setItem(cle, valeur); return true; } catch (e) { return false; }
+}
+/* Supprime une valeur. */
+function effacer(cle) { delete memoire[cle]; try { localStorage.removeItem(cle); } catch (e) {} }
+
+/* ===== SECTION : Utilitaires ===== */
+/* Crée un élément (textContent : jamais d’innerHTML avec du texte venant des données). */
+function el(balise, classe, texte) {
+  var n = document.createElement(balise);
+  if (classe) n.className = classe;
+  if (texte !== undefined) n.textContent = texte;
+  return n;
+}
+/* Crée un bouton. */
+function bouton(classe, texte, action) {
+  var b = el("button", classe, texte); b.type = "button";
+  if (action) b.addEventListener("click", action);
+  return b;
+}
+/* Nettoie un texte : espaces multiples réduits. */
+function propre(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+/* Enlève accents et majuscules, pour la recherche. */
+function simple(s) { return propre(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+/* Adresse complète d’une ressource. */
+function adresse(it) { return /^https?:/.test(it.u) ? it.u : (DONNEES.base || "") + it.u; }
+/* Date AAAA-MM-JJ → JJ/MM/AAAA. */
+function dateFr(d) { var p = String(d || "").split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : ""; }
+/* Ouvre une adresse dans un nouvel onglet, sans lien de retour vers cette page. */
+function ouvrirLien(url) {
+  /* (plus de bruit de CD-ROM à l’ouverture d’une ressource : le fond sonore suffit) */
+  var a = document.createElement("a");
+  a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+/* Va vers une page voisine (même onglet). */
+function aller(url) { var u = new URL(url, window.location.href).href; (DANS_CADRE ? window.top : window).location.href = u; } /* dans le moniteur, on quitte le cadre */
+
+/* ===== SECTION : Icônes (dessins originaux en SVG) ===== */
+var ICONES = {
+  ordi: '<image href="icones/22.png" width="32" height="32" style="image-rendering:pixelated"/>',
+  dossier: '<image href="icones/24.png" width="32" height="32" style="image-rendering:pixelated"/>',
+  casier: '<image href="icones/21.png" width="32" height="32" style="image-rendering:pixelated"/>',
+  corbeille: '<image href="icones/6.png" width="32" height="32" style="image-rendering:pixelated"/>',
+  jeu: '<image href="icones/25.png" width="32" height="32" style="image-rendering:pixelated"/>',
+  outil: '<image href="icones/5.png" width="32" height="32" style="image-rendering:pixelated"/>',
+  livre: '<image href="icones/26.png" width="32" height="32" style="image-rendering:pixelated"/>',
+  liste: '<image href="icones/30.png" width="32" height="32" style="image-rendering:pixelated"/>',
+  loupe: '<circle cx="13" cy="13" r="8" fill="#cfe6f5" stroke="#000" stroke-width="2"/><path d="M19 19l9 9" stroke="#000" stroke-width="4"/>',
+  marche: '<circle cx="16" cy="16" r="13" fill="#c8472e" stroke="#fff" stroke-width="2"/><path d="M16 7v9M10.5 10.5a8 8 0 1 0 11 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+  galerie: '<image href="icones/4.png" width="32" height="32" style="image-rendering:pixelated"/>',
+  duel: '<rect x="2" y="6" width="13" height="12" fill="#c0c0c0" stroke="#000"/><rect x="4" y="8" width="9" height="7" fill="#000080"/><rect x="17" y="6" width="13" height="12" fill="#e8e0c8" stroke="#000"/><rect x="19" y="8" width="9" height="7" fill="#222"/><path d="M13 24l3-3 3 3" stroke="#000" fill="none" stroke-width="2"/>',
+  reglages: '<circle cx="16" cy="16" r="9" fill="#c0c0c0" stroke="#000"/><circle cx="16" cy="16" r="3" fill="#000080"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5" stroke="#000" stroke-width="3"/>',
+  aide: '<circle cx="16" cy="16" r="13" fill="#1a3a8a" stroke="#000"/><text x="16" y="23" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff" font-family="Arial">?</text>',
+  info: '<circle cx="16" cy="16" r="13" fill="#1a3a8a" stroke="#000"/><text x="16" y="23" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff" font-family="Arial">i</text>',
+  alerte: '<path d="M16 3l14 25H2z" fill="#e8c020" stroke="#000"/><text x="16" y="25" text-anchor="middle" font-size="18" font-weight="bold" fill="#000" font-family="Arial">!</text>',
+  question: '<circle cx="16" cy="16" r="13" fill="#c0c0c0" stroke="#000"/><text x="16" y="23" text-anchor="middle" font-size="20" font-weight="bold" fill="#000080" font-family="Arial">?</text>',
+  poire: '<defs><clipPath id="cp"><path d="M16 8c-3 0-5 3-5 6 0 2-2 4-3 7-2 5 2 9 8 9s10-4 8-9c-1-3-3-5-3-7 0-3-2-6-5-6z"/></clipPath></defs><g clip-path="url(#cp)"><rect x="0" y="6" width="32" height="4.5" fill="#6cb33f"/><rect x="0" y="10.5" width="32" height="4.5" fill="#f5c400"/><rect x="0" y="15" width="32" height="4.5" fill="#f58a1f"/><rect x="0" y="19.5" width="32" height="4.5" fill="#e03c31"/><rect x="0" y="24" width="32" height="3.5" fill="#8f4fa0"/><rect x="0" y="27.5" width="32" height="4" fill="#2d8fd5"/></g><path d="M16 8c0-3 1-5 3-6" stroke="#333" stroke-width="1.6" fill="none"/><path d="M17 5c2-3 6-3 7-2-1 2-4 4-7 2z" fill="#4f9a2f"/>',
+  petit: '<image href="icones/30.png" width="32" height="32" style="image-rendering:pixelated"/>',
+};
+/* Code SVG d’une icône à la taille voulue (contenu statique, jamais de texte saisi). */
+function svg(nom, t) {
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="' + t + '" height="' + t + '" aria-hidden="true">' + (ICONES[nom] || "") + "</svg>";
+}
+/* Petit élément portant une icône. */
+function iconeEl(nom, t) { var s = el("span"); s.style.display = "inline-flex"; s.innerHTML = svg(nom, t); return s; }
+/* Nom d’icône d’une ressource selon sa famille. */
+function iconeDe(it) { return (FAMILLES[it.k] || FAMILLES.O).icone; }
+
+/* ===== SECTION : Sons de Windows XP (fichiers découpés dans sons/) ===== */
+/* Correspondance son → action. Pour changer un son, il suffit de changer le nom du fichier ici.
+   demarrage : allumage · session : bureau prêt · arret : extinction · fermeture : redémarrage
+   alerte : avertissement · erreur : écran bleu · info : message / succès · question : confirmation
+   refus : action impossible · corbeille : suppression */
+var CLE_SON = "casierimac_v2_son";        /* clé de stockage : appli + version du schéma */
+var sonActif = lire(CLE_SON) !== "off", volumeSon = 0.7, cacheSons = {}, introFinie = false;
+var enDemarrage = true; /* vrai pendant tout le démarrage : seuls les sons de démarrage sont joués (ni clic, ni ventilateur, ni disque) */
+/* Joue un son court (ignoré si le son est coupé ou si le navigateur refuse la lecture automatique). */
+function son(nom) {
+  if (!sonActif) return;
+  if (nom !== "demarrage") { bip(nom); return; }
+  try {
+    var a = cacheSons[nom] || (cacheSons[nom] = new Audio("sons/demarrage-mac.mp3")); /* son de démarrage fourni par Tom */
+    a.volume = Math.min(1, volumeSon * (vols ? vols.i : 0.25)); a.currentTime = 0; var r = a.play(); /* vols.i = curseur « Sons internes du PC » */ if (r && r.catch) r.catch(function () { /* lecture refusée avant un geste : on continue sans */ });
+  } catch (e) { /* audio indisponible */ }
+}
+/* Petits bips synthétisés (aucun fichier) : [fréquence Hz, durée s] ; absence = silence. */
+var BIPS = { alerte: [440, 0.2], erreur: [200, 0.35], refus: [320, 0.14], info: [880, 0.07], question: [660, 0.07], corbeille: [150, 0.12] };
+function bip(nom) {
+  var d = BIPS[nom]; if (!d || enDemarrage) return;
+  var c = audio(); if (!c) return;
+  try {
+    var o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+    o.type = "sine"; o.frequency.value = d[0];
+    g.gain.setValueAtTime(Math.min(1, volumeSon * (vols ? vols.i : 0.1)) * 0.5, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d[1]);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d[1] + 0.02);
+  } catch (e) { /* ignoré */ }
+}
+function basculerSon() {
+  sonActif = !sonActif; ecrire(CLE_SON, sonActif ? "on" : "off");
+  if (!sonActif) { Object.keys(cacheSons).forEach(function (k) { try { cacheSons[k].pause(); } catch (e) { /* ignoré */ } }); arreterAmbiance(); } else { demarrerAmbiance(); son("info"); }
+}
+/* Le moniteur (page parente) peut régler le volume avec ses touches < et >. */
+window.addEventListener("message", function (e) {
+  if (e.origin !== window.location.origin || !e.data || e.data.casier !== "volume") return;
+  var v = +e.data.v; if (v >= 0 && v <= 1) { volumeSon = v; if (amb.gain) amb.gain.gain.value = v;  son("info"); }
+});
+
+/* ===== SECTION : Bruits d’ordinateur d’époque (synthétisés, aucun fichier) : clics de souris, ventilateur, disque dur ===== */
+/* Niveau général des bruits mécaniques (disque dur, disquette, CD-ROM) : volontairement très discret. */
+var NIVEAU_BRUITS = 0.2;
+var ctxAudio = null, amb = { actif: false, noeuds: [], gain: null, tmr: null, audio: null, fond: null, vol: 0.15 }, pcEteint = false;
+function audio() {
+  if (!ctxAudio) { var C = window.AudioContext || window.webkitAudioContext; if (C) { try { ctxAudio = new C(); } catch (e) { ctxAudio = null; } } }
+  if (ctxAudio && ctxAudio.state === "suspended") { try { ctxAudio.resume(); } catch (e) { /* ignoré */ } }
+  return ctxAudio;
+}
+/* Petit bruit sec filtré (base du clic de souris et du tic du disque dur). */
+function tic(f, vol, duree, ou) {
+  if (enDemarrage) return;
+  var c = audio(); if (!c) return;
+  var n = Math.max(8, Math.floor(c.sampleRate * duree)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n * 0.22));
+  var src = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+  src.buffer = b; fl.type = "bandpass"; fl.frequency.value = f; fl.Q.value = 1.1; g.gain.value = vol * volumeSon * NIVEAU_BRUITS;
+  src.connect(fl); fl.connect(g); g.connect(ou || c.destination); src.start();
+}
+/* Clic de souris : appui (un peu grave) et relâchement (plus sec), comme un micro-interrupteur. */
+var clicsWav = {};
+function clicSouris(relache) {
+  if (!sonActif || pcEteint || enDemarrage) return;
+  try { /* vrai bruit de souris (appui puis relâchement), joué depuis un fichier */
+    var k = relache ? "haut" : "bas", a = clicsWav[k] || (clicsWav[k] = new Audio("../../xp/sons/clic-" + k + ".wav"));
+    a.volume = Math.min(1, volumeSon * 0.35 * vols.s); /* 0,35 = niveau du curseur à 100 % (réduit : 1,1 était trop fort) */ a.currentTime = 0; var r = a.play(); if (r && r.catch) r.catch(function () { /* refusé : sans son */ });
+    return;
+  } catch (e) { /* repli : version synthétisée ci-dessous */ }
+  tic(relache ? 3000 : 2000, relache ? 0.28 : 0.42, 0.022);
+  var c = audio(); if (!c) return;
+  var o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+  o.frequency.setValueAtTime(relache ? 1000 : 650, t); o.frequency.exponentialRampToValueAtTime(180, t + 0.02);
+  g.gain.setValueAtTime(0.1 * volumeSon, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.03);
+}
+document.addEventListener("pointerdown", function () { clicSouris(false); }, true);
+document.addEventListener("pointerup", function () { clicSouris(true); }, true);
+/* Quelques tics de disque dur (accès au disque quand on ouvre ou déplace quelque chose). */
+function disque(n) {
+  return; /* désactivé : les accès au disque dur sont dans l’enregistrement « ambiance.mp3 » */
+  if (!sonActif || pcEteint || !amb.actif) return;
+  var i = 0; (function suite() { if (i++ >= n) return; tic(1300 + Math.random() * 500, 0.05, 0.012); setTimeout(suite, 25 + Math.random() * 45); })();
+}
+/* Ronronnement continu : ventilateur (bruit grave bouclé), léger souffle et ronflement de l’alimentation. */
+/* Ronronnement réel : enregistrement de 8 s en boucle (ventilateurs du boîtier et de l’alimentation, disque du CD-ROM, disque dur).
+   Repli sur la synthèse ci-dessous si le fichier ne peut pas être lu. */
+function demarrerAmbiance() {
+  if (amb.actif || !sonActif || pcEteint || enDemarrage) return;
+  try {
+    var A = [new Audio("../../xp/sons/ambiance.mp3"), new Audio("../../xp/sons/ambiance.mp3")], cur = 0, FOND = 6; /* FOND : durée du fondu entre deux tours (s) */
+    A.forEach(function (a) { a.loop = false; a.preload = "auto"; a.volume = 0; a.addEventListener("error", function () { if (amb.audio === A) { arreterAmbiance(); demarrerAmbianceSynthese(); } }); });
+    amb.audio = A; amb.actif = true; amb.vol = AMB_MAX * vols.a; /* niveau discret : le fond sonore ne doit jamais couvrir le reste */
+    var pr = A[0].play(); A[0].volume = volumeSon * amb.vol;
+    if (pr && pr.catch) pr.catch(function () { if (amb.audio === A) arreterAmbiance(); }); /* lecture refusée : on réessaiera au prochain geste */
+    /* Toutes les 80 ms : près de la fin du fichier, le suivant démarre et les volumes se croisent (puissance constante). */
+    amb.fond = setInterval(function () {
+      var a = A[cur], b = A[1 - cur], V = volumeSon * amb.vol;
+      if (!a.duration || isNaN(a.duration)) return;
+      var reste = a.duration - a.currentTime;
+      if (reste <= FOND) {
+        if (b.paused) { b.currentTime = 0; var q = b.play(); if (q && q.catch) q.catch(function () { /* ignoré */ }); }
+        var u = Math.min(1, Math.max(0, 1 - reste / FOND));
+        a.volume = V * Math.cos(u * Math.PI / 2); b.volume = V * Math.sin(u * Math.PI / 2);
+        if (reste <= 0.1) { a.pause(); a.currentTime = 0; cur = 1 - cur; }
+      } else { a.volume = V; }
+    }, 80);
+    (function rodage() { /* de temps en temps, le disque dur s’agite */
+      amb.tmr = setTimeout(function () { disque(2 + Math.floor(Math.random() * 5)); rodage(); }, 2500 + Math.random() * 6000);
+    })();
+  } catch (e) { arreterAmbiance(); demarrerAmbianceSynthese(); }
+}
+/* Version de secours : bruit synthétisé (ventilateur grave + souffle + ronflement). */
+function demarrerAmbianceSynthese() {
+  if (amb.actif || !sonActif || pcEteint) return;
+  var c = audio(); if (!c) return;
+  var len = Math.floor(c.sampleRate * 4), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0), last = 0, i;
+  for (i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+  var raccord = Math.floor(c.sampleRate * 0.25); /* fondu enchaîné pour que la boucle ne « claque » pas */
+  for (i = 0; i < raccord; i++) d[i] = d[i] * (i / raccord) + d[len - raccord + i] * (1 - i / raccord);
+  var mere = c.createGain(); mere.gain.value = volumeSon; mere.connect(c.destination);
+  var s1 = c.createBufferSource(), f1 = c.createBiquadFilter(), g1 = c.createGain();
+  s1.buffer = buf; s1.loop = true; s1.loopEnd = (len - raccord) / c.sampleRate; f1.type = "lowpass"; f1.frequency.value = 520; g1.gain.value = 0.22;
+  s1.connect(f1); f1.connect(g1); g1.connect(mere); s1.start();
+  var s2 = c.createBufferSource(), f2 = c.createBiquadFilter(), g2 = c.createGain();
+  s2.buffer = buf; s2.loop = true; s2.loopEnd = (len - raccord) / c.sampleRate; s2.playbackRate.value = 1.7; f2.type = "highpass"; f2.frequency.value = 1800; g2.gain.value = 0.018;
+  s2.connect(f2); f2.connect(g2); g2.connect(mere); s2.start();
+  var o = c.createOscillator(), go = c.createGain(); o.type = "sine"; o.frequency.value = 100; go.gain.value = 0.012; o.connect(go); go.connect(mere); o.start();
+  amb.noeuds = [s1, s2, o]; amb.gain = mere; amb.actif = true;
+  (function rodage() { /* de temps en temps, le disque dur s’agite */
+    amb.tmr = setTimeout(function () { disque(2 + Math.floor(Math.random() * 5)); rodage(); }, 2500 + Math.random() * 6000);
+  })();
+}
+function arreterAmbiance() {
+  clearTimeout(amb.tmr);
+  clearInterval(amb.fond);
+  if (amb.audio) { amb.audio.forEach(function (a) { try { a.pause(); } catch (e) { /* ignoré */ } }); amb.audio = null; }
+  amb.noeuds.forEach(function (n) { try { n.stop(); } catch (e) { /* ignoré */ } });
+  try { if (amb.gain) amb.gain.disconnect(); } catch (e) { /* ignoré */ }
+  amb.noeuds = []; amb.gain = null; amb.actif = false;
+}
+/* Lecteur de disquette : le bruit de crécelle des têtes qui cherchent la piste (lecture ou écriture d’un fichier). */
+function disquette() {
+  if (!sonActif || pcEteint) return;
+  var c = audio(); if (!c) return;
+  var t = c.currentTime, d = 0.95, o = c.createOscillator(), mod = c.createOscillator(), mg = c.createGain(), f = c.createBiquadFilter(), g = c.createGain();
+  o.type = "sawtooth"; o.frequency.setValueAtTime(95, t); o.frequency.linearRampToValueAtTime(140, t + 0.4); o.frequency.linearRampToValueAtTime(80, t + d);
+  mod.frequency.value = 26; mg.gain.value = 0.5; /* le « brrr » vient de cette modulation rapide */
+  f.type = "bandpass"; f.frequency.value = 900; f.Q.value = 0.9;
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.09 * volumeSon * NIVEAU_BRUITS, t + 0.05); g.gain.setValueAtTime(0.09 * volumeSon * NIVEAU_BRUITS, t + d - 0.15); g.gain.linearRampToValueAtTime(0.0001, t + d);
+  mod.connect(mg); mg.connect(g.gain); o.connect(f); f.connect(g); g.connect(c.destination);
+  o.start(t); mod.start(t); o.stop(t + d); mod.stop(t + d);
+  for (var i = 0; i < 6; i++) setTimeout(function () { tic(1500, 0.12, 0.015); }, 60 + i * 130); /* les pas des têtes */
+}
+/* Lecteur de CD-ROM : la montée en vitesse du disque (sifflement), un souffle régulier, puis la décélération. */
+function cdrom() {
+  if (!sonActif || pcEteint) return;
+  var c = audio(); if (!c) return;
+  var t = c.currentTime, d = 2.2, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+  o.type = "triangle"; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(1500, t + 1.1); o.frequency.setValueAtTime(1500, t + 1.5); o.frequency.exponentialRampToValueAtTime(260, t + d);
+  f.type = "lowpass"; f.frequency.value = 2600;
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.05 * volumeSon * NIVEAU_BRUITS, t + 0.6); g.gain.setValueAtTime(0.05 * volumeSon * NIVEAU_BRUITS, t + 1.5); g.gain.linearRampToValueAtTime(0.0001, t + d);
+  o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.05);
+  setTimeout(function () { disque(5); }, 1300); /* la lecture commence : quelques accès */
+}
+/* L’ordinateur « tourne » dès le premier geste (appui sur le bouton marche). */
+function geste1() { demarrerAmbiance(); if (amb.actif) { document.removeEventListener("pointerdown", geste1, true); document.removeEventListener("keydown", geste1, true); } }
+document.addEventListener("pointerdown", geste1, true); document.addEventListener("keydown", geste1, true);
+
+/* ===== SECTION : Gestionnaire de fenêtres ===== */
+var fenetres = [], zMax = 10, actif = null;
+var bureau = document.getElementById("bureau");
+var barreTaches = document.getElementById("taches");
+
+/* Fenêtre visible la plus haute (pour l’activer après une fermeture). */
+function fenetreDuDessus() {
+  var m = null;
+  fenetres.forEach(function (f) { if (!f.min && (!m || +f.el.style.zIndex > +m.el.style.zIndex)) m = f; });
+  return m;
+}
+/* Met une fenêtre au premier plan. */
+function activer(f) {
+  zMax++; f.el.style.zIndex = zMax; actif = f;
+  fenetres.forEach(function (g) {
+    g.el.classList.toggle("inactive", g !== f);
+    g.tache.classList.toggle("appuye", g === f && !g.min);
+  });
+}
+/* Réduit dans la barre des tâches. */
+function reduire(f) {
+  f.min = true; f.el.style.display = "none"; f.tache.classList.remove("appuye");
+  var d = fenetreDuDessus(); if (d) activer(d); else actif = null;
+}
+/* Restaure une fenêtre réduite. */
+function restaurer(f) { f.min = false; f.el.style.display = ""; activer(f); }
+/* Agrandit / rétablit. */
+function basculerMax(f) {
+  f.max = !f.max; f.el.classList.toggle("max", f.max);
+  f.btMax.textContent = f.max ? "❐" : "□"; f.btMax.setAttribute("aria-label", f.max ? "Restaurer" : "Agrandir");
+}
+/* Ferme une fenêtre. */
+function fermer(f) {
+  var i = fenetres.indexOf(f); if (i < 0) return;
+  fenetres.splice(i, 1); f.el.remove(); f.tache.remove();
+  var d = fenetreDuDessus(); if (d) activer(d); else actif = null;
+}
+/* Déplacement par la barre de titre. */
+function brancherGlisser(f) {
+  f.barre.addEventListener("pointerdown", function (e) {
+    if (e.target.closest("button") || f.max) return;
+    var dx = e.clientX - f.el.offsetLeft, dy = e.clientY - f.el.offsetTop;
+    try { f.barre.setPointerCapture(e.pointerId); } catch (x) {}
+    function bouge(ev) {
+      f.el.style.left = Math.max(-f.el.offsetWidth + 60, Math.min(ev.clientX - dx, window.innerWidth - 60)) + "px";
+      f.el.style.top = Math.max(0, Math.min(ev.clientY - dy, window.innerHeight - HAUTEUR_BARRE - 20)) + "px";
+    }
+    function fin() {
+      f.barre.removeEventListener("pointermove", bouge);
+      f.barre.removeEventListener("pointerup", fin);
+      f.barre.removeEventListener("pointercancel", fin);
+    }
+    f.barre.addEventListener("pointermove", bouge);
+    f.barre.addEventListener("pointerup", fin);
+    f.barre.addEventListener("pointercancel", fin);
+  });
+}
+/* Redimensionnement par le coin. */
+function brancherRedim(f, p) {
+  p.addEventListener("pointerdown", function (e) {
+    e.stopPropagation();
+    var x0 = e.clientX, y0 = e.clientY, w0 = f.el.offsetWidth, h0 = f.el.offsetHeight;
+    try { p.setPointerCapture(e.pointerId); } catch (x) {}
+    function bouge(ev) {
+      f.el.style.width = Math.max(240, w0 + ev.clientX - x0) + "px";
+      f.el.style.height = Math.max(160, h0 + ev.clientY - y0) + "px";
+    }
+    function fin() {
+      p.removeEventListener("pointermove", bouge); p.removeEventListener("pointerup", fin); p.removeEventListener("pointercancel", fin);
+    }
+    p.addEventListener("pointermove", bouge); p.addEventListener("pointerup", fin); p.addEventListener("pointercancel", fin);
+  });
+}
+/* Ouvre une fenêtre. Options : id (instance unique), titre, icone, l, h, redim, boite, centre, contenu(corps, f). */
+/* Abscisse de départ des fenêtres : à droite des colonnes d’icônes du bureau (leur nombre dépend de la hauteur de l’écran). */
+function abscisseBase() { return 16; } /* les icônes sont à droite : les fenêtres s’ouvrent à gauche */
+function ouvrirFenetre(o) {
+  if (o.id) {
+    for (var i = 0; i < fenetres.length; i++) if (fenetres[i].id === o.id) { restaurer(fenetres[i]); return fenetres[i]; }
+  }
+  var f = { id: o.id || null, max: false, min: false, opt: o };
+  var L = Math.min(o.l || 420, window.innerWidth - 8), H = Math.min(o.h || 320, window.innerHeight - HAUTEUR_BARRE - 8);
+  var n = fenetres.length % 7;
+  var x = o.centre ? (window.innerWidth - L) / 2 : Math.max(0, Math.min(abscisseBase() + n * 28, window.innerWidth - L - 4)); /* on laisse les icônes du bureau visibles */
+  var y = o.centre ? (window.innerHeight - HAUTEUR_BARRE - H) / 2 : Math.max(0, Math.min(30 + n * 28, window.innerHeight - HAUTEUR_BARRE - H - 4));
+  f.el = el("div", "fenetre relief");
+  f.el.setAttribute("role", "group"); f.el.setAttribute("aria-label", o.titre);
+  f.el.style.cssText = "left:" + x + "px;top:" + y + "px;width:" + L + "px;" + (o.h ? "height:" + H + "px;" : "");
+  f.barre = el("div", "titre");
+  f.barre.appendChild(iconeEl(o.icone || "petit", 16));
+  f.barre.appendChild(el("span", "txt", o.titre));
+  if (!o.boite) {
+    var bm = bouton("relief bt", "_", function () { reduire(f); }); bm.setAttribute("aria-label", "Réduire");
+    f.btMax = bouton("relief bt", "□", function () { basculerMax(f); }); f.btMax.setAttribute("aria-label", "Agrandir");
+    f.barre.appendChild(bm);
+    if (o.redim !== false) f.barre.appendChild(f.btMax);
+    f.barre.addEventListener("dblclick", function (e) { if (o.redim !== false && !e.target.closest("button")) basculerMax(f); });
+  }
+  var bf = bouton("relief bt fermer", "×", function () { fermer(f); }); bf.setAttribute("aria-label", "Fermer");
+  f.barre.appendChild(bf);
+  f.el.appendChild(f.barre);
+  f.corps = el("div", "corps"); f.el.appendChild(f.corps);
+  if (o.redim !== false && !o.boite) { var p = el("div", "poignee"); f.el.appendChild(p); brancherRedim(f, p); }
+  f.tache = bouton("relief tache", "", function () { if (f.min) restaurer(f); else if (actif === f) reduire(f); else activer(f); });
+  f.tache.appendChild(iconeEl(o.icone || "petit", 16)); f.tache.appendChild(el("span", "", o.titre));
+  barreTaches.appendChild(f.tache);
+  f.el.addEventListener("pointerdown", function () { if (actif !== f) activer(f); }, true);
+  bureau.appendChild(f.el); fenetres.push(f); disque(3);
+  brancherGlisser(f); activer(f);
+  if (window.innerWidth < 600 && o.redim !== false && !o.boite) basculerMax(f); /* petit écran : plein cadre */
+  if (o.contenu) o.contenu(f.corps, f);
+  return f;
+}
+/* Boîte de message. boutons : [{t, f}] ; icone : info | alerte | question. */
+function boite(titre, texte, icone, boutons, sonNom) {
+  boutons = boutons || [{ t: "OK" }];
+  son(sonNom || { alerte: "alerte", question: "question", info: "info" }[icone || "info"] || "info");
+  return ouvrirFenetre({
+    titre: titre, icone: icone || "info", boite: true, centre: true, l: 340, redim: false,
+    contenu: function (corps, f) {
+      var haut = el("div", "boite"); haut.appendChild(iconeEl(icone || "info", 32)); haut.appendChild(el("p", "", texte)); corps.appendChild(haut);
+      var bas = el("div", "boutons");
+      boutons.forEach(function (b, i) {
+        var bt = bouton("relief btn", b.t, function () { fermer(f); if (b.f) b.f(); });
+        bas.appendChild(bt); if (i === 0) setTimeout(function () { bt.focus(); }, 0);
+      });
+      corps.appendChild(bas);
+    }
+  });
+}
+
+/* ===== SECTION : Plein écran, tags et description longue (v1.2) ===== */
+/* Plein écran : les navigateurs l’interdisent sans geste de l’utilisateur(trice) ;
+   on le demande donc au premier clic ou à la première touche. Échap pour quitter. */
+var DANS_CADRE = (function () { try { return window.parent !== window; } catch (e) { return true; } })(); /* page affichée dans le moniteur */
+function basculerPlein() {
+  if (DANS_CADRE) { try { window.parent.postMessage({ casier: "plein" }, window.location.origin); } catch (e) { /* ignoré */ } return; }
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+  } catch (e) { /* plein écran indisponible : on continue sans */ }
+}
+var pleinTente = false;
+function premierGeste() {
+  if (pleinTente || DANS_CADRE) return; pleinTente = true; /* dans le moniteur, le cadre s’en charge */
+  try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}); } catch (e) { /* ignoré */ }
+}
+document.addEventListener("pointerdown", premierGeste, true);
+document.addEventListener("keydown", premierGeste, true);
+/* Pastilles des mots-clés d’une ressource (texte simple, jamais de HTML). */
+function puces(it) {
+  var d = el("div", "puces");
+  (it.g || []).forEach(function (m) { d.appendChild(el("span", "puce", propre(m))); });
+  return d;
+}
+/* Description longue (texte simple de data-casier.js) : titres, listes et paragraphes. */
+function descriptionLongue(parent, it) {
+  var ul = null;
+  String(it.l || it.x || "").split("\n").forEach(function (ligne) {
+    ligne = ligne.trim(); if (!ligne) return;
+    if (ligne.indexOf("- ") === 0) { if (!ul) { ul = el("ul"); parent.appendChild(ul); } ul.appendChild(el("li", "", propre(ligne.slice(2)))); return; }
+    ul = null;
+    if (ligne.indexOf("## ") === 0) parent.appendChild(el("h4", "", propre(ligne.slice(3))));
+    else if (/^[←-⯿\uD83C-\uDBFF]/.test(ligne) && ligne.length < 70) parent.appendChild(el("h4", "", propre(ligne)));
+    else parent.appendChild(el("p", "", propre(ligne)));
+  });
+}
+
+/* ===== SECTION : Petits logiciels d’époque (logiciels.js) ===== */
+if (window.LOGICIELS) { ICONES.demineur = LOGICIELS.icones.demineur; ICONES.musique = LOGICIELS.icones.musique; }
+/* Démineur : jeu de réflexion classique, dessiné dans logiciels.js. */
+function ouvrirDemineur() {
+  if (!window.LOGICIELS) { boite("Le fichier logiciels.js est introuvable : vérifie qu’il est à côté des dossiers 98, xp et macintosh.", "alerte"); return; }
+  ouvrirFenetre({ id: "demineur", titre: "Démineur", icone: "demineur", l: 320, h: 430, contenu: function (corps) { LOGICIELS.demineur(corps, "win"); } });
+}
+/* Lecteur audio : mélodies originales fabriquées par Web Audio (aucun fichier musical). */
+function ouvrirLecteur() {
+  if (!window.LOGICIELS) { boite("Le fichier logiciels.js est introuvable : vérifie qu’il est à côté des dossiers 98, xp et macintosh.", "alerte"); return; }
+  ouvrirFenetre({ id: "lecteur", titre: "Lecteur audio", icone: "musique", l: 360, h: 470, contenu: function (corps) { LOGICIELS.lecteur(corps, "win"); } });
+}
+
+/* ===== SECTION : Icônes cliquables ===== */
+/* Crée une icône : un clic sélectionne, double-clic ou Entrée ouvre. */
+function creerIcone(parent, nom, libelle, action) {
+  var b = bouton("ico", "");
+  b.appendChild(iconeEl(nom, 64)); b.appendChild(el("span", "lib", libelle));
+  b.addEventListener("click", function () {
+    var s = parent.querySelectorAll(".ico.sel"); for (var i = 0; i < s.length; i++) s[i].classList.remove("sel");
+    b.classList.add("sel");
+  });
+  b.addEventListener("dblclick", action);
+  b.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); action(); } });
+  parent.appendChild(b);
+  return b;
+}
+
+/* ===== SECTION : Menus déroulants ===== */
+var menusOuverts = [];
+/* Ferme tous les menus et le menu Démarrer. */
+function fermerMenus() {
+  menusOuverts.forEach(function (m) { m.liste.hidden = true; m.bouton.classList.remove("ouvert"); });
+  fermerDemarrer();
+}
+/* Barre de menus. menus : [{t, items:[{t, f} | "-"]}] */
+function barreMenu(menus) {
+  var barre = el("div", "barre-menu");
+  menus.forEach(function (m) {
+    var bloc = el("div", "mb"), bt = bouton("menu-btn", m.t), liste = el("div", "liste-menu relief"); liste.hidden = true;
+    m.items.forEach(function (it) {
+      if (it === "-") { liste.appendChild(el("hr")); return; }
+      liste.appendChild(bouton("", it.t, function () { fermerMenus(); it.f(); }));
+    });
+    bt.addEventListener("click", function () {
+      var ouvert = !liste.hidden; fermerMenus();
+      if (!ouvert) { liste.hidden = false; bt.classList.add("ouvert"); }
+    });
+    menusOuverts.push({ liste: liste, bouton: bt });
+    bloc.appendChild(bt); bloc.appendChild(liste); barre.appendChild(bloc);
+  });
+  return barre;
+}
+
+/* ===== SECTION : Fiche d’une ressource (fenêtre « Propriétés ») ===== */
+function ouvrirFiche(it) {
+  ouvrirFenetre({
+    id: "fiche-" + it.u, titre: "Propriétés de " + propre(it.t), icone: iconeDe(it), l: 580, h: 560, redim: false,
+    contenu: function (corps, f) {
+      var onglets = el("div", "onglets"); onglets.setAttribute("role", "tablist");
+      var general = el("div", "panneau"), desc = el("div", "panneau desc"), apercu = el("div", "panneau");
+      /* Onglet Général */
+      var tete = el("div", "fiche-tete"); tete.appendChild(iconeEl(iconeDe(it), 32)); tete.appendChild(el("span", "", propre(it.t)));
+      general.appendChild(tete);
+      general.appendChild(el("p", "", propre(it.x)));
+      var dl = el("dl");
+      [["Type", (FAMILLES[it.k] || {}).nom || "Autre"], ["Version", it.v ? it.v : "non précisée"], ["Modifié le", dateFr(it.d)],
+       ["Mots-clés", (it.g || []).join(", ")], ["Adresse", adresse(it)]].forEach(function (c) {
+        dl.appendChild(el("dt", "", c[0])); dl.appendChild(el("dd", "", c[1]));
+      });
+      general.appendChild(dl);
+      descriptionLongue(desc, it);
+      /* Onglet Aperçu : couverture si elle est dans le dépôt, sinon message */
+      var srcImg = vignetteDe(it) || (it.i ? "../../" + it.i : null);
+      if (srcImg) {
+        var img = el("img", "apercu"); img.alt = "Aperçu de " + propre(it.t); img.src = srcImg;
+        apercu.appendChild(img);
+      } else {
+        apercu.appendChild(el("p", "", "Pas d’aperçu pour ce fichier."));
+      }
+      var panneaux = [general, desc, apercu];
+      /* Bascule d’onglet */
+      function choisir(n) {
+        panneaux.forEach(function (p, i) { p.hidden = i !== n; });
+        [].forEach.call(onglets.children, function (b, i) { b.setAttribute("aria-selected", i === n ? "true" : "false"); });
+      }
+      ["Général", "Description", "Aperçu"].forEach(function (nom, i) {
+        var b = bouton("onglet", nom, function () { choisir(i); }); b.setAttribute("role", "tab"); onglets.appendChild(b);
+      });
+      corps.appendChild(puces(it)); corps.appendChild(onglets); corps.appendChild(general); corps.appendChild(desc); corps.appendChild(apercu); choisir(srcImg ? 2 : 1);
+      var bas = el("div", "boutons");
+      var ouvrir = bouton("relief btn", "Ouvrir", function () { ouvrirLien(adresse(it)); });
+      bas.appendChild(ouvrir); bas.appendChild(bouton("relief btn", "Fermer", function () { fermer(f); }));
+      corps.appendChild(bas);
+      setTimeout(function () { ouvrir.focus(); }, 0);
+    }
+  });
+}
+
+/* ===== SECTION : Explorateur (dossier du casier) ===== */
+/* Ressources d’une famille (ou toutes), triées. */
+function liste(cat, tri) {
+  var r = RESSOURCES.filter(function (it) { return !cat || it.k === cat; });
+  var cle = tri.cle, sens = tri.sens;
+  r.sort(function (a, b) {
+    var x = cle === "t" ? simple(a.t) : (a[cle] || ""), y = cle === "t" ? simple(b.t) : (b[cle] || "");
+    return (x < y ? -1 : x > y ? 1 : 0) * sens;
+  });
+  return r;
+}
+/* Ouvre un dossier : cat = J, O, C, E ; null = racine. */
+function ouvrirDossier(cat) {
+  var nom = cat ? FAMILLES[cat].nom : "Mon Casier";
+  ouvrirFenetre({
+    titre: nom, icone: cat ? FAMILLES[cat].icone : "casier", l: 680, h: 460,
+    contenu: function (corps, f) {
+      var vue = "vignettes", tri = { cle: "d", sens: -1 }, choix = null;
+      var zone = el("div", "zone creux"), statut = el("div", "statut"), etat = el("span", "creux", "");
+      /* Redessine le contenu selon la vue choisie. */
+      function dessiner() {
+        zone.textContent = "";
+        if (!cat) {                                   /* racine : les dossiers et les outils du bureau */
+          var g = el("div", "vue-icones");
+          ORDRE_FAMILLES.forEach(function (k) { creerIcone(g, FAMILLES[k].icone === "jeu" ? "dossier" : "dossier", FAMILLES[k].nom, function () { ouvrirDossier(k); }); });
+          creerIcone(g, "loupe", "Rechercher", ouvrirRecherche);
+          creerIcone(g, "galerie", "Galerie", ouvrirGalerie);
+          creerIcone(g, "duel", "Duel", ouvrirDuel);
+          zone.appendChild(g); etat.textContent = "7 objet(s)"; return;
+        }
+        var r = liste(cat, tri);
+        etat.textContent = r.length + " objet(s)";
+        if (vue === "vignettes") {
+          var gv = el("div", "vignettes");
+          r.forEach(function (it) { lierRes(creerVignette(gv, it, function () { ouvrirFiche(it); }), it); });
+          zone.appendChild(gv);
+        } else if (vue === "details") {
+          var t = el("table", "det"), tete = el("tr");
+          [["t", "Nom"], ["v", "Version"], ["d", "Modifié le"]].forEach(function (c) {
+            var th = el("th"), b = bouton("relief", c[1] + (tri.cle === c[0] ? (tri.sens > 0 ? " ▲" : " ▼") : ""), function () {
+              tri = { cle: c[0], sens: tri.cle === c[0] ? -tri.sens : 1 }; dessiner();
+            });
+            th.appendChild(b); tete.appendChild(th);
+          });
+          t.appendChild(tete);
+          r.forEach(function (it) {
+            var tr = el("tr"); tr.tabIndex = 0;
+            var c1 = el("td"); c1.appendChild(iconeEl(iconeDe(it), 16)); c1.appendChild(document.createTextNode(propre(it.t)));
+            tr.appendChild(c1); tr.appendChild(el("td", "", it.v || "—")); tr.appendChild(el("td", "", dateFr(it.d)));
+            tr.addEventListener("click", function () { var s = t.querySelector("tr.sel"); if (s) s.classList.remove("sel"); tr.classList.add("sel"); });
+            tr.addEventListener("dblclick", function () { ouvrirFiche(it); }); lierRes(tr, it);
+            tr.addEventListener("keydown", function (e) { if (e.key === "Enter") ouvrirFiche(it); });
+            t.appendChild(tr);
+          });
+          zone.appendChild(t);
+        } else {
+          var cont = el("div", vue === "liste" ? "vue-liste" : "vue-icones");
+          r.forEach(function (it) {
+            var b = creerIcone(cont, iconeDe(it), propre(it.t), function () { ouvrirFiche(it); }); lierRes(b, it);
+            if (vue === "liste") { var ic = b.firstChild; ic.innerHTML = svg(iconeDe(it), 16); }
+          });
+          zone.appendChild(cont);
+        }
+        if (!r.length) zone.appendChild(el("p", "", "Ce dossier est vide."));
+      }
+      var menus = [
+        { t: "Fichier", items: [{ t: "Rechercher…", f: ouvrirRecherche }, "-", { t: "Fermer", f: function () { fermer(f); } }] }
+      ];
+      if (cat) menus.push({ t: "Affichage", items: [
+        { t: "Vignettes", f: function () { vue = "vignettes"; dessiner(); } },
+        { t: "Grandes icônes", f: function () { vue = "icones"; dessiner(); } },
+        { t: "Liste", f: function () { vue = "liste"; dessiner(); } },
+        { t: "Détails", f: function () { vue = "details"; dessiner(); } }
+      ] });
+      menus.push({ t: "?", items: [{ t: "À propos du Casier iMac", f: ouvrirAPropos }] });
+      corps.appendChild(barreMenu(menus));
+      var adr = el("div", "adresse"); adr.appendChild(el("span", "", "Adresse"));
+      adr.appendChild(el("span", "champ creux", "Casier" + (cat ? " : " + nom : "")));
+      corps.appendChild(adr); corps.appendChild(zone);
+      statut.appendChild(etat); corps.appendChild(statut);
+      dessiner();
+    }
+  });
+}
+
+
+/* ===== SECTION : Aperçus (vignettes) et galerie ===== */
+/* Adresse de la composition d’une ressource (dossier apercus/), ou null s’il n’y en a pas. */
+function vignetteDe(it) { return it.i ? "../../" + it.i : null; } /* composition XP si elle existe, sinon la couverture */
+/* Carte « vignette » : grande image + titre ; une icône remplace l’image si elle est absente. */
+function creerVignette(parent, it, action) {
+  var b = bouton("vig", ""), im = el("span", "im"), src = vignetteDe(it);
+  if (src) {
+    var img = el("img"); img.alt = ""; img.loading = "lazy"; img.src = src;
+    img.addEventListener("error", function () { img.remove(); im.appendChild(iconeEl(iconeDe(it), 40)); });
+    im.appendChild(img);
+  } else im.appendChild(iconeEl(iconeDe(it), 40));
+  b.appendChild(im); b.appendChild(el("span", "lib", propre(it.t)));
+  b.addEventListener("click", function () {
+    var s = parent.querySelectorAll(".vig.sel"); for (var i = 0; i < s.length; i++) s[i].classList.remove("sel");
+    b.classList.add("sel");
+  });
+  b.addEventListener("dblclick", action);
+  b.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); action(); } });
+  parent.appendChild(b);
+  return b;
+}
+/* Galerie : diaporama de tous les aperçus (flèches du clavier, bouton Diaporama pour l’automatique). */
+function ouvrirGalerie() {
+  var liste = RESSOURCES.filter(function (it) { return vignetteDe(it); });
+  if (!liste.length) { boite("Galerie", "Aucun aperçu n’est disponible.", "info"); return; }
+  ouvrirFenetre({
+    id: "galerie", titre: "Galerie du casier", icone: "galerie", l: 780, h: 560,
+    contenu: function (corps, f) {
+      var i = 0, minuteur = null, scene = el("div", "scene"), img = el("img"), legende = el("div", "legende"), compteur = el("div", "legende");
+      scene.appendChild(img);
+      /* Affiche l’aperçu numéro n (boucle sans fin). */
+      function montrer(n) {
+        i = (n + liste.length) % liste.length; var it = liste[i];
+        img.src = vignetteDe(it); img.alt = "Aperçu de " + propre(it.t);
+        legende.textContent = propre(it.t) + " — " + ((FAMILLES[it.k] || {}).nom || "");
+        compteur.textContent = (i + 1) + " / " + liste.length;
+      }
+      /* Arrête le diaporama automatique. */
+      function arreter() { if (minuteur) { clearInterval(minuteur); minuteur = null; bPlay.textContent = "Diaporama"; } }
+      var bPlay = bouton("relief btn", "Diaporama", function () {
+        if (minuteur) { arreter(); return; }
+        minuteur = setInterval(function () { if (fenetres.indexOf(f) < 0) { clearInterval(minuteur); return; } montrer(i + 1); }, 3500); /* ms entre deux aperçus */
+        bPlay.textContent = "Pause";
+      });
+      var bas = el("div", "boutons");
+      bas.appendChild(bouton("relief btn", "◀ Précédent", function () { arreter(); montrer(i - 1); }));
+      bas.appendChild(bPlay);
+      bas.appendChild(bouton("relief btn", "Suivant ▶", function () { arreter(); montrer(i + 1); }));
+      bas.appendChild(bouton("relief btn", "Fiche…", function () { ouvrirFiche(liste[i]); }));
+      corps.appendChild(scene); corps.appendChild(legende); corps.appendChild(compteur); corps.appendChild(bas);
+      f.el.setAttribute("tabindex", "-1");
+      f.el.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { arreter(); montrer(i + 1); } else if (e.key === "ArrowLeft") { arreter(); montrer(i - 1); }
+      });
+      montrer(0);
+    }
+  });
+}
+
+/* ===== SECTION : Autres thèmes (choix des versions du casier, présentées à la façon de l’Explorateur XP) ===== */
+var THEMES_XP = [
+  ["Windows 98", "98", "../../98/", "Bureau turquoise, fenêtres grises en relief, Démineur et Lecteur audio."],
+  ["iMac G3 (Mac OS 9)", "imac", "../", "Écran de verre bleu, fenêtres Platinum, menu poire et son de démarrage."],
+  ["Windows XP dans un vieux moniteur", "xp", "../../xp/v2/", "Cette version : dossiers, icônes déplaçables, démineur, musique et sons."],
+  ["Macintosh années 2000", "macintosh", "../../macintosh/", "Fenêtres arrondies, dock, poire multicolore et grand « hello »."],
+  ["Macintosh classique", "classique", "../../macintosh/classique/", "Noir et blanc, fenêtres rayées, barre de menus blanche."],
+  ["Windows 3.1", "w31", "../../w31/", "Fenêtres plates à cadre épais, Gestionnaire de programmes."],
+  ["Workbench", "amiga", "../../amiga/", "Écran bleu, barre d’écran en haut, disquette à insérer."],
+  ["BeOS", "beos", "../../beos/", "Fenêtres gris clair à onglet jaune, formes nettes."],
+  ["Minitel 3615 CASIER", "minitel", "../../minitel/", "Écran 40 colonnes, menus numérotés, touches du Minitel."],
+  ["Terminal ambre", "apple2", "../../apple2/", "Phosphore ambre, commandes CATALOG et RUN."],
+  ["Console C64", "c64", "../../c64/", "Écran bleu, READY. et curseur clignotant."],
+  ["Horizon (moderne)", "horizon", "../../horizon/", "Site vitrine animé, galerie horizontale."],
+  ["Atomique (années 50)", "atomique", "../../atomique/", "Le futur vu depuis 1957, machines imaginaires."]
+];
+/* Fenêtre « Autres thèmes » : une vignette par version ; double-clic (ou Entrée) pour l’ouvrir. */
+function ouvrirThemes() {
+  ouvrirFenetre({
+    id: "themes", titre: "Autres thèmes du casier", icone: "dossier", l: 700, h: 470,
+    contenu: function (corps) {
+      var zone = el("div", "zone creux"), statut = el("div", "statut"), etat = el("span", "creux", "Choisis une version, puis double-clique.");
+      var gv = el("div", "vignettes");
+      THEMES_XP.forEach(function (t) {
+        var it = { t: t[0], i: "themes/" + t[1] + ".webp", k: "O" };
+        var b = creerVignette(gv, it, function () { aller(t[2]); });
+        b.addEventListener("click", function () { etat.textContent = t[3]; });
+        b.addEventListener("focus", function () { etat.textContent = t[3]; });
+      });
+      zone.appendChild(gv); statut.appendChild(etat);
+      corps.appendChild(zone); corps.appendChild(statut);
+    }
+  });
+}
+
+/* ===== SECTION : Recherche ===== */
+function ouvrirRecherche() {
+  ouvrirFenetre({
+    id: "recherche", titre: "Rechercher : Fichiers", icone: "loupe", l: 520, h: 380,
+    contenu: function (corps) {
+      var champ = el("input"); champ.type = "text"; champ.setAttribute("role", "searchbox"); champ.setAttribute("inputmode", "search"); champ.setAttribute("aria-autocomplete", "none"); champ.setAttribute("autocomplete", "off"); champ.setAttribute("autocapitalize", "off"); champ.setAttribute("autocorrect", "off"); champ.spellcheck = false; champ.name = "casier-recherche-" + Math.random().toString(36).slice(2, 8); champ.setAttribute("data-lpignore", "true"); champ.setAttribute("data-1p-ignore", "true"); champ.setAttribute("data-bwignore", "true"); champ.setAttribute("data-form-type", "other"); champ.readOnly = true; champ.addEventListener("focus", function () { champ.readOnly = false; }); champ.addEventListener("pointerdown", function () { champ.readOnly = false; }); champ.className = "creux"; champ.setAttribute("aria-label", "Mot à chercher");
+      champ.placeholder = "Un titre, un mot-clé, un niveau…";
+      var zone = el("div", "zone creux"), etat = el("span", "creux", "");
+      /* Filtre les ressources sur le titre, la description et les mots-clés. */
+      function chercher() {
+        var mots = simple(champ.value).split(" ").filter(Boolean); zone.textContent = "";
+        var r = RESSOURCES.filter(function (it) {
+          var texte = simple(it.t + " " + it.x + " " + (it.g || []).join(" "));
+          return mots.every(function (m) { return texte.indexOf(m) >= 0; });
+        });
+        var cont = el("div", "vue-liste");
+        r.forEach(function (it) { var b = creerIcone(cont, iconeDe(it), propre(it.t), function () { ouvrirFiche(it); }); b.firstChild.innerHTML = svg(iconeDe(it), 16); });
+        zone.appendChild(cont);
+        if (!r.length) zone.appendChild(el("p", "", "Aucun fichier ne correspond."));
+        etat.textContent = r.length + " fichier(s) trouvé(s)";
+      }
+      var haut = el("div", "recherche"); haut.appendChild(el("span", "", "Rechercher :")); haut.appendChild(champ);
+      haut.appendChild(bouton("relief btn", "Chercher", chercher));
+      champ.addEventListener("input", chercher);
+      champ.addEventListener("keydown", function (e) { if (e.key === "Enter") chercher(); });
+      corps.appendChild(haut); corps.appendChild(zone);
+      var st = el("div", "statut"); st.appendChild(etat); corps.appendChild(st);
+      chercher(); setTimeout(function () { champ.focus(); }, 0);
+    }
+  });
+}
+
+/* ===== SECTION : Duel Windows XP contre Macintosh ===== */
+/* Lit le score du duel (valeurs bornées, repli à zéro si le stockage est invalide). */
+function scoreDuel() {
+  try {
+    var s = JSON.parse(lire(CLE_DUEL) || "{}");
+    var w = Math.max(0, Math.min(9999, parseInt(s.w, 10) || 0)), m = Math.max(0, Math.min(9999, parseInt(s.m, 10) || 0));
+    return { w: w, m: m };
+  } catch (e) { return { w: 0, m: 0 }; }
+}
+/* Ouvre la fenêtre du duel. */
+function ouvrirDuel() {
+  ouvrirFenetre({
+    id: "duel", titre: "Duel.exe", icone: "duel", l: 400, h: 300, redim: false,
+    contenu: function (corps) {
+      var cadre = el("div", "duel");
+      cadre.appendChild(el("p", "", "Windows XP contre Macintosh : qui sera le vainqueur ?"));
+      var bas = el("div", "boutons"), res = el("div");
+      /* Affiche les scores enregistrés sur cet ordinateur. */
+      function montrer() {
+        var s = scoreDuel(), total = s.w + s.m; res.textContent = "";
+        if (!total) { res.appendChild(el("p", "", "Aucun vote pour l’instant (les votes restent sur cet ordinateur).")); return; }
+        res.appendChild(el("p", "", "Windows XP : " + s.w + " vote(s) — Macintosh : " + s.m + " vote(s)"));
+        var b = el("div", "barre-duel creux"), i1 = el("i"), i2 = el("i");
+        i1.style.cssText = "background:#000080;width:" + Math.round(s.w / total * 100) + "%"; i2.style.cssText = "background:#555;width:" + Math.round(s.m / total * 100) + "%";
+        b.appendChild(i1); b.appendChild(i2); res.appendChild(b);
+        res.appendChild(el("p", "", "Bleu : Windows XP · Gris : Macintosh"));
+      }
+      /* Enregistre un vote puis réagit. */
+      function voter(cle) {
+        var s = scoreDuel(); s[cle]++; ecrire(CLE_DUEL, JSON.stringify(s)); montrer();
+        if (cle === "w") ecranBleu(); else boite("Duel", "Bon choix : Macintosh gagne ! Va voir sa version du casier.", "info", [{ t: "Aller voir", f: function () { aller("../../macintosh/"); } }, { t: "Rester ici" }]);
+      }
+      bas.appendChild(bouton("relief btn", "Windows XP", function () { voter("w"); }));
+      bas.appendChild(bouton("relief btn", "Macintosh", function () { voter("m"); }));
+      cadre.appendChild(bas); cadre.appendChild(res); corps.appendChild(cadre); montrer();
+    }
+  });
+}
+var ecranBleuEl = document.getElementById("bleu");
+/* Affiche l’écran bleu humoristique. */
+function ecranBleu() { son("erreur"); ecranBleuEl.hidden = false; ecranBleuEl.focus(); }
+ecranBleuEl.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") aller("../../macintosh/");
+  else if (e.key === "Escape") ecranBleuEl.hidden = true;
+});
+ecranBleuEl.addEventListener("click", function () { ecranBleuEl.hidden = true; });
+
+/* ===== SECTION : À propos et confidentialité ===== */
+function ouvrirAPropos() {
+  ouvrirFenetre({
+    id: "apropos", titre: "À propos du Casier iMac", icone: "info", l: 460, h: 440, redim: false,
+    contenu: function (corps, f) {
+      var z = el("div", "panneau"); z.style.margin = "4px 6px 0";
+      [
+        "Casier iMac — version 1.0.0, V4 du Casier Pédagogique Numérique (bureau Platinum).",
+        "Auteur : Tom Rougeaud. Réalisé avec l’aide de l’IA : " + NOM_MODELE + ". Licence : CC BY-NC 4.0.",
+        "Photo des fiches publiées au " + dateFr(DONNEES.date) + " (" + RESSOURCES.length + " ressources). La liste est lue dans le fichier data-casier.js : elle ne se met pas à jour toute seule.",
+        "Les aperçus sont des compositions faites à partir de captures des applis (dossier apercus/) ; les fiches sans aperçu ont une icône.",
+        "Fond d’écran : motif bleu-gris d’origine. Tu peux le remplacer par une image de ton ordinateur : menu poire → Affichage.",
+        "Hommage nostalgique aux interfaces du début des années 2000 : l’ambiance est reprise, mais pas le drapeau, les sons ni la célèbre image de fond. Dessins et textes originaux, sans lien avec un éditeur de logiciels.",
+        "Confidentialité : aucune donnée ne quitte ton ordinateur et aucun traceur n’est utilisé. Seul le score du Duel est gardé dans ce navigateur ; l’image de fond que tu choisis n’est pas enregistrée. Ouvrir une ressource lance simplement le site de la ressource dans un nouvel onglet."
+      ].forEach(function (t) { z.appendChild(el("p", "", t)); });
+      corps.appendChild(z);
+      var bas = el("div", "boutons");
+      bas.appendChild(bouton("relief btn", "Effacer mes données", function () {
+        boite("Effacer", "Effacer le score du Duel sur cet ordinateur ?", "question", [{ t: "Oui", f: function () { effacer(CLE_DUEL); } }, { t: "Non" }]);
+      }));
+      bas.appendChild(bouton("relief btn", "OK", function () { fermer(f); }));
+      corps.appendChild(bas);
+    }
+  });
+}
+
+/* ===== SECTION : Menu Démarrer ===== */
+var menuDem = document.getElementById("menu-demarrer"), btnDem = document.getElementById("btn-demarrer");
+/* Ferme le menu Démarrer. */
+function fermerDemarrer() { menuDem.hidden = true; btnDem.classList.remove("appuye"); btnDem.setAttribute("aria-expanded", "false"); }
+/* Ajoute une entrée. */
+function entree(parent, icone, texte, action) {
+  var b = bouton("", "", function () { fermerMenus(); action(); });
+  b.appendChild(iconeEl(icone, 24)); b.appendChild(el("span", "", texte)); parent.appendChild(b); return b;
+}
+/* Construit le menu Démarrer à deux colonnes (une seule fois) : familles à gauche, outils à droite. */
+function construireDemarrer() {
+  var liste = el("div", "xp-g");
+  /* Ligne de texte simple (le menu Mac n’a pas d’icônes). */
+  function ligne(parent, texte, action) { var bt = bouton("", texte, function () { fermerMenus(); action(); }); parent.appendChild(bt); return bt; }
+  function sousMenu(titre, remplir) {
+    var s = el("div", "sous"), t = bouton("", ""); t.appendChild(el("span", "", titre)); t.appendChild(el("span", "fleche", "▶"));
+    var fly = el("div", "flyout"); remplir(fly); s.appendChild(t); s.appendChild(fly); liste.appendChild(s);
+  }
+  ligne(liste, "À propos du Casier…", ouvrirAPropos);
+  liste.appendChild(el("hr"));
+  ORDRE_FAMILLES.forEach(function (k) { ligne(liste, FAMILLES[k].nom, function () { ouvrirDossier(k); }); });
+  ligne(liste, "Duel", ouvrirDuel);
+  liste.appendChild(el("hr"));
+  ligne(liste, "Mon Casier", function () { ouvrirDossier(null); });
+  ligne(liste, "Galerie", ouvrirGalerie);
+  ligne(liste, "Rechercher…", ouvrirRecherche);
+  liste.appendChild(el("hr"));
+  ligne(liste, "Nouveau dossier", function () { nouveauDossier("bureau"); });
+  ligne(liste, "Affichage (fond d’écran)", ouvrirAffichage);
+  sousMenu("Accessoires", function (f) { ligne(f, "Démineur", ouvrirDemineur); ligne(f, "Lecteur audio", ouvrirLecteur); });
+  sousMenu("Autres versions du casier", function (f) {
+    ligne(f, "Autres thèmes", ouvrirThemes); ligne(f, "Casier classique", function () { aller("../../"); });
+    ligne(f, "Version Windows 98", function () { aller("../../98/"); }); ligne(f, "Version Macintosh", function () { aller("../../macintosh/"); });
+  });
+  liste.appendChild(el("hr"));
+  ligne(liste, "Plein écran", basculerPlein);
+  var eSon = ligne(liste, "Son : " + (sonActif ? "activé" : "coupé"), function () { basculerSon(); eSon.textContent = "Son : " + (sonActif ? "activé" : "coupé"); });
+  liste.appendChild(el("hr"));
+  ligne(liste, "Éteindre…", boiteArret);
+  menuDem.appendChild(liste);
+  /* Barre de menus du haut : Fichier, Présentation, Spécial, Aide (mêmes fonctions que le menu poire). */
+  var mg = document.getElementById("menus-globaux");
+  mg.appendChild(barreMenu([
+    { t: "Fichier", items: [{ t: "Nouveau dossier", f: function () { nouveauDossier("bureau"); } }, { t: "Mon Casier", f: function () { ouvrirDossier(null); } }, { t: "Galerie", f: ouvrirGalerie }, { t: "Rechercher…", f: ouvrirRecherche }, "-", { t: "Fermer la fenêtre", f: function () { if (actif) fermer(actif); } }] },
+    { t: "Présentation", items: [{ t: "Affichage (fond d’écran)", f: ouvrirAffichage }, { t: "Plein écran", f: basculerPlein }] },
+    { t: "Spécial", items: [{ t: "Démineur", f: ouvrirDemineur }, { t: "Lecteur audio", f: ouvrirLecteur }, { t: "Duel", f: ouvrirDuel }, "-", { t: "Éteindre…", f: boiteArret }] },
+    { t: "Aide", items: [{ t: "À propos du Casier…", f: ouvrirAPropos }, { t: "Autres thèmes", f: ouvrirThemes }] }
+  ]));
+}
+/* ===== SECTION : Affichage (fond d’écran personnel, jamais enregistré ni envoyé) ===== */
+var fondPerso = null; /* adresse temporaire (blob:) de l’image choisie, null = fond d’origine */
+/* Applique (ou retire) le fond d’écran choisi. */
+function appliquerFond(url) {
+  var v = url ? 'url("' + url + '")' : "";
+  document.documentElement.style.backgroundImage = v; document.body.style.backgroundImage = v;
+}
+/* Fenêtre « Propriétés d’affichage ». */
+function ouvrirAffichage() {
+  ouvrirFenetre({
+    id: "affichage", titre: "Propriétés d’affichage", icone: "reglages", l: 440, h: 360, redim: false,
+    contenu: function (corps, f) {
+      var cadre = el("div", "panneau"); cadre.style.margin = "8px";
+      cadre.appendChild(el("p", "", "Choisis une image de ton ordinateur pour le fond d’écran. Elle reste dans ton navigateur : elle n’est ni envoyée ni publiée, et elle disparaît quand tu fermes la page."));
+      var apercu = el("div", "creux"); apercu.style.cssText = "height:150px;background:#14274a center/cover no-repeat";
+      var nom = el("p", "", "Fond actuel : motif bleu-gris (original)");
+      var champ = el("input"); champ.type = "file"; champ.accept = "image/*"; champ.hidden = true;
+      /* Montre le fond courant dans l’aperçu. */
+      function montrer() { apercu.style.backgroundImage = fondPerso ? 'url("' + fondPerso + '")' : 'url("fond.webp")'; }
+      champ.addEventListener("change", function () {
+        var fichier = champ.files && champ.files[0]; if (!fichier) return;
+        if (!/^image\//.test(fichier.type)) { boite("Affichage", "Ce fichier n’est pas une image.", "alerte"); return; }
+        if (fichier.size > 15 * 1024 * 1024) { boite("Affichage", "Cette image est trop lourde (15 Mo au plus).", "alerte"); return; }
+        if (fondPerso) URL.revokeObjectURL(fondPerso);
+        fondPerso = URL.createObjectURL(fichier); appliquerFond(fondPerso); montrer();
+        nom.textContent = "Fond actuel : " + fichier.name;
+      });
+      var bas = el("div", "boutons");
+      bas.appendChild(bouton("relief btn", "Choisir une image…", function () { champ.click(); }));
+      bas.appendChild(bouton("relief btn", "Fond d’origine", function () {
+        if (fondPerso) URL.revokeObjectURL(fondPerso); fondPerso = null; appliquerFond(null); montrer(); nom.textContent = "Fond actuel : motif bleu-gris (original)";
+      }));
+      bas.appendChild(bouton("relief btn", "Fermer", function () { fermer(f); }));
+      cadre.appendChild(apercu); cadre.appendChild(nom); cadre.appendChild(champ); corps.appendChild(cadre); corps.appendChild(bas); montrer();
+    }
+  });
+}
+btnDem.addEventListener("click", function (e) {
+  e.stopPropagation(); var ouvrir = menuDem.hidden; fermerMenus();
+  if (ouvrir) { menuDem.hidden = false; btnDem.classList.add("appuye"); btnDem.setAttribute("aria-expanded", "true"); }
+});
+document.addEventListener("pointerdown", function (e) {
+  if (!e.target.closest(".barre-menu") && !e.target.closest("#menu-demarrer") && !e.target.closest("#btn-demarrer")) fermerMenus();
+  if (!e.target.closest(".ico")) { var s = document.querySelectorAll(".ico.sel, .vig.sel"); for (var i = 0; i < s.length; i++) s[i].classList.remove("sel"); }
+});
+
+/* ===== SECTION : Démarrage et arrêt ===== */
+var ecranDem = document.getElementById("demarrage"), ecranArret = document.getElementById("arret"), minuteurDem = null;
+/* Joue l’écran de démarrage puis révèle le bureau. */
+function demarrer(redemarrage) {
+  ecranArret.hidden = true; ecranDem.hidden = false; ecranDem.className = "ph1";
+  pcEteint = false; enDemarrage = true; arreterAmbiance(); son("demarrage"); /* le son de l’iMac dure 4 s */
+  var barre = document.getElementById("prog-barre"), ext = document.getElementById("dem-ext"), pas = 0;
+  var PH1 = 32, PH2 = 40; /* dixièmes de seconde : Mac souriant, puis barre de progression */
+  var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  barre.style.width = "0"; ext.textContent = "";
+  clearInterval(minuteurDem);
+  minuteurDem = setInterval(function () {
+    pas++;
+    if (pas === PH1) ecranDem.className = "ph2";
+    if (pas >= PH1) {
+      var p = Math.min(1, (pas - PH1) / PH2); barre.style.width = Math.round(p * 100) + "%";
+      if (ext.childNodes.length < Math.floor(p * 6)) { var ic = iconeEl(["dossier", "casier", "livre", "outil", "jeu", "galerie"][ext.childNodes.length], 24); ext.appendChild(ic); }
+    }
+    if (pas >= PH1 + PH2 || (reduit && pas >= 6)) finDemarrage();
+  }, 100);
+  ecranDem.focus();
+}
+/* Termine le démarrage. */
+function finDemarrage() { clearInterval(minuteurDem); ecranDem.hidden = true; introFinie = true; finSonsDemarrage(); }
+/* Quand l’intro et l’écran de démarrage sont terminés, le ronronnement de l’ordinateur peut commencer. */
+function finSonsDemarrage() { if (enDemarrage && introFinie && ecranDem.hidden) { enDemarrage = false; demarrerAmbiance(); } }
+ecranArret.addEventListener("click", function () { demarrer(true); });
+ecranArret.addEventListener("keydown", function (e) { if (e.key === "Enter") demarrer(true); });
+/* Boîte « Arrêter » (simulation : la page reste ouverte). */
+function boiteArret() {
+  boite("Arrêter", "Que veux-tu que l’ordinateur fasse ?", "question", [
+    { t: "Éteindre", f: function () { fenetres.slice().forEach(fermer); son("arret"); arreterAmbiance(); pcEteint = true; ecranArret.hidden = false; ecranArret.focus(); } },
+    { t: "Redémarrer", f: function () { fenetres.slice().forEach(fermer); son("fermeture"); setTimeout(function () { demarrer(true); }, 1500); } },
+    { t: "Annuler" }
+  ]);
+}
+
+/* ===== SECTION : Horloge, raccourcis, erreurs ===== */
+var horloge = document.getElementById("horloge");
+/* Heure HH:MM, date en infobulle. */
+function majHorloge() {
+  var d = new Date();
+  horloge.textContent = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  horloge.parentNode.title = d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    if (!menuDem.hidden || menusOuverts.some(function (m) { return !m.liste.hidden; })) { fermerMenus(); return; }
+    if (actif && actif.opt.boite) fermer(actif);
+  }
+});
+var dejaSignale = false;
+/* Une erreur imprévue affiche un message clair, sans détail technique. */
+window.addEventListener("error", function () {
+  if (dejaSignale) return; dejaSignale = true;
+  try { boite("Problème", "Un problème est survenu. Ferme la fenêtre et recommence.", "alerte"); } catch (e) {}
+  setTimeout(function () { dejaSignale = false; }, 3000);
+});
+
+/* ===== SECTION : Fichiers du bureau (vrais dossiers, raccourcis, déplacement) ===== */
+/* Le bureau et les dossiers de l’utilisateur(trice) sont enregistrés sur cet appareil uniquement (localStorage, repli en mémoire). */
+var CLE_FS = "casierimac_v2_fichiers";   /* clé de stockage : appli + version du schéma */
+var GRILLE_L = 96, GRILLE_H = 104;     /* px : taille d’une case du bureau */
+var APPS = [                            /* programmes du bureau : [clé, icône, nom, fonction] */
+  ["casier", "casier", "Mon Casier", function () { ouvrirDossier(null); }],
+  ["fam:J", "dossier", FAMILLES.J.nom, function () { ouvrirDossier("J"); }],
+  ["fam:O", "dossier", FAMILLES.O.nom, function () { ouvrirDossier("O"); }],
+  ["fam:C", "dossier", FAMILLES.C.nom, function () { ouvrirDossier("C"); }],
+  ["fam:E", "dossier", FAMILLES.E.nom, function () { ouvrirDossier("E"); }],
+  ["galerie", "galerie", "Galerie", function () { ouvrirGalerie(); }],
+  ["loupe", "loupe", "Rechercher", function () { ouvrirRecherche(); }],
+  ["reglages", "reglages", "Affichage", function () { ouvrirAffichage(); }],
+  ["duel", "duel", "Duel", function () { ouvrirDuel(); }],
+  ["demineur", "demineur", "Démineur", function () { ouvrirDemineur(); }],
+  ["musique", "musique", "Lecteur audio", function () { ouvrirLecteur(); }],
+  ["aide", "aide", "À propos", function () { ouvrirAPropos(); }]
+];
+var fs = { suiv: 1, n: {} };           /* n : éléments {id, type app|dossier|res, nom, parent, ref, cx, cy} */
+var noeudSel = null;                    /* identifiant de l’élément sélectionné */
+var zoneIcones = el("div"); zoneIcones.id = "icones"; zoneIcones.dataset.dossier = "bureau"; bureau.appendChild(zoneIcones);
+var vuesPerso = [];                     /* explorateurs de dossiers ouverts (pour les redessiner) */
+
+function defApp(ref) { for (var i = 0; i < APPS.length; i++) if (APPS[i][0] === ref) return APPS[i]; return null; }
+function ressourceDe(ref) { for (var i = 0; i < RESSOURCES.length; i++) if (RESSOURCES[i].u === ref) return RESSOURCES[i]; return null; }
+function enfants(parent) { return Object.keys(fs.n).map(function (k) { return fs.n[k]; }).filter(function (n) { return n.parent === parent; }); }
+/* Vrai si l’élément id est (à un niveau quelconque) dans le dossier anc. */
+function estDans(id, anc) {
+  var p = fs.n[id] ? fs.n[id].parent : null, g = 0;
+  while (p && p !== "bureau" && g++ < 50) { if (p === anc) return true; p = fs.n[p] ? fs.n[p].parent : null; }
+  return false;
+}
+function casesBureau() { return { cols: Math.max(1, Math.floor(zoneIcones.clientWidth / GRILLE_L)), rows: Math.max(1, Math.floor(zoneIcones.clientHeight / GRILLE_H)) }; }
+/* Case libre la plus proche de (cx, cy) sur le bureau ; l’élément exclu ne compte pas comme occupant. */
+function caseLibre(cx, cy, exclu) {
+  var g = casesBureau(), pris = {};
+  enfants("bureau").forEach(function (n) { if (n !== exclu && n.cx !== undefined) pris[n.cx + "," + n.cy] = 1; });
+  var cases = [];
+  for (var x = 0; x < g.cols; x++) for (var y = 0; y < g.rows; y++) cases.push([x, y]);
+  if (cx === null) { for (var j = 0; j < cases.length; j++) if (!pris[cases[j][0] + "," + cases[j][1]]) return cases[j]; return [0, 0]; } /* null : première case libre, colonne par colonne */
+  cx = Math.max(0, Math.min(g.cols - 1, cx)); cy = Math.max(0, Math.min(g.rows - 1, cy));
+  cases.sort(function (a, b) { return (Math.pow(a[0] - cx, 2) + Math.pow(a[1] - cy, 2)) - (Math.pow(b[0] - cx, 2) + Math.pow(b[1] - cy, 2)); });
+  for (var i = 0; i < cases.length; i++) if (!pris[cases[i][0] + "," + cases[i][1]]) return cases[i];
+  return [0, 0];
+}
+function ajouter(o) {
+  var n = { id: "n" + (fs.suiv++), type: o.type, nom: o.nom, parent: o.parent, ref: o.ref || "" };
+  if (o.parent === "bureau") { var c = caseLibre(null, 0, n); n.cx = c[0]; n.cy = c[1]; }
+  fs.n[n.id] = n; return n;
+}
+function sauver() {
+  if (!ecrire(CLE_FS, JSON.stringify({ v: 1, suiv: fs.suiv, n: fs.n }))) { /* stockage refusé : on garde la copie en mémoire */ }
+}
+/* Lit le bureau enregistré (validé champ par champ) ; sinon crée le bureau d’origine. */
+function chargerFs() {
+  fs = { suiv: 1, n: {} };
+  try {
+    var o = JSON.parse(lire(CLE_FS) || "null");
+    if (o && o.v === 1 && o.n && typeof o.n === "object" && o.suiv > 0 && Object.keys(o.n).length < 500) {
+      fs.suiv = +o.suiv;
+      Object.keys(o.n).forEach(function (id) {
+        var x = o.n[id];
+        if (!x || typeof x.nom !== "string" || !/^(app|dossier|res)$/.test(x.type) || !/^n\d+$/.test(id)) return;
+        var n = { id: id, type: x.type, nom: x.nom.slice(0, 60), parent: String(x.parent), ref: String(x.ref || "").slice(0, 300) };
+        if (x.cx !== undefined) { n.cx = Math.max(0, Math.min(80, x.cx | 0)); n.cy = Math.max(0, Math.min(80, x.cy | 0)); }
+        fs.n[id] = n;
+      });
+    }
+  } catch (e) { fs = { suiv: 1, n: {} }; }
+  Object.keys(fs.n).forEach(function (id) { var n = fs.n[id]; if (n.parent !== "bureau" && !(fs.n[n.parent] && fs.n[n.parent].type === "dossier")) n.parent = "bureau"; });
+  APPS.forEach(function (a) { if (!enfantsApp(a[0])) ajouter({ type: "app", nom: a[2], parent: "bureau", ref: a[0] }); });
+}
+function enfantsApp(ref) { return Object.keys(fs.n).some(function (k) { return fs.n[k].type === "app" && fs.n[k].ref === ref; }); }
+
+/* --- Dessin d’un élément (icône ou vignette) --- */
+function infoNoeud(n) {
+  if (n.type === "app") { var a = defApp(n.ref) || ["", "petit", n.nom, function () {}]; return { icone: a[1], fn: a[3], it: null }; }
+  if (n.type === "dossier") return { icone: "dossier", fn: function () { ouvrirPerso(n.id); }, it: null };
+  var it = ressourceDe(n.ref);
+  return { icone: it ? iconeDe(it) : "alerte", it: it, fn: function () { if (it) ouvrirFiche(it); else boite("Raccourci", "Cette ressource n’existe plus dans le casier.", "alerte"); } };
+}
+function elementNoeud(n, mode) {
+  var inf = infoNoeud(n), b = bouton(mode === "vignette" ? "vig" : "ico", ""), taille = mode === "bureau" ? 56 : 40;
+  b.dataset.id = n.id; if (n.type === "dossier") b.dataset.dossier = n.id; /* un dossier accepte ce qu’on dépose dessus */
+  if (mode === "vignette") {
+    var im = el("span", "im"), src = inf.it ? vignetteDe(inf.it) : null;
+    if (src) { var img = el("img"); img.alt = ""; img.loading = "lazy"; img.src = src; img.addEventListener("error", function () { img.remove(); im.appendChild(iconeEl(inf.icone, 40)); }); im.appendChild(img); }
+    else im.appendChild(iconeEl(inf.icone, 40));
+    b.appendChild(im); b.appendChild(el("span", "lib", n.nom));
+  } else {
+    var ic = el("span", n.type === "res" ? "rac" : ""); ic.appendChild(iconeEl(inf.icone, taille)); b.appendChild(ic); b.appendChild(el("span", "lib", n.nom));
+  }
+  if (n.id === noeudSel) b.classList.add("sel");
+  var typeTouche = "";
+  b.addEventListener("pointerdown", function (e) { typeTouche = e.pointerType; });
+  b.addEventListener("click", function () {
+    var deja = b.classList.contains("sel");
+    [].forEach.call(document.querySelectorAll(".ico.sel,.vig.sel"), function (x) { x.classList.remove("sel"); });
+    b.classList.add("sel"); noeudSel = n.id;
+    if (typeTouche === "touch" && deja) inf.fn(); /* au doigt : un second toucher ouvre */
+  });
+  b.addEventListener("dblclick", inf.fn);
+  b.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); inf.fn(); } });
+  b.addEventListener("contextmenu", function (e) {
+    e.stopPropagation(); noeudSel = n.id; b.click();
+    ouvrirCtx(e, [{ t: "Ouvrir", f: inf.fn }, "-", { t: "Renommer", f: function () { renommer(n); } }, { t: "Supprimer", f: function () { supprimer(n); } }]);
+  });
+  brancherGlisse(b, function () { return { noeud: n }; }, mode === "bureau");
+  return b;
+}
+function dessinerBureau() {
+  zoneIcones.textContent = "";
+  var g = casesBureau(), pris = {};
+  enfants("bureau").forEach(function (n) {
+    var cle = n.cx + "," + n.cy;
+    if (n.cx === undefined || n.cx >= g.cols || n.cy >= g.rows || pris[cle]) { var c = caseLibre(null, 0, n); n.cx = c[0]; n.cy = c[1]; cle = n.cx + "," + n.cy; }
+    pris[cle] = 1;
+    var b = elementNoeud(n, "bureau"); b.style.left = (zoneIcones.clientWidth - (n.cx + 1) * GRILLE_L + 2) + "px"; /* miroir : la 1re colonne est à droite, comme sur Mac */ b.style.top = (n.cy * GRILLE_H + 4) + "px"; zoneIcones.appendChild(b);
+  });
+}
+function rafraichirTout() {
+  if (noeudSel && !fs.n[noeudSel]) noeudSel = null;
+  dessinerBureau();
+  vuesPerso = vuesPerso.filter(function (v) { return fenetres.indexOf(v.f) >= 0; });
+  vuesPerso.forEach(function (v) { v.dessiner(); });
+}
+
+/* --- Glisser-déposer (souris, doigt, stylet) --- */
+/* charge() renvoie {noeud} (déplacer) ou {res} (créer un raccourci) ; immediat : glisser dès le premier mouvement (bureau). */
+function brancherGlisse(b, charge, immediat) {
+  b.addEventListener("dragstart", function (e) { e.preventDefault(); }); /* sinon les images des vignettes lancent un glisser natif qui annule le nôtre */
+  b.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    var x0 = e.clientX, y0 = e.clientY, fant = null, arme = immediat || e.pointerType !== "touch", tmr = null, cible = null;
+    if (!arme) tmr = setTimeout(function () { arme = true; try { navigator.vibrate(15); } catch (er) { /* ignoré */ } }, 350); /* doigt : appui long avant de glisser */
+    function bloqueTactile(ev) { if (fant || arme) ev.preventDefault(); }
+    function bouge(ev) {
+      var dist = Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0);
+      if (!fant) {
+        if (dist < 8) return;
+        if (!arme) { arrete(); return; }                  /* doigt qui bouge avant l’appui long : c’est un défilement */
+        fant = b.cloneNode(true); fant.className += " fantome";
+        fant.style.cssText = "position:fixed;pointer-events:none;z-index:99999;opacity:.75;margin:0;width:" + b.offsetWidth + "px;left:0;top:0";
+        document.body.appendChild(fant); b.classList.add("deplace");
+      }
+      fant.style.left = (ev.clientX - b.offsetWidth / 2) + "px"; fant.style.top = (ev.clientY - 24) + "px";
+      var c = document.elementFromPoint(ev.clientX, ev.clientY), z = c && c.closest ? c.closest("[data-dossier]") : null;
+      if (z !== cible) { if (cible) cible.classList.remove("cible"); cible = z && z !== zoneIcones ? z : null; if (cible) cible.classList.add("cible"); }
+      ev.preventDefault();
+    }
+    function arrete() {
+      clearTimeout(tmr); if (cible) cible.classList.remove("cible");
+      document.removeEventListener("pointermove", bouge); document.removeEventListener("pointerup", fin); document.removeEventListener("pointercancel", fin);
+      document.removeEventListener("touchmove", bloqueTactile, { passive: false });
+    }
+    function fin(ev) {
+      var avait = fant; arrete();
+      if (!avait) return;
+      avait.remove(); b.classList.remove("deplace");
+      var bloque = function (c) { c.stopPropagation(); c.preventDefault(); };
+      document.addEventListener("click", bloque, true); setTimeout(function () { document.removeEventListener("click", bloque, true); }, 60); /* pas de clic après un glisser */
+      if (ev.type === "pointerup") deposer(charge(), ev.clientX, ev.clientY);
+    }
+    document.addEventListener("pointermove", bouge); document.addEventListener("pointerup", fin); document.addEventListener("pointercancel", fin);
+    document.addEventListener("touchmove", bloqueTactile, { passive: false });
+  });
+}
+function deposer(ch, x, y) {
+  var c = document.elementFromPoint(x, y), z = c && c.closest ? c.closest("[data-dossier]") : null;
+  if (!z) return;
+  var cible = z.dataset.dossier, n = ch.noeud;
+  if (n) { if (cible !== "bureau" && (cible === n.id || estDans(cible, n.id))) return; n.parent = cible; }
+  else n = ajouter({ type: "res", nom: ch.res.t, ref: ch.res.u, parent: cible });
+  if (cible === "bureau") {
+    var r = zoneIcones.getBoundingClientRect(), k = (z === zoneIcones) ? caseLibre(Math.floor((r.right - x) / GRILLE_L), Math.floor((y - r.top) / GRILLE_H), n) : caseLibre(null, 0, n);
+    n.cx = k[0]; n.cy = k[1];
+  } else { delete n.cx; delete n.cy; }
+  noeudSel = n.id; sauver(); rafraichirTout(); /* écriture sur le « disque » */
+}
+
+/* --- Menus contextuels (clic droit ou appui long) --- */
+var menuCtx = null;
+function fermerCtx() { if (menuCtx) { menuCtx.remove(); menuCtx = null; } }
+function ouvrirCtx(e, items) {
+  e.preventDefault(); fermerCtx();
+  menuCtx = el("div", "ctx relief"); menuCtx.setAttribute("role", "menu");
+  items.forEach(function (it) {
+    if (it === "-") { menuCtx.appendChild(el("hr")); return; }
+    var b = bouton("", it.t, function () { fermerCtx(); it.f(); }); b.setAttribute("role", "menuitem"); menuCtx.appendChild(b);
+  });
+  document.body.appendChild(menuCtx);
+  var L = menuCtx.offsetWidth, H = menuCtx.offsetHeight;
+  menuCtx.style.left = Math.max(0, Math.min(e.clientX, window.innerWidth - L - 2)) + "px";
+  menuCtx.style.top = Math.max(0, Math.min(e.clientY, window.innerHeight - H - 2)) + "px";
+}
+document.addEventListener("pointerdown", function (e) { if (menuCtx && !menuCtx.contains(e.target)) fermerCtx(); }, true);
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") fermerCtx();
+  if (/^(INPUT|TEXTAREA)$/.test((e.target || {}).tagName) || !noeudSel || !fs.n[noeudSel]) return;
+  if (e.key === "F2") { e.preventDefault(); renommer(fs.n[noeudSel]); }
+  else if (e.key === "Delete") { e.preventDefault(); supprimer(fs.n[noeudSel]); }
+});
+/* Menu du fond du bureau */
+function menuBureau(e) {
+  ouvrirCtx(e, [
+    { t: "Nouveau dossier", f: function () { nouveauDossier("bureau"); } },
+    { t: "Réorganiser les icônes", f: reorganiser },
+    "-",
+    { t: "Actualiser", f: rafraichirTout },
+    { t: "Propriétés (fond d’écran)", f: ouvrirAffichage },
+    { t: "Réinitialiser le bureau…", f: reinitialiserBureau }
+  ]);
+}
+bureau.addEventListener("contextmenu", function (e) { if (e.target === bureau || e.target === zoneIcones) menuBureau(e); });
+/* Menu d’une ressource du casier (dans les explorateurs de familles) : glisser vers le bureau ou un dossier, ou raccourci. */
+function lierRes(b, it) {
+  brancherGlisse(b, function () { return { res: it }; }, false);
+  b.addEventListener("contextmenu", function (e) {
+    e.stopPropagation();
+    ouvrirCtx(e, [{ t: "Ouvrir", f: function () { ouvrirFiche(it); } }, "-",
+      { t: "Créer un raccourci sur le bureau", f: function () { ajouter({ type: "res", nom: it.t, ref: it.u, parent: "bureau" }); sauver(); rafraichirTout(); } }]);
+  });
+}
+
+/* --- Actions : nouveau dossier, renommer, supprimer --- */
+function nomUnique(parent, nom, exclu) {
+  var pris = enfants(parent).filter(function (n) { return n !== exclu; }).map(function (n) { return simple(n.nom); }), c = nom, i = 2;
+  while (pris.indexOf(simple(c)) >= 0) c = nom + " (" + (i++) + ")";
+  return c;
+}
+/* Petite fenêtre « saisir un nom ». */
+function demander(titre, texte, defaut, ok) {
+  ouvrirFenetre({ titre: titre, icone: "dossier", boite: true, centre: true, l: 340, redim: false, contenu: function (corps, f) {
+    var haut = el("div", "boite"); haut.appendChild(iconeEl("dossier", 32)); haut.appendChild(el("p", "", texte)); corps.appendChild(haut);
+    var champ = el("input"); champ.type = "text"; champ.value = defaut; champ.maxLength = 40; champ.autocomplete = "off"; champ.setAttribute("aria-label", texte);
+    champ.style.cssText = "margin:0 14px 4px;min-height:26px;padding:2px 6px;font:inherit;user-select:text;-webkit-user-select:text;border:1px solid #7f9db9";
+    corps.appendChild(champ);
+    function valider() { var v = propre(champ.value).replace(/[\\/:*?"<>|]/g, "").slice(0, 40); if (!v) return; fermer(f); ok(v); }
+    champ.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); valider(); } });
+    var bas = el("div", "boutons"); bas.appendChild(bouton("relief btn", "OK", valider)); bas.appendChild(bouton("relief btn", "Annuler", function () { fermer(f); })); corps.appendChild(bas);
+    setTimeout(function () { champ.focus(); champ.select(); }, 0);
+  } });
+}
+function nouveauDossier(parent) {
+  if (parent !== "bureau" && !fs.n[parent]) parent = "bureau";
+  demander("Nouveau dossier", "Nom du nouveau dossier :", nomUnique(parent, "Nouveau dossier"), function (v) {
+    var n = ajouter({ type: "dossier", nom: nomUnique(parent, v), parent: parent }); noeudSel = n.id; son("info"); sauver(); rafraichirTout();
+  });
+}
+function renommer(n) {
+  if (n.type === "app") { boite("Renommer", "Ce programme du système ne peut pas être renommé.", "info", null, "refus"); return; }
+  demander("Renommer", "Nouveau nom :", n.nom, function (v) { n.nom = nomUnique(n.parent, v, n); sauver(); rafraichirTout(); });
+}
+function supprimer(n) {
+  if (n.type === "app") { boite("Supprimer", "Ce programme du système ne peut pas être supprimé. Tu peux le déplacer ou le ranger dans un dossier.", "info", null, "refus"); return; }
+  var texte = n.type === "dossier" ? "Supprimer le dossier « " + n.nom + " » et tout ce qu’il contient (les raccourcis seulement : les ressources du casier ne sont pas touchées) ?" : "Supprimer le raccourci « " + n.nom + " » ? La ressource reste dans le casier.";
+  boite("Confirmer la suppression", texte, "question", [{ t: "Oui", f: function () {
+    var a = [n.id], i = 0;
+    while (i < a.length) { enfants(a[i]).forEach(function (x) { a.push(x.id); }); i++; }
+    a.forEach(function (id) { delete fs.n[id]; }); son("corbeille"); sauver(); rafraichirTout();
+  } }, { t: "Non" }]);
+}
+function reorganiser() {
+  var l = enfants("bureau"), g = casesBureau(), i = 0;
+  l.forEach(function (n) { delete n.cx; delete n.cy; });
+  l.forEach(function (n) { n.cx = Math.floor(i / g.rows); n.cy = i % g.rows; i++; });
+  sauver(); rafraichirTout();
+}
+function reinitialiserBureau() {
+  boite("Réinitialiser le bureau", "Remettre le bureau d’origine ? Tes dossiers et raccourcis seront supprimés.", "question", [{ t: "Oui", f: function () { effacer(CLE_FS); chargerFs(); sauver(); rafraichirTout(); } }, { t: "Non" }]);
+}
+
+/* --- Explorateur de dossiers personnels (arborescence à gauche, contenu à droite) --- */
+function cheminDe(id) {
+  var parts = [], g = 0;
+  while (id && id !== "bureau" && fs.n[id] && g++ < 50) { parts.unshift(fs.n[id].nom); id = fs.n[id].parent; }
+  return "Casier : Bureau" + parts.map(function (p) { return " : " + p; }).join("");
+}
+function ouvrirPerso(id0) {
+  if (id0 !== "bureau" && !fs.n[id0]) return;
+  ouvrirFenetre({ id: "perso:" + id0, titre: id0 === "bureau" ? "Bureau" : fs.n[id0].nom, icone: "dossier", l: 720, h: 460, contenu: function (corps, f) {
+    var cur = id0, vue = null;
+    var zone = el("div", "zone creux"), arbre = el("div", "arbre creux"), statut = el("div", "statut"), etat = el("span", "creux", ""), champAdr = el("span", "champ creux", "");
+    function aller(id) { cur = id; noeudSel = null; dessiner(); }
+    function branche(parent, id, niveau) {
+      enfants(id).filter(function (n) { return n.type === "dossier"; }).sort(function (a, b) { return simple(a.nom) < simple(b.nom) ? -1 : 1; }).forEach(function (d) {
+        var r = bouton(d.id === cur ? "sel" : "", ""); r.style.paddingLeft = (4 + niveau * 14) + "px"; r.dataset.dossier = d.id;
+        r.appendChild(iconeEl("dossier", 16)); r.appendChild(el("span", "", d.nom)); r.addEventListener("click", function () { aller(d.id); }); parent.appendChild(r);
+        branche(parent, d.id, niveau + 1);
+      });
+    }
+    function dessiner() {
+      if (cur !== "bureau" && !fs.n[cur]) cur = "bureau";
+      var nom = cur === "bureau" ? "Bureau" : fs.n[cur].nom;
+      f.el.querySelector(".txt").textContent = nom; f.tache.lastChild.textContent = nom; champAdr.textContent = cheminDe(cur);
+      arbre.textContent = ""; var rb = bouton(cur === "bureau" ? "sel" : "", ""); rb.dataset.dossier = "bureau"; rb.appendChild(iconeEl("ordi", 16)); rb.appendChild(el("span", "", "Bureau")); rb.addEventListener("click", function () { aller("bureau"); }); arbre.appendChild(rb); branche(arbre, "bureau", 1);
+      zone.textContent = ""; zone.dataset.dossier = cur;
+      var k = enfants(cur).sort(function (a, b) { return (a.type === "dossier" ? 0 : 1) - (b.type === "dossier" ? 0 : 1) || (simple(a.nom) < simple(b.nom) ? -1 : 1); });
+      var mode = vue || (k.some(function (n) { return n.type === "res"; }) ? "vignette" : "icone");
+      var c = el("div", mode === "vignette" ? "vignettes" : "vue-icones");
+      k.forEach(function (n) { c.appendChild(elementNoeud(n, mode)); });
+      zone.appendChild(c); if (!k.length) zone.appendChild(el("p", "", "Ce dossier est vide. Fais glisser des éléments ici."));
+      etat.textContent = k.length + " objet(s)";
+    }
+    zone.addEventListener("contextmenu", function (e) {
+      if (e.target.closest(".ico,.vig")) return;
+      ouvrirCtx(e, [{ t: "Nouveau dossier", f: function () { nouveauDossier(cur); } }, "-", { t: "Affichage : icônes", f: function () { vue = "icone"; dessiner(); } }, { t: "Affichage : vignettes", f: function () { vue = "vignette"; dessiner(); } }, { t: "Actualiser", f: dessiner }]);
+    });
+    var menus = [
+      { t: "Fichier", items: [{ t: "Nouveau dossier", f: function () { nouveauDossier(cur); } }, "-", { t: "Fermer", f: function () { fermer(f); } }] },
+      { t: "Édition", items: [{ t: "Renommer (F2)", f: function () { if (noeudSel && fs.n[noeudSel]) renommer(fs.n[noeudSel]); } }, { t: "Supprimer (Suppr)", f: function () { if (noeudSel && fs.n[noeudSel]) supprimer(fs.n[noeudSel]); } }] },
+      { t: "Affichage", items: [{ t: "Icônes", f: function () { vue = "icone"; dessiner(); } }, { t: "Vignettes", f: function () { vue = "vignette"; dessiner(); } }] }
+    ];
+    corps.appendChild(barreMenu(menus));
+    var out = el("div", "outils");
+    out.appendChild(bouton("relief btn", "↑ Dossier parent", function () { aller(cur === "bureau" ? "bureau" : fs.n[cur].parent); }));
+    out.appendChild(bouton("relief btn", "Nouveau dossier", function () { nouveauDossier(cur); }));
+    corps.appendChild(out);
+    var adr = el("div", "adresse"); adr.appendChild(el("span", "", "Adresse")); adr.appendChild(champAdr); corps.appendChild(adr);
+    var pp = el("div", "perso"); pp.appendChild(arbre); pp.appendChild(zone); corps.appendChild(pp);
+    statut.appendChild(etat); corps.appendChild(statut);
+    vuesPerso.push({ f: f, dessiner: dessiner }); dessiner();
+  } });
+}
+window.addEventListener("resize", function () { dessinerBureau(); });
+
+
+/* ===== SECTION : Volume (icône près de l’heure : clics de souris et ambiance du PC) ===== */
+var CLE_VOL = "casierimac_v2_volumes_e"; /* clé changée : les nouveaux réglages par défaut remplacent les anciens */           /* clé de stockage : appli + version du schéma */
+var AMB_MAX = 0.60;                            /* niveau maximal de l’ambiance (le curseur à 100 %) */
+var vols = { s: 0.1, i: 0.1, a: 0.5 };        /* s = clics de souris, i = sons internes du PC (notifications, démarrage…), a = son externe du PC (ambiance) ; 0 à 1 */
+(function () { try { var v = JSON.parse(lire(CLE_VOL) || "null"); if (v && v.s >= 0 && v.s <= 1 && v.a >= 0 && v.a <= 1 && v.i >= 0 && v.i <= 1) vols = { s: v.s, i: v.i, a: v.a }; } catch (e) { /* valeurs par défaut */ } })();
+amb.vol = AMB_MAX * vols.a;
+function sauverVols() { ecrire(CLE_VOL, JSON.stringify(vols)); }
+/* Curseur maison (une barre + une poignée) : fonctionne à la souris, au doigt et au clavier, même dans l’écran bombé. */
+function creerCurseur(libelle, valeur, change, fin) {
+  var c = el("div", "curseur"), plein = el("i"), poignee = el("b"); c.appendChild(plein); c.appendChild(poignee);
+  c.tabIndex = 0; c.setAttribute("role", "slider"); c.setAttribute("aria-label", libelle); c.setAttribute("aria-valuemin", "0"); c.setAttribute("aria-valuemax", "100");
+  var v = valeur, tire = false;
+  function dessiner() { var pc = Math.round(v * 100); plein.style.width = pc + "%"; poignee.style.left = pc + "%"; c.setAttribute("aria-valuenow", String(pc)); }
+  function depuis(ev) { var r = c.getBoundingClientRect(); v = Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width))); dessiner(); change(v); }
+  c.addEventListener("pointerdown", function (ev) { tire = true; try { c.setPointerCapture(ev.pointerId); } catch (e) { /* ignoré */ } depuis(ev); });
+  c.addEventListener("pointermove", function (ev) { if (tire) depuis(ev); });
+  function lache() { if (tire) { tire = false; if (fin) fin(v); } }
+  c.addEventListener("pointerup", lache); c.addEventListener("pointercancel", lache);
+  c.addEventListener("keydown", function (ev) {
+    var d = ev.key === "ArrowRight" || ev.key === "ArrowUp" ? 0.05 : (ev.key === "ArrowLeft" || ev.key === "ArrowDown" ? -0.05 : 0);
+    if (d) { ev.preventDefault(); v = Math.max(0, Math.min(1, v + d)); dessiner(); change(v); if (fin) fin(v); }
+  });
+  dessiner(); return c;
+}
+var mixeur = document.getElementById("mixeur"), btnVol = document.getElementById("btn-volume");
+btnVol.appendChild(iconeSon());
+/* Icône de haut-parleur (dessin simple, blanc sur la barre bleue). */
+function iconeSon() {
+  var ns = "http://www.w3.org/2000/svg", sv = document.createElementNS(ns, "svg"); sv.setAttribute("viewBox", "0 0 24 24"); sv.setAttribute("aria-hidden", "true");
+  var p = document.createElementNS(ns, "path"); p.setAttribute("d", "M3 9h4l5-4v14l-5-4H3zM15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12");
+  p.setAttribute("fill", "#fff"); p.setAttribute("stroke", "#fff"); p.setAttribute("stroke-width", "1.6"); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round"); sv.appendChild(p);
+  var q = sv.querySelectorAll("path")[0]; q.setAttribute("fill-rule", "evenodd"); return sv;
+}
+function construireMixeur() {
+  mixeur.textContent = "";
+  mixeur.appendChild(el("h3", "", "Volume"));
+  var l1 = el("div", "ligne"), lab1 = el("label", "", ""); lab1.appendChild(el("span", "", "Clics de souris")); var p1 = el("span", "", Math.round(vols.s * 100) + " %"); lab1.appendChild(p1);
+  l1.appendChild(lab1); l1.appendChild(creerCurseur("Volume des clics de souris", vols.s, function (v) { vols.s = v; p1.textContent = Math.round(v * 100) + " %"; sauverVols(); }, function () { clicSouris(false); setTimeout(function () { clicSouris(true); }, 90); }));
+  var li = el("div", "ligne"), labi = el("label", "", ""); labi.appendChild(el("span", "", "Sons internes du PC")); var pi = el("span", "", Math.round(vols.i * 100) + " %"); labi.appendChild(pi);
+  li.appendChild(labi); li.appendChild(creerCurseur("Volume des sons internes du PC (notifications)", vols.i, function (v) { vols.i = v; pi.textContent = Math.round(v * 100) + " %"; sauverVols(); }, function () { son("info"); }));
+  var l2 = el("div", "ligne"), lab2 = el("label", "", ""); lab2.appendChild(el("span", "", "Son externe du PC")); var p2 = el("span", "", Math.round(vols.a * 100) + " %"); lab2.appendChild(p2);
+  l2.appendChild(lab2); l2.appendChild(creerCurseur("Volume du son externe du PC (ambiance)", vols.a, function (v) { vols.a = v; amb.vol = AMB_MAX * v; p2.textContent = Math.round(v * 100) + " %"; sauverVols(); }));
+  mixeur.appendChild(l1); mixeur.appendChild(li); mixeur.appendChild(l2);
+  var cp = bouton("relief btn", sonActif ? "Couper tous les sons" : "Remettre le son", function () { basculerSon(); construireMixeur(); }); mixeur.appendChild(cp);
+}
+function fermerMixeur() { mixeur.hidden = true; btnVol.classList.remove("ouvert"); btnVol.setAttribute("aria-expanded", "false"); }
+btnVol.addEventListener("click", function () {
+  if (!mixeur.hidden) { fermerMixeur(); return; }
+  fermerMenus(); construireMixeur(); mixeur.hidden = false; btnVol.classList.add("ouvert"); btnVol.setAttribute("aria-expanded", "true");
+  var r = btnVol.getBoundingClientRect(), w = mixeur.offsetWidth, h = mixeur.offsetHeight;
+  mixeur.style.left = Math.max(4, Math.min(window.innerWidth - w - 4, r.right - w + 20)) + "px"; mixeur.style.top = (r.bottom + 4) + "px";
+});
+document.addEventListener("pointerdown", function (e) { if (!mixeur.hidden && !mixeur.contains(e.target) && !btnVol.contains(e.target)) fermerMixeur(); }, true);
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !mixeur.hidden) { fermerMixeur(); btnVol.focus(); } });
+
+/* ===== SECTION : Démarrage de l’appli ===== */
+document.getElementById("ico-demarrer").innerHTML = svg("poire", 18); document.getElementById("ico-app").innerHTML = svg("casier", 16);
+construireDemarrer();
+if (DANS_CADRE) document.documentElement.classList.add("cadre"); /* page affichée dans le moniteur */
+/* ===== SECTION : Écran bombé : les clics sont recalculés pour tomber sur ce qu’on voit ===== */
+/* Le moniteur (page parente) déforme l’image en « barrique » (paramètre ?bombe=75 : force 0,075).
+   Les éléments restent à leur place dans la page, mais on les voit ailleurs : on rattrape donc chaque geste
+   de souris, on calcule où il tombe vraiment dans la page, puis on le rejoue à cet endroit. */
+(function () {
+  var K = 0, m = /[?&]bombe=(\d+)/.exec(window.location.search);
+  if (m && DANS_CADRE) K = (+m[1]) / 1000;
+  if (!K) return;
+  var racine = document.documentElement, cap = document.createElement("div"); cap.id = "capteur"; cap.setAttribute("aria-hidden", "true");
+  racine.classList.add("bombe"); document.body.appendChild(cap);
+  /* Même formule que la carte de déformation du moniteur : position à l’écran → position dans la page. */
+  function versPage(x, y) {
+    var W = window.innerWidth, H = window.innerHeight, nx = (x - W / 2) / (W / 2), ny = (y - H / 2) / (H / 2), f = (1 + K * (nx * nx + ny * ny)) / (1 + K);
+    return [W / 2 + nx * f * W / 2, H / 2 + ny * f * H / 2];
+  }
+  /* Élément réellement visé : on rend le capteur transparent aux clics le temps de la mesure. */
+  function viser(pt) { cap.style.pointerEvents = "none"; var t = document.elementFromPoint(pt[0], pt[1]); cap.style.pointerEvents = ""; return t && t !== cap ? t : document.body; }
+  var appuiSur = null, survol = [], dernierClic = { t: 0, el: null, x: 0, y: 0 };
+  /* Fabrique un événement souris ou pointeur identique à l’original, mais placé en pt. */
+  function copie(type, e, pt, plus) {
+    var init = { bubbles: true, cancelable: true, composed: true, view: window, clientX: pt[0], clientY: pt[1], screenX: e.screenX, screenY: e.screenY,
+      button: e.button, buttons: e.buttons, ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey, detail: 0 };
+    if (plus) for (var k in plus) init[k] = plus[k];
+    if (type.indexOf("pointer") === 0) { init.pointerId = e.pointerId || 1; init.pointerType = e.pointerType || "mouse"; init.isPrimary = true; return new PointerEvent(type, init); }
+    return new MouseEvent(type, init);
+  }
+  function envoyer(el, type, e, pt, plus) { try { el.dispatchEvent(copie(type, e, pt, plus)); } catch (x) { /* ignoré */ } }
+  /* Survol : la classe .surv remplace :hover (le vrai survol tombe sur le capteur). */
+  function majSurvol(el) {
+    var cha = []; for (var n = el; n && n.nodeType === 1; n = n.parentNode) cha.push(n);
+    survol.forEach(function (n) { if (cha.indexOf(n) < 0) n.classList.remove("surv"); });
+    cha.forEach(function (n) { n.classList.add("surv"); }); survol = cha;
+  }
+  function curseur(el) { try { var c = window.getComputedStyle(el).cursor; cap.style.cursor = (c === "auto" ? "default" : c); } catch (x) { /* ignoré */ } }
+  function focaliser(el) {
+    var f = el.closest && el.closest("button,input,textarea,select,a[href],[tabindex]");
+    try { if (f && f.focus) f.focus({ preventScroll: true }); else if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); } catch (x) { /* ignoré */ }
+  }
+  function defilable(el, dy) {
+    for (var n = el; n && n !== document.body; n = n.parentNode) {
+      if (n.nodeType !== 1) continue; var o = window.getComputedStyle(n).overflowY;
+      if ((o === "auto" || o === "scroll") && n.scrollHeight > n.clientHeight + 1) { var avant = n.scrollTop; n.scrollTop += dy; if (n.scrollTop !== avant) return true; }
+    }
+    return false;
+  }
+  window.addEventListener("pointermove", gerer, true); window.addEventListener("pointerdown", gerer, true); window.addEventListener("pointerup", gerer, true);
+  window.addEventListener("pointercancel", gerer, true); window.addEventListener("contextmenu", gerer, true); window.addEventListener("wheel", gerer, { capture: true, passive: false });
+  ["mousedown", "mouseup", "mousemove", "click", "dblclick", "auxclick", "mouseover", "mouseout", "pointerover", "pointerout"].forEach(function (t) {
+    window.addEventListener(t, function (e) { if (e.isTrusted) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); /* les vrais doublons sont supprimés */
+  });
+  racine.addEventListener("mouseleave", function () { majSurvol(document.body); });
+  function gerer(e) {
+    if (!e.isTrusted) return;                                   /* nos propres événements rejoués : on les laisse passer */
+    e.stopImmediatePropagation(); e.preventDefault();
+    var pt = versPage(e.clientX, e.clientY), t = e.type;
+    if (t === "wheel") { var c = viser(pt); if (!defilable(c, e.deltaY)) { /* rien à faire défiler */ } return; }
+    var cible = (appuiSur && (t === "pointermove" || t === "pointerup" || t === "pointercancel")) ? appuiSur : viser(pt);
+    if (t === "pointermove") {
+      if (!appuiSur) { majSurvol(cible); curseur(cible); }
+      envoyer(cible, "pointermove", e, pt); envoyer(cible, "mousemove", e, pt);
+    } else if (t === "pointerdown") {
+      appuiSur = cible; focaliser(cible);
+      envoyer(cible, "pointerdown", e, pt); envoyer(cible, "mousedown", e, pt, { detail: 1 });
+    } else if (t === "pointerup") {
+      var bas = appuiSur; appuiSur = null;
+      var haut = viser(pt);
+      envoyer(bas || cible, "pointerup", e, pt); envoyer(bas || cible, "mouseup", e, pt, { detail: 1 });
+      if (bas && e.button === 0) {
+        var cl = bas.contains(haut) ? bas : (haut.contains(bas) ? haut : null);   /* comme un vrai clic : appui et relâchement au même endroit */
+        if (cl) {
+          var now = Date.now(), dbl = dernierClic.el === cl && now - dernierClic.t < 450;
+          envoyer(cl, "click", e, pt, { detail: dbl ? 2 : 1 });
+          if (dbl) { envoyer(cl, "dblclick", e, pt, { detail: 2 }); dernierClic = { t: 0, el: null }; } else dernierClic = { t: now, el: cl };
+        }
+      }
+    } else if (t === "pointercancel") {
+      var b2 = appuiSur; appuiSur = null; if (b2) { envoyer(b2, "pointercancel", e, pt); envoyer(b2, "mouseup", e, pt); }
+    } else if (t === "contextmenu") {
+      envoyer(cible, "contextmenu", e, pt, { button: 2 });
+    }
+  }
+})();
+
+chargerFs(); sauver(); dessinerBureau();
+if (!RESSOURCES.length) boite("Casier iMac", "La liste des ressources n’a pas pu être lue. Vérifie que le fichier data-casier.js est bien dans le dossier du casier.", "alerte");
+majHorloge(); setInterval(majHorloge, 15000);
+/* Intro animée du thème (intros.js) : porte « appuie pour allumer », puis jingle et logo. */
+/* ?vue=themes : on ouvre directement la fenêtre des thèmes, sans intro ni écran de démarrage. */
+var VUE_THEMES = false;
+try { VUE_THEMES = new URLSearchParams(window.location.search).get("vue") === "themes"; } catch (e) { /* ancien navigateur : démarrage normal */ }
+var intro = document.getElementById("intro");
+if (VUE_THEMES) { intro.hidden = true; introFinie = true; finDemarrage(); ouvrirThemes(); }
+else document.getElementById("intro-marche").addEventListener("click", function () { intro.hidden = true; demarrer(true); });
+/* Liste des fenêtres ouvertes : petit menu « Casier » à droite de la barre (comme le menu Application d’un Mac). */
+var btnApp = document.getElementById("btn-app");
+function fermerTaches() { barreTaches.classList.remove("ouvert"); btnApp.classList.remove("appuye"); btnApp.setAttribute("aria-expanded", "false"); }
+btnApp.addEventListener("click", function () {
+  var ouvert = barreTaches.classList.contains("ouvert"); fermerMenus(); fermerMixeur();
+  if (ouvert) { fermerTaches(); return; }
+  barreTaches.classList.add("ouvert"); btnApp.classList.add("appuye"); btnApp.setAttribute("aria-expanded", "true");
+});
+barreTaches.addEventListener("click", fermerTaches);
+document.addEventListener("pointerdown", function (e) { if (!barreTaches.contains(e.target) && !btnApp.contains(e.target)) fermerTaches(); }, true);
+})();
+</script>
+</body>
+</html>

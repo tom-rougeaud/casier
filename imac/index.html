@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self'; manifest-src 'self'">
+<meta name="description" content="Casier pédagogique — version iMac G3 posé sur un bureau de classe : dossiers, démineur, musique et fond d’écran.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14171c">
+<title>Casier iMac G3 — Casier pédagogique</title>
+<!--
+  Projet : Casier iMac G3 (page du moniteur)  ·  Version : 1.0.0  ·  Date : 12/12/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Cette page pose une photo d’iMac sur un bureau de classe ; la fenêtre verte de la photo est devenue l’écran,
+  qui affiche la page « os/index.html » (le Casier iMac) dans un cadre. Boutons cliquables : marche, haut-parleurs
+  (volume − et +), petit bouton (effets d’écran), logo (luminosité), lecteur de CD (démarrer). Aucune donnée n’est envoyée.
+-->
+<style>
+/* ===== SECTION : Base ===== */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#14171c;font:14px Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
+/* ===== SECTION : La photo (tout se place en pourcentages de la photo 1672 × 941) ===== */
+:root{--iw:min(100vw,calc(100dvh * 1.7767));--ih:calc(var(--iw) / 1.7767);--cy:.5;--lum:1}
+#poste{position:fixed;inset:0;overflow:hidden}
+#fond{position:absolute;inset:-6%;background:#14171c url(images/imac-cadre.webp?v=1) center/cover no-repeat;filter:blur(22px) brightness(.55) saturate(.8)}
+#photo{position:absolute;left:50%;top:50%;width:var(--iw);height:var(--ih);transform:translate(-50%,-50%);user-select:none;-webkit-user-select:none}
+#cadre{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;-webkit-user-drag:none}
+#logo-casier{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+/* Écran = fenêtre verte de la photo */
+#ecran{border-radius:2.2% / 3%;position:absolute;left:29.6053%;top:19.4474%;width:40.9091%;height:49.2030%;z-index:1;overflow:hidden;background:#000}
+#xp{position:absolute;left:0;top:0;width:680px;height:460px;border:0;transform-origin:0 0;background:#000;filter:brightness(var(--lum))}
+body.bombe #xp{filter:url(#bombe) brightness(var(--lum))} /* écran de tube bombé (voir « Écran bombé » dans le script) */
+#ecran>.eff{position:absolute;inset:0;pointer-events:none}
+#fx{z-index:2;background:repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px)} /* lignes de balayage très discrètes : le texte reste lisible */
+#reflet{z-index:3;background:radial-gradient(ellipse 60% 50% at 12% 6%,rgba(255,255,255,.16),transparent 70%),linear-gradient(115deg,transparent 18%,rgba(255,255,255,.06) 18.4%,rgba(255,255,255,.02) 32%,transparent 32.4%)}
+#ombre{z-index:4;box-shadow:inset 0 0 0 2px #0a0c0e,inset 0 0 26px 6px rgba(0,0,0,.38);border-radius:2.2% / 3%}
+#noir{z-index:5;background:#050607;opacity:0;transition:opacity .35s}
+#noir.on{opacity:1}
+body.sans-effets #fx,body.sans-effets #reflet{display:none}
+/* Menu à l’écran du moniteur (OSD) */
+#osd{position:absolute;left:3%;bottom:5%;z-index:6;padding:6px 12px;border-radius:4px;background:rgba(14,22,18,.82);color:#a9d4a3;font:700 calc(var(--iw) * .0105)/1.3 "Courier New",monospace;letter-spacing:.06em;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+#osd.on{opacity:1}
+/* Boutons du moniteur : boutons invisibles posés sur la photo */
+#boutons{position:absolute;inset:0;z-index:4;pointer-events:none}
+.mb{position:absolute;pointer-events:auto;margin:0;padding:0;border:0;border-radius:14px;background:transparent;cursor:pointer;transform:translate(-50%,-50%)}
+.mb.rond{border-radius:50%} /* zone large : le bouton de la tour est coupé par le bord de la photo */
+.mb:hover{background:rgba(255,255,255,.12)}
+.mb:active,.mb.appuye{background:rgba(0,0,0,.18);box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
+.mb:focus-visible{outline:2px solid #3a7bd5;outline-offset:2px}
+/* Voyant : vert allumé, éteint quand le moniteur est arrêté */
+#led{display:none;position:absolute;left:58.4928%;top:87.6727%;width:1.5%;height:2.7%;transform:translate(-50%,-50%);border-radius:50%;z-index:2;pointer-events:none;background:radial-gradient(circle,#27402a,#1c2a1e 70%);opacity:0;transition:opacity .3s}
+#led.off{opacity:1}
+/* Téléphone : paysage obligatoire */
+#tourne{display:none;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:linear-gradient(#2b2f36,#14171c);color:#efe7d0;font:700 18px/1.4 Arial,Helvetica,sans-serif}
+#tourne svg{width:96px;height:96px;animation:tourne 2.6s ease-in-out infinite}
+@keyframes tourne{0%,15%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#tourne{display:flex}#photo,#fond{visibility:hidden}}
+@media (orientation:landscape) and (max-height:520px){:root{--iw:min(100vw,190dvh);--cy:.47}#photo{top:calc(50dvh - var(--cy) * var(--ih));transform:translateX(-50%)}}
+#plein{display:none;position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;padding:8px 16px;border-radius:20px;background:rgba(18,20,24,.78);color:#efe7d0;font:700 13px/1.2 Arial,Helvetica,sans-serif;pointer-events:none;white-space:nowrap}
+#plein.on{display:block}
+@media (prefers-reduced-motion:reduce){#tourne svg{animation:none}#noir{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="bombe" x="0" y="0" width="1100" height="751" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage id="carte-bombe" x="0" y="0" width="1100" height="751" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="100" xChannelSelector="R" yChannelSelector="G" result="d"/><feConvolveMatrix in="d" order="3" kernelMatrix="0 -0.35 0 -0.35 2.4 -0.35 0 -0.35 0" divisor="1" preserveAlpha="true"/></filter></svg>
+<main id="poste" aria-label="Casier iMac">
+  <div id="fond" aria-hidden="true"></div>
+  <div id="photo">
+    <div id="ecran">
+      <iframe id="xp" title="Casier iMac" allow="autoplay; fullscreen 'none'"></iframe>
+      <div id="fx" class="eff" aria-hidden="true"></div>
+      <div id="reflet" class="eff" aria-hidden="true"></div>
+      <div id="ombre" class="eff" aria-hidden="true"></div>
+      <div id="noir" class="eff" aria-hidden="true"></div>
+      <div id="osd" role="status" aria-live="polite"></div>
+    </div>
+    <div id="led" aria-hidden="true"></div>
+    <img id="cadre" src="images/imac-cadre.webp?v=1" width="1672" height="941" alt="iMac G3 bleu posé sur un bureau de salle de classe" draggable="false">
+    <div id="boutons" role="group" aria-label="Boutons du moniteur"></div>
+  </div>
+  <div id="plein" role="status">Clique n’importe où pour le plein écran (ou touche F11)</div>
+  <div id="tourne" role="status">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5" fill="none" stroke="#efe7d0" stroke-width="3"/><circle cx="32" cy="49" r="2" fill="#efe7d0"/></svg>
+    <div>Tourne ton téléphone<br>en mode paysage</div>
+    <div style="font-weight:400;font-size:14px;opacity:.8">Le moniteur s’affiche à l’horizontale.</div>
+  </div>
+</main>
+<noscript><p style="position:fixed;inset:0;margin:0;padding:24px;background:#000;color:#ddd">Ce thème a besoin de JavaScript. Le casier classique reste disponible : <a href="../../" style="color:#9cf">ouvrir le casier</a>.</p></noscript>
+<script>
+(function () {
+"use strict";
+/* ===== SECTION : Outils ===== */
+function $(id) { return document.getElementById(id); }
+var xp = $("xp"), ecran = $("ecran"), osd = $("osd"), noir = $("noir"), led = $("led");
+/* ===== SECTION : Écran bombé (déformation « barrique » comme sur un vrai tube) ===== */
+var K_BOMBE = 0.08; /* force de la courbure (0 = écran plat) */
+var BOMBE = false; /* texte plat par défaut : lisibilité optimale (demande de Tom) */
+try { if (/[?&]bombe=1/.test(window.location.search) && !window.matchMedia("(pointer:coarse)").matches) BOMBE = true; } catch (e) { /* ignoré : écran plat */ }
+/* Carte de déformation : rouge = décalage horizontal, vert = décalage vertical (128 = aucun), calculée à l’ouverture. */
+function creerCarteBombe() {
+  var W = 1100, H = 751, SC = 100, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var cx = cv.getContext("2d"), im = cx.createImageData(W, H), d = im.data, x, y, i = 0;
+  for (y = 0; y < H; y++) for (x = 0; x < W; x++, i += 4) {
+    var nx = (x + 0.5 - W / 2) / (W / 2), ny = (y + 0.5 - H / 2) / (H / 2), f = (1 + K_BOMBE * (nx * nx + ny * ny)) / (1 + K_BOMBE);
+    d[i] = Math.max(0, Math.min(255, Math.round((0.5 + (nx * f - nx) * (W / 2) / SC) * 255)));
+    d[i + 1] = Math.max(0, Math.min(255, Math.round((0.5 + (ny * f - ny) * (H / 2) / SC) * 255)));
+    d[i + 2] = 128; d[i + 3] = 255;
+  }
+  cx.putImageData(im, 0, 0); return cv.toDataURL("image/png");
+}
+if (BOMBE) { try { var cb = document.getElementById("carte-bombe"); cb.setAttribute("href", creerCarteBombe()); document.body.classList.add("bombe"); } catch (e) { BOMBE = false; } }
+/* Adresse de la page XP : on prévient la page qu’elle est déformée (elle recalcule alors la position des clics). */
+function adresseXp(vue) { var q = []; if (BOMBE) q.push("bombe=" + Math.round(K_BOMBE * 1000)); if (vue) q.push("vue=" + vue); return "os/index.html" + (q.length ? "?" + q.join("&") : ""); }
+var URL_XP = adresseXp();                 /* page affichée dans l’écran */
+var LARG = 680, HAUT = 460;                  /* px : taille « logique » du bureau XP, ajustée à la fenêtre verte par un zoom */
+/* ?vue=themes : le bureau s’ouvre directement sur les thèmes, sans démarrage. */
+var VUE0 = ""; try { if (new URLSearchParams(window.location.search).get("vue") === "themes") VUE0 = "themes"; } catch (e) { /* ancien navigateur : démarrage normal */ }
+xp.src = adresseXp(VUE0);
+var demarrageAuto = false, allume = true, volume = 0.7, lum = 1, effets = true;
+
+/* ===== SECTION : Ajustement de l’écran (zoom du bureau XP dans la fenêtre verte) ===== */
+function ajuster() { var s = ecran.clientWidth / LARG; xp.style.transform = "scale(" + s + ")"; xp.style.height = (ecran.clientHeight / s) + "px"; }
+window.addEventListener("resize", ajuster); ajuster();
+
+/* ===== SECTION : Menu à l’écran (OSD) ===== */
+var tmrOsd = null;
+function afficher(titre, niveau) {
+  var txt = titre; if (niveau !== undefined) { txt += "  "; for (var i = 0; i < 7; i++) txt += i < niveau ? "■" : "□"; }
+  osd.textContent = txt; osd.classList.add("on"); clearTimeout(tmrOsd); tmrOsd = setTimeout(function () { osd.classList.remove("on"); }, 1800);
+}
+
+/* ===== SECTION : Boutons du moniteur ===== */
+/* [libellé, centre x, centre y, action] en pixels de la photo 1672 × 941 */
+var BOUTONS = [
+  ["Marche / arrêt (bouton rond)", 1020, 806, marche, "rond", 54, 54],
+  ["Haut-parleur gauche : volume moins", 525, 817, function () { regler(-1); }, "", 150, 100],
+  ["Haut-parleur droit : volume plus", 1146, 817, function () { regler(1); }, "", 150, 100],
+  ["Petit bouton : effets d’écran", 648, 806, basculerEffets, "rond", 34, 34],
+  ["Logo : luminosité", 837, 712, luminosite, "", 50, 60],
+  ["Lecteur de CD : démarrer l’ordinateur", 835, 805, demarrerOrdi, "", 295, 42]
+];
+BOUTONS.forEach(function (b) {
+  var t = document.createElement("button"); t.type = "button"; t.className = "mb" + (b[4] ? " " + b[4] : ""); t.setAttribute("aria-label", b[0]); t.title = b[0];
+  t.style.left = (b[1] / 1672 * 100) + "%"; t.style.top = (b[2] / 941 * 100) + "%"; t.style.width = (b[5] / 1672 * 100) + "%"; t.style.height = (b[6] / 941 * 100) + "%";
+  t.addEventListener("click", function () { b[3](); }); $("boutons").appendChild(t);
+});
+/* Bouton marche de la tour : allume l’ordinateur (ou le démarre s’il attend sur le bouton marche de l’écran) ; s’il tourne déjà, il l’éteint. */
+function demarrerOrdi() {
+  if (!allume) { marche(); return; }
+  var b = porteXp(); if (b) b.click(); else marche();
+}
+/* Marche / arrêt du moniteur : même logique, pour qu’un seul geste démarre toujours l’ordinateur. */
+function marche() {
+  if (allume) { var b = porteXp(); if (b) { b.click(); return; } }
+  basculerEcran();
+}
+/* Marche / arrêt : l’écran s’éteint (la page est vidée, donc le son aussi) ou se rallume (le bureau redémarre). */
+function basculerEcran() {
+  allume = !allume; noir.classList.toggle("on", !allume); led.classList.toggle("off", !allume);
+  if (allume) { xp.src = URL_XP; afficher("MARCHE"); demarrageAuto = true; } else { try { xp.src = "about:blank"; } catch (e) { /* ignoré */ } }
+}
+function regler(d) {
+  volume = Math.max(0, Math.min(1, Math.round((volume + d * 0.15) * 100) / 100));
+  try { xp.contentWindow.postMessage({ casier: "volume", v: volume }, window.location.origin); } catch (e) { /* page pas encore prête */ }
+  afficher("VOLUME", Math.round(volume * 7));
+}
+function basculerEffets() { effets = !effets; document.body.classList.toggle("sans-effets", !effets); afficher("EFFETS : " + (effets ? "OUI" : "NON")); }
+function luminosite() {
+  lum = lum >= 1.2 ? 0.7 : Math.round((lum + 0.1) * 10) / 10; document.documentElement.style.setProperty("--lum", lum);
+  afficher("LUMINOSITE", Math.round((lum - 0.6) / 0.6 * 7));
+}
+
+/* ===== SECTION : Clavier : Espace, Entrée et flèches allument l’intro, même si le focus est sur ce cadre ===== */
+function porteXp() { try { return xp.contentDocument.getElementById("intro-marche"); } catch (e) { return null; } }
+document.addEventListener("keydown", function (e) {
+  if (!allume) return;
+  if (/^(Enter|ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(e.key) || e.key === " ") { var b = porteXp(); if (b) { e.preventDefault(); b.click(); } }
+});
+xp.addEventListener("load", function () {
+  try { xp.contentWindow.focus(); } catch (e) { /* ignoré */ }
+  if (demarrageAuto) { demarrageAuto = false; setTimeout(function () { var b = porteXp(); if (b) b.click(); }, 250); } /* rallumé par un bouton : on lance directement le démarrage */
+  /* Chaque clic dans l’écran compte comme un geste de l’utilisateur(trice) pour le plein écran. */
+  try { xp.contentDocument.addEventListener("pointerup", geste, true); } catch (e) { /* ignoré */ }
+});
+window.addEventListener("message", function (e) { if (e.origin === window.location.origin && e.data && e.data.casier === "plein") basculerPlein(); });
+
+/* ===== SECTION : Plein écran (PC et téléphone) ===== */
+function tactile() { try { return window.matchMedia("(pointer:coarse)").matches; } catch (e) { return false; } }
+function enPleinEcran() { return !!(document.fullscreenElement || document.webkitFullscreenElement) || (window.innerHeight >= screen.height - 1 && window.innerWidth >= screen.width - 1); }
+function pleinEcranPossible() { var e = document.documentElement; return !!(e.requestFullscreen || e.webkitRequestFullscreen); }
+function demanderPleinEcran() {
+  var e = document.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen;
+  if (!f || enPleinEcran()) return;
+  try { var r = f.call(e); if (r && r.then) r.then(verrouPaysage, function () { /* refusé : on réessaiera au prochain clic */ }); } catch (x) { /* ignoré */ }
+}
+function basculerPlein() { if (enPleinEcran() && (document.fullscreenElement || document.webkitFullscreenElement)) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { /* ignoré */ } } else demanderPleinEcran(); }
+function verrouPaysage() { try { if (tactile() && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {}); } catch (e) { /* ignoré */ } }
+function majPastille() { var p = $("plein"); p.textContent = tactile() ? "Touche l’écran pour le plein écran" : "Clique n’importe où pour le plein écran (ou touche F11)"; p.classList.toggle("on", pleinEcranPossible() && !enPleinEcran()); }
+function geste() { demanderPleinEcran(); setTimeout(majPastille, 300); }
+document.addEventListener("pointerup", geste, true);
+document.addEventListener("fullscreenchange", majPastille); document.addEventListener("webkitfullscreenchange", majPastille); window.addEventListener("resize", majPastille); majPastille();
+})();
+</script>
+</body>
+</html>

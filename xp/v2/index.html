@@ -124,7 +124,7 @@ function creerCarteBombe() {
 }
 if (BOMBE) { try { var cb = document.getElementById("carte-bombe"); cb.setAttribute("href", creerCarteBombe()); document.body.classList.add("bombe"); } catch (e) { BOMBE = false; } }
 /* Adresse de la page XP : on prévient la page qu’elle est déformée (elle recalcule alors la position des clics). */
-function adresseXp(vue) { var q = ["v=2.7.1"]; /* numéro de version : force le rechargement du Casier XP après une mise à jour */ if (BOMBE) q.push("bombe=" + Math.round(K_BOMBE * 1000)); if (vue) q.push("vue=" + vue); return "../index.html" + (q.length ? "?" + q.join("&") : ""); }
+function adresseXp(vue) { var q = ["v=2.7.2"]; /* numéro de version : force le rechargement du Casier XP après une mise à jour */ if (BOMBE) q.push("bombe=" + Math.round(K_BOMBE * 1000)); if (vue) q.push("vue=" + vue); return "../index.html" + (q.length ? "?" + q.join("&") : ""); }
 var URL_XP = adresseXp();                 /* page affichée dans l’écran */
 var LARG = 1100, HAUT = 751;                  /* px : taille « logique » du bureau XP, ajustée à la fenêtre verte par un zoom */
 /* ?vue=themes : le bureau s’ouvre directement sur les thèmes, sans démarrage. */

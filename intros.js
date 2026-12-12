@@ -3,7 +3,7 @@
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Rôle : à chaque ouverture d’un thème, une petite intro animée (logo dessiné ici, jingle fabriqué par Web Audio).
-  Tout est original : aucun logo, aucune image et aucun son d’une marque réelle ; rien n’est téléchargé.
+  Tout est original, sauf le drapeau de l’intro XP et le son de démarrage XP, fournis par Tom ; rien n’est téléchargé.
   Usage : <script src="../intros.js"></script> puis INTROS.lancer("98", function () { suite(); });
   Données : aucune (l’intro est toujours jouée en entier, sans réglage ni stockage).
 */
@@ -143,6 +143,7 @@
     /* XP : fond noir, logo, barre à trois blocs */
     ".i-xp{background:#000;color:#fff}",
     ".i-xp .logo4{animation:ifondu 1s both}.i-xp .cas{transform-origin:center;transform-box:fill-box}",
+    ".i-xp .drap{display:block;width:126px;height:auto;animation:ifondu 1s both}",
     ".i-xp h1{font:600 40px/1 'Trebuchet MS',Verdana,sans-serif;margin:16px 0 0;letter-spacing:-1px;animation:ifondu 1s .4s both}",
     ".i-xp h1 b{color:#f08a2c;font-style:italic;font-size:26px;vertical-align:top}",
     ".i-xp .rail{width:210px;height:18px;border:2px solid #8a8a8a;border-radius:6px;margin-top:46px;overflow:hidden;position:relative}",
@@ -244,7 +245,8 @@
     return 4.6;
   };
   SCENES.xp = function (r) {
-    r.innerHTML = casiers(["#f08a2c", "#6fb04a", "#3a7bd5", "#f2c23a"], 110) + '<h1>Casier<b>xp</b></h1><div class="rail"><i></i></div><div class="bas">Chargement de ton casier…</div>';
+    /* Drapeau Windows XP fourni par Tom, utilisé tel quel (image xp/images/drapeau-windows-xp.webp) */
+    r.innerHTML = '<img class="drap" src="images/drapeau-windows-xp.webp" width="126" height="106" alt="" aria-hidden="true"><h1>Casier<b>xp</b></h1><div class="rail"><i></i></div><div class="bas">Chargement de ton casier…</div>';
     /* Vrai son de démarrage (fichier xp/sons/demarrage.mp3) ; si le fichier ou la lecture manque, repli sur le petit accord synthétisé. */
     var vrai = false;
     try {

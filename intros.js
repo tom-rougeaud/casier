@@ -246,7 +246,7 @@
   };
   SCENES.xp = function (r) {
     /* Drapeau Windows XP fourni par Tom, utilisé tel quel (image xp/images/drapeau-windows-xp.webp) */
-    r.innerHTML = '<img class="drap" src="images/drapeau-windows-xp.webp" width="126" height="106" alt="" aria-hidden="true"><h1>Casier<b>xp</b></h1><div class="rail"><i></i></div><div class="bas">Chargement de ton casier…</div>';
+    r.innerHTML = '<img class="drap" src="images/drapeau-windows-xp.webp" width="126" height="111" alt="" aria-hidden="true"><h1>Casier<b>xp</b></h1><div class="rail"><i></i></div><div class="bas">Chargement de ton casier…</div>';
     /* Vrai son de démarrage (fichier xp/sons/demarrage.mp3) ; si le fichier ou la lecture manque, repli sur le petit accord synthétisé. */
     var vrai = false;
     try {

@@ -254,6 +254,7 @@ table.det tr.sel td{background:#316ac5}
 .icone-son{width:24px;height:24px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:4px}
 .icone-son:hover,.icone-son:focus-visible,.icone-son.ouvert{background:rgba(255,255,255,.25);outline:none}
 .icone-son svg{width:18px;height:18px;display:block}
+.icone-son img{width:24px;height:24px;display:block;pointer-events:none}
 #mixeur{position:fixed;z-index:100002;width:250px;padding:10px 12px 12px;background:#ece9d8;border:1px solid #0a3fb0;border-radius:6px;box-shadow:3px 3px 8px rgba(0,0,0,.45);color:#000;font:12px var(--police,Tahoma,Verdana,sans-serif)}
 #mixeur[hidden]{display:none}
 #mixeur h3{margin:0 0 8px;font-size:12px;font-weight:bold;color:#0a3fb0}
@@ -393,6 +394,14 @@ var ICONES = {
   question: '<circle cx="16" cy="16" r="13" fill="#c0c0c0" stroke="#000"/><text x="16" y="23" text-anchor="middle" font-size="20" font-weight="bold" fill="#000080" font-family="Arial">?</text>',
   petit: '<rect x="4" y="5" width="24" height="16" fill="#c0c0c0" stroke="#000"/><rect x="7" y="8" width="18" height="10" fill="#000080"/><rect x="9" y="24" width="14" height="4" fill="#c0c0c0" stroke="#000"/>'
 };
+/* Icônes XP (style Luna) : images PNG du dossier xp/icones. Les 11 premières sont fournies par Tom, les autres sont dessinées dans le même style. */
+var FICHIERS_ICONES = {
+  ordi: "ordi", petit: "ordi", casier: "tour", dossier: "dossier", jeu: "manette", musique: "lecteur-cd", demineur: "demineur",
+  corbeille: "corbeille", loupe: "loupe", galerie: "galerie", duel: "duel", reglages: "reglages", aide: "aide", question: "aide", info: "info",
+  alerte: "alerte", marche: "marche", livre: "livre", liste: "liste", outil: "outil",
+  "dossier-ouvert": "dossier-ouvert", document: "document", cd: "cd", telechargements: "telechargements"
+};
+Object.keys(FICHIERS_ICONES).forEach(function (k) { ICONES[k] = '<image href="icones/' + FICHIERS_ICONES[k] + '.png" width="32" height="32"/>'; });
 /* Code SVG d’une icône à la taille voulue (contenu statique, jamais de texte saisi). */
 function svg(nom, t) {
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="' + t + '" height="' + t + '" aria-hidden="true">' + (ICONES[nom] || "") + "</svg>";
@@ -733,7 +742,7 @@ function descriptionLongue(parent, it) {
 }
 
 /* ===== SECTION : Petits logiciels d’époque (logiciels.js) ===== */
-if (window.LOGICIELS) { ICONES.demineur = LOGICIELS.icones.demineur; ICONES.musique = LOGICIELS.icones.musique; }
+/* icônes du démineur et du lecteur : voir FICHIERS_ICONES (plus de dessins issus de logiciels.js) */
 /* Démineur : jeu de réflexion classique, dessiné dans logiciels.js. */
 function ouvrirDemineur() {
   if (!window.LOGICIELS) { boite("Le fichier logiciels.js est introuvable : vérifie qu’il est à côté des dossiers 98, xp et macintosh.", "alerte"); return; }
@@ -1588,7 +1597,7 @@ var AMB_MAX = 0.60;                            /* niveau maximal de l’ambiance
 var vols = { s: 0.1, i: 0.1, a: 0.5 };        /* s = clics de souris, i = sons internes du PC (notifications, démarrage…), a = son externe du PC (ambiance) ; 0 à 1 */
 (function () { try { var v = JSON.parse(lire(CLE_VOL) || "null"); if (v && v.s >= 0 && v.s <= 1 && v.a >= 0 && v.a <= 1 && v.i >= 0 && v.i <= 1) vols = { s: v.s, i: v.i, a: v.a }; } catch (e) { /* valeurs par défaut */ } })();
 amb.vol = AMB_MAX * vols.a;
-function sauverVols() { ecrire(CLE_VOL, JSON.stringify(vols)); }
+function sauverVols() { ecrire(CLE_VOL, JSON.stringify(vols)); if (typeof majIconeSon === "function") majIconeSon(); }
 /* Curseur maison (une barre + une poignée) : fonctionne à la souris, au doigt et au clavier, même dans l’écran bombé. */
 function creerCurseur(libelle, valeur, change, fin) {
   var c = el("div", "curseur"), plein = el("i"), poignee = el("b"); c.appendChild(plein); c.appendChild(poignee);
@@ -1607,13 +1616,15 @@ function creerCurseur(libelle, valeur, change, fin) {
   dessiner(); return c;
 }
 var mixeur = document.getElementById("mixeur"), btnVol = document.getElementById("btn-volume");
-btnVol.appendChild(iconeSon());
+btnVol.appendChild(iconeSon()); majIconeSon();
 /* Icône de haut-parleur (dessin simple, blanc sur la barre bleue). */
 function iconeSon() {
-  var ns = "http://www.w3.org/2000/svg", sv = document.createElementNS(ns, "svg"); sv.setAttribute("viewBox", "0 0 24 24"); sv.setAttribute("aria-hidden", "true");
-  var p = document.createElementNS(ns, "path"); p.setAttribute("d", "M3 9h4l5-4v14l-5-4H3zM15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12");
-  p.setAttribute("fill", "#fff"); p.setAttribute("stroke", "#fff"); p.setAttribute("stroke-width", "1.6"); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round"); sv.appendChild(p);
-  var q = sv.querySelectorAll("path")[0]; q.setAttribute("fill-rule", "evenodd"); return sv;
+  var im = document.createElement("img"); im.id = "img-son"; im.src = "icones/son.png"; im.alt = ""; im.width = 24; im.height = 24; im.draggable = false; return im;
+}
+/* Bascule l’image du haut-parleur : barré quand les trois volumes sont à zéro. */
+function majIconeSon() {
+  var im = document.getElementById("img-son"); if (!im) return;
+  im.src = (vols.s === 0 && vols.i === 0 && vols.a === 0) ? "icones/son-muet.png" : "icones/son.png";
 }
 function construireMixeur() {
   mixeur.textContent = "";

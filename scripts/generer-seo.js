@@ -38,8 +38,28 @@ function descriptionCourte(texte) {
 }
 
 // 1. data-casier.js
+// Fiches ajoutées à la main dans data-casier.js (champs « j » : captures supplémentaires) : conservées, jamais effacées.
+// Réalisé avec l’aide de l’IA : Claude Haiku 5.5 (Anthropic), routine quotidienne.
+const manuelles = {};
+try {
+  const contexte = { window: {} };
+  require("vm").runInNewContext(fs.readFileSync(path.join(RACINE, "data-casier.js"), "utf8"), contexte);
+  for (const ancienne of (contexte.window.CASIER && contexte.window.CASIER.items) || []) manuelles[ancienne.u] = ancienne;
+} catch (e) { console.warn("data-casier.js existant illisible : aucune fiche manuelle conservée."); }
+
+// Aperçu : clé « a » = nom de fichier de apercus/<thème>/<nom>.webp, quand il existe (98, mac, atomique, xp).
+const DOSSIERS_APERCUS = ["98", "mac", "atomique", "xp"];
+function apercuDe(url) {
+  const nom = nomCouverture(url);
+  return DOSSIERS_APERCUS.some(d => fs.existsSync(path.join(RACINE, "apercus", d, nom + ".webp"))) ? nom : null;
+}
+
 const items = publiees.map(r => {
   const it = { t: r.t, u: r.u, x: r.x, g: r.g };
+  const ancienne = manuelles[r.u];
+  if (ancienne && ancienne.j) it.j = ancienne.j;
+  const apercu = apercuDe(r.u);
+  if (apercu) it.a = apercu;
   // Les couvertures hébergées dans le Casier restent utilisables par les pages rétro.
   const local = r.img && r.img.startsWith('https://tom-rougeaud.github.io/casier/covers/');
   if (local) it.i = r.img.replace('https://tom-rougeaud.github.io/casier/', '');

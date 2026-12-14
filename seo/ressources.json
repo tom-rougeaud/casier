@@ -1206,5 +1206,81 @@
       "isAccessibleForFree": true,
       "image": "https://tom-rougeaud.github.io/casier/covers/cover-nonopix-v5.webp"
     }
+  },
+  {
+    "nom": "Fil d’Ariane",
+    "adresse": "https://tom-rougeaud.github.io/sos/",
+    "publiee": true,
+    "titre": "Fil d’Ariane",
+    "description": "Fiche de contact d’urgence ouverte au scan d’une puce NFC, pour aider à joindre un parent si un enfant est perdu. Gratuit, sans compte, données chiffrées.",
+    "motsCles": [
+      "Outil",
+      "En ligne",
+      "Smartphone",
+      "PC",
+      "Projet"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-fil-d-ariane-v1.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Fil d’Ariane",
+      "url": "https://tom-rougeaud.github.io/sos/",
+      "description": "Fiche de contact d’urgence ouverte au scan d’une puce NFC, pour aider à joindre un parent si un enfant est perdu. Gratuit, sans compte, données chiffrées.",
+      "inLanguage": "fr",
+      "keywords": "Outil, En ligne, Smartphone, PC, Projet",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-fil-d-ariane-v1.webp"
+    }
+  },
+  {
+    "nom": "Casier Minitel 3615",
+    "adresse": "https://tom-rougeaud.github.io/casier/minitel/",
+    "publiee": true,
+    "titre": "Casier Minitel 3615",
+    "description": "Le casier vu comme un vrai Minitel : intro animée, sommaire à choisir au clavier et galerie « vidéotex » de toutes les ressources.",
+    "motsCles": [
+      "Projet",
+      "En ligne",
+      "PC",
+      "Smartphone"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-minitel-v2.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Casier Minitel 3615",
+      "url": "https://tom-rougeaud.github.io/casier/minitel/",
+      "description": "Le casier vu comme un vrai Minitel : intro animée, sommaire à choisir au clavier et galerie « vidéotex » de toutes les ressources.",
+      "inLanguage": "fr",
+      "keywords": "Projet, En ligne, PC, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-minitel-v2.webp"
+    }
+  },
+  {
+    "nom": "Casier Windows XP",
+    "adresse": "https://tom-rougeaud.github.io/casier/xp/v2/",
+    "publiee": true,
+    "titre": "Casier Windows XP",
+    "description": "Le casier vu comme un ordinateur Windows XP dans un vieux moniteur : bureau, fenêtres, menu Démarrer, sons d’époque et réglage du volume.",
+    "motsCles": [
+      "Projet",
+      "En ligne",
+      "PC",
+      "Smartphone"
+    ],
+    "image": "https://tom-rougeaud.github.io/casier/covers/cover-xp-v2.webp",
+    "donneesStructurees": {
+      "@context": "https://schema.org",
+      "@type": "EducationalApplication",
+      "name": "Casier Windows XP",
+      "url": "https://tom-rougeaud.github.io/casier/xp/v2/",
+      "description": "Le casier vu comme un ordinateur Windows XP dans un vieux moniteur : bureau, fenêtres, menu Démarrer, sons d’époque et réglage du volume.",
+      "inLanguage": "fr",
+      "keywords": "Projet, En ligne, PC, Smartphone",
+      "isAccessibleForFree": true,
+      "image": "https://tom-rougeaud.github.io/casier/covers/cover-xp-v2.webp"
+    }
   }
 ]

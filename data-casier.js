@@ -1,14 +1,13 @@
 /*
-  Projet : Casier — liste des fiches publiées  ·  Généré le 2026-12-06 par scripts/generer-seo.js
+  Projet : Casier — liste des fiches publiées  ·  Généré le 2026-12-14 par scripts/generer-seo.js
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Haiku 5.5 (Anthropic)
-  Complété à la main le 11/12/2026 (Claude Sonnet 5.5) : ajout de « Fil d’Ariane », couverture NonoPix v6 et champ « j » (captures supplémentaires).
 */
 window.CASIER = {
   version: 3,
-  date: "2026-12-06",
+  date: "2026-12-14",
   base: "https://tom-rougeaud.github.io/",
-  items:[
+  items: [
  {
   "t": "MA SEANCE DE MATHS",
   "u": "https://tom-rougeaud.github.io/maseance/",
@@ -21,6 +20,7 @@ window.CASIER = {
    "En ligne",
    "PC"
   ],
+  "a": "maseance",
   "i": "covers/maseance.png"
  },
  {
@@ -39,6 +39,7 @@ window.CASIER = {
    "Seconde",
    "CAP"
   ],
+  "a": "automatismes",
   "i": "covers/automatismes.png"
  },
  {
@@ -54,6 +55,7 @@ window.CASIER = {
    "PC",
    "En ligne"
   ],
+  "a": "pad",
   "i": "covers/pad.png"
  },
  {
@@ -73,6 +75,7 @@ window.CASIER = {
    "CAP",
    "Collège"
   ],
+  "a": "flashmaths",
   "i": "covers/flashmaths.png"
  },
  {
@@ -88,6 +91,7 @@ window.CASIER = {
    "Terminale",
    "Première"
   ],
+  "a": "ccf-maths",
   "i": "covers/ccf-maths.png"
  },
  {
@@ -100,6 +104,7 @@ window.CASIER = {
    "Maths",
    "Smartphone"
   ],
+  "a": "3eme",
   "i": "covers/3eme.png"
  },
  {
@@ -115,6 +120,7 @@ window.CASIER = {
    "Terminale",
    "Smartphone"
   ],
+  "a": "mcv-terminale",
   "i": "covers/mcv-terminale.png"
  },
  {
@@ -130,6 +136,7 @@ window.CASIER = {
    "Première",
    "Smartphone"
   ],
+  "a": "mcv-1ere",
   "i": "covers/mcv-1ere.png"
  },
  {
@@ -144,6 +151,7 @@ window.CASIER = {
    "Smartphone",
    "IA"
   ],
+  "a": "cap",
   "i": "covers/cap.png"
  },
  {
@@ -164,6 +172,7 @@ window.CASIER = {
    "Tablette",
    "Seconde"
   ],
+  "a": "mcv-2de",
   "i": "covers/mcv-2de.png"
  },
  {
@@ -180,6 +189,7 @@ window.CASIER = {
    "PC",
    "En ligne"
   ],
+  "a": "fls",
   "i": "covers/fls.png"
  },
  {
@@ -196,6 +206,7 @@ window.CASIER = {
    "PC",
    "En ligne"
   ],
+  "a": "fls2",
   "i": "covers/fls2.png"
  },
  {
@@ -211,6 +222,7 @@ window.CASIER = {
    "En ligne",
    "FLS"
   ],
+  "a": "fls3",
   "i": "covers/fls3.png"
  },
  {
@@ -221,6 +233,7 @@ window.CASIER = {
    "Maths",
    "Smartphone"
   ],
+  "a": "mcv",
   "i": "covers/mcv.png"
  },
  {
@@ -233,6 +246,7 @@ window.CASIER = {
    "Maths",
    "Smartphone"
   ],
+  "a": "maths-snake",
   "i": "covers/maths-snake.png"
  },
  {
@@ -249,6 +263,7 @@ window.CASIER = {
    "En ligne",
    "Smartphone"
   ],
+  "a": "lecture",
   "i": "covers/lecture.png"
  },
  {
@@ -261,6 +276,7 @@ window.CASIER = {
    "En ligne",
    "Smartphone"
   ],
+  "a": "tradmaths",
   "i": "covers/tradmaths.png"
  },
  {
@@ -278,6 +294,7 @@ window.CASIER = {
    "Première",
    "Smartphone"
   ],
+  "a": "pourcent",
   "i": "covers/pourcent.png"
  },
  {
@@ -294,6 +311,7 @@ window.CASIER = {
    "IA",
    "En ligne"
   ],
+  "a": "pronote",
   "i": "covers/pronote.png"
  },
  {
@@ -312,6 +330,7 @@ window.CASIER = {
    "IA",
    "En ligne"
   ],
+  "a": "fabrique-maths",
   "i": "covers/fabrique-maths.png"
  },
  {
@@ -323,6 +342,7 @@ window.CASIER = {
    "En ligne",
    "Smartphone"
   ],
+  "a": "loremaster",
   "i": "covers/loremaster.png"
  },
  {
@@ -336,6 +356,7 @@ window.CASIER = {
    "CAP",
    "Smartphone"
   ],
+  "a": "monnaie-xp",
   "i": "covers/monnaie-xp.png"
  },
  {
@@ -350,6 +371,7 @@ window.CASIER = {
    "Activité",
    "Smartphone"
   ],
+  "a": "chrono",
   "i": "covers/chrono.png"
  },
  {
@@ -361,6 +383,7 @@ window.CASIER = {
    "PC",
    "Smartphone"
   ],
+  "a": "ball",
   "i": "covers/cover-ball-v1.webp"
  },
  {
@@ -373,6 +396,7 @@ window.CASIER = {
    "Maths",
    "Sciences"
   ],
+  "a": "zipgrade",
   "i": "covers/zipgrade.png"
  },
  {
@@ -399,6 +423,7 @@ window.CASIER = {
    "Bac Pro",
    "CAP"
   ],
+  "a": "progression",
   "i": "covers/progression.png"
  },
  {
@@ -411,6 +436,7 @@ window.CASIER = {
    "Smartphone",
    "PC"
   ],
+  "a": "oral-dnb",
   "i": "covers/oral-dnb.png"
  },
  {
@@ -427,6 +453,7 @@ window.CASIER = {
    "En ligne",
    "Hors ligne"
   ],
+  "a": "casier",
   "i": "covers/casier.png"
  },
  {
@@ -439,6 +466,7 @@ window.CASIER = {
    "Révisions",
    "Smartphone"
   ],
+  "a": "jeu-erreur-maths",
   "i": "covers/jeu-erreur-maths.png"
  },
  {
@@ -455,6 +483,7 @@ window.CASIER = {
    "En ligne",
    "Hors ligne"
   ],
+  "a": "adaptallo",
   "i": "covers/cover-adaptallo-v3.webp"
  },
  {
@@ -473,6 +502,7 @@ window.CASIER = {
    "Smartphone",
    "En ligne"
   ],
+  "a": "mlds",
   "i": "covers/cover-mlds-v3.webp"
  },
  {
@@ -498,6 +528,7 @@ window.CASIER = {
    "Smartphone",
    "En ligne"
   ],
+  "a": "mangamaster",
   "i": "covers/cover-mangamaster-v3.webp"
  },
  {
@@ -510,6 +541,7 @@ window.CASIER = {
    "Smartphone",
    "En ligne"
   ],
+  "a": "fuite-abel",
   "i": "covers/cover-fuite-abel-v3.webp"
  },
  {
@@ -526,6 +558,7 @@ window.CASIER = {
    "PC",
    "En ligne"
   ],
+  "a": "shooter-xy",
   "i": "covers/cover-shooter-xy-v3.webp"
  },
  {
@@ -542,6 +575,7 @@ window.CASIER = {
    "En ligne",
    "Smartphone"
   ],
+  "a": "equations",
   "i": "covers/cover-equations-v3.webp"
  },
  {
@@ -643,12 +677,12 @@ window.CASIER = {
    "Smartphone",
    "Tablette"
   ],
-  "i": "covers/cover-nonopix-v6.webp",
   "j": [
    "covers/capture-nonopix-v5-accueil.webp",
    "covers/capture-nonopix-v5-jeu.webp",
    "covers/capture-nonopix-v5-mobile.webp"
-  ]
+  ],
+  "i": "covers/cover-nonopix-v5.webp"
  },
  {
   "t": "Fil d’Ariane",
@@ -662,6 +696,30 @@ window.CASIER = {
    "Projet"
   ],
   "i": "covers/cover-fil-d-ariane-v1.webp"
+ },
+ {
+  "t": "Casier Minitel 3615",
+  "u": "https://tom-rougeaud.github.io/casier/minitel/",
+  "x": "Le casier vu comme un vrai Minitel : intro animée, sommaire à choisir au clavier et galerie « vidéotex » de toutes les ressources.",
+  "g": [
+   "Projet",
+   "En ligne",
+   "PC",
+   "Smartphone"
+  ],
+  "i": "covers/cover-minitel-v2.webp"
+ },
+ {
+  "t": "Casier Windows XP",
+  "u": "https://tom-rougeaud.github.io/casier/xp/v2/",
+  "x": "Le casier vu comme un ordinateur Windows XP dans un vieux moniteur : bureau, fenêtres, menu Démarrer, sons d’époque et réglage du volume.",
+  "g": [
+   "Projet",
+   "En ligne",
+   "PC",
+   "Smartphone"
+  ],
+  "i": "covers/cover-xp-v2.webp"
  }
 ]
 };

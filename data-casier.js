@@ -1,11 +1,11 @@
 /*
-  Projet : Casier — liste des fiches publiées  ·  Généré le 2026-12-14 par scripts/generer-seo.js
+  Projet : Casier — liste des fiches publiées  ·  Généré le 2026-12-24 par scripts/generer-seo.js
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Haiku 5.5 (Anthropic)
 */
 window.CASIER = {
   version: 3,
-  date: "2026-12-14",
+  date: "2026-12-24",
   base: "https://tom-rougeaud.github.io/",
   items: [
  {
@@ -412,6 +412,7 @@ window.CASIER = {
    "IA",
    "En ligne"
   ],
+  "a": "QCM",
   "i": "covers/qcm.png"
  },
  {

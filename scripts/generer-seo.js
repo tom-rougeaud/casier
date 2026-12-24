@@ -48,10 +48,18 @@ try {
 } catch (e) { console.warn("data-casier.js existant illisible : aucune fiche manuelle conservée."); }
 
 // Aperçu : clé « a » = nom de fichier de apercus/<thème>/<nom>.webp, quand il existe (98, mac, atomique, xp).
+// Correction (Claude Haiku 5.5, routine quotidienne) : la recherche ignore la casse, car le site distingue
+// majuscules et minuscules (ex. « QCM.webp » pour l’adresse …/QCM/). La clé écrite est le nom réel du fichier.
 const DOSSIERS_APERCUS = ["98", "mac", "atomique", "xp"];
 function apercuDe(url) {
   const nom = nomCouverture(url);
-  return DOSSIERS_APERCUS.some(d => fs.existsSync(path.join(RACINE, "apercus", d, nom + ".webp"))) ? nom : null;
+  for (const d of DOSSIERS_APERCUS) {
+    const dossier = path.join(RACINE, "apercus", d);
+    if (!fs.existsSync(dossier)) continue;
+    const trouve = fs.readdirSync(dossier).find(f => f.toLowerCase() === nom + ".webp");
+    if (trouve) return trouve.replace(/\.webp$/, "");
+  }
+  return null;
 }
 
 const items = publiees.map(r => {
